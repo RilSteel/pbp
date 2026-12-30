@@ -1,0 +1,136 @@
+── baseline-gate build 1.2 (unverified-closeout evidence) ──
+BUILD-DB: postgres://postgres:postgres@127.0.0.1:5433/fhreiz_test
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "fhreiz_test", schema "public" at "127.0.0.1:5433"
+
+24 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+
+> fhreiz-fragrance@0.1.0 build
+> next build
+
+▲ Next.js 16.3.5 (Turbopack)
+✓ Running next.config.ts took 33ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 12.1s
+  Running TypeScript ...
+  Finished TypeScript in 9.4s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/60) ...
+  Generating static pages using 11 workers (15/60) 
+  Generating static pages using 11 workers (30/60) 
+  Generating static pages using 11 workers (45/60) 
+✓ Generating static pages using 11 workers (60/60) in 1535ms
+  Finalizing page optimization ...
+
+Route (app)                         Revalidate  Expire
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /admin
+├ ƒ /admin/accords
+├ ƒ /admin/accords/[id]
+├ ƒ /admin/accords/new
+├ ƒ /admin/artikel
+├ ƒ /admin/artikel/[id]
+├ ƒ /admin/artikel/new
+├ ƒ /admin/brands
+├ ƒ /admin/brands/[id]
+├ ƒ /admin/brands/new
+├ ƒ /admin/kasir
+├ ƒ /admin/kasir/cart
+├ ƒ /admin/kasir/checkout
+├ ƒ /admin/kasir/receipt/[orderId]
+├ ƒ /admin/notes
+├ ƒ /admin/notes/[id]
+├ ƒ /admin/notes/new
+├ ƒ /admin/orders
+├ ƒ /admin/parfum
+├ ƒ /admin/parfum/[id]
+├ ƒ /admin/parfum/new
+├ ƒ /admin/reviews
+├ ƒ /admin/users
+├ ƒ /api/admin/accords
+├ ƒ /api/admin/accords/[id]
+├ ƒ /api/admin/artikel
+├ ƒ /api/admin/artikel/[id]
+├ ƒ /api/admin/brands
+├ ƒ /api/admin/brands/[id]
+├ ƒ /api/admin/notes
+├ ƒ /api/admin/notes/[id]
+├ ƒ /api/admin/orders/[id]
+├ ƒ /api/admin/parfum
+├ ƒ /api/admin/parfum/[id]
+├ ƒ /api/admin/parfum/[id]/accords
+├ ƒ /api/admin/parfum/[id]/notes
+├ ƒ /api/admin/reviews/[id]
+├ ƒ /api/admin/users
+├ ƒ /api/admin/users/[id]
+├ ƒ /api/artikel
+├ ƒ /api/artikel/[slug]
+├ ƒ /api/auth/[...nextauth]
+├ ƒ /api/auth/forgot-password
+├ ƒ /api/auth/reset-password
+├ ƒ /api/cart
+├ ƒ /api/cart/[itemId]
+├ ƒ /api/collections
+├ ƒ /api/cron/cleanup-idempotency
+├ ƒ /api/cron/expire-orders
+├ ƒ /api/health
+├ ƒ /api/orders
+├ ƒ /api/orders/[id]
+├ ƒ /api/parfum
+├ ƒ /api/parfum/[slug]
+├ ƒ /api/payment/midtrans
+├ ƒ /api/payment/midtrans/checkout
+├ ƒ /api/performance-votes
+├ ƒ /api/profile
+├ ƒ /api/register
+├ ƒ /api/reviews
+├ ƒ /api/reviews/[id]
+├ ƒ /api/reviews/[id]/helpful
+├ ƒ /api/search/suggest
+├ ƒ /api/shipping/cost
+├ ƒ /api/shipping/search
+├ ƒ /api/sign-cloudinary-params
+├ ƒ /api/webhook/midtrans
+├ ƒ /artikel
+├ ƒ /artikel/[slug]
+├ ƒ /brand
+├ ƒ /brand/[slug]
+├ ƒ /cart
+├ ƒ /checkout
+├ ƒ /kebijakan/garansi-keaslian
+├ ƒ /kebijakan/privasi
+├ ƒ /kebijakan/retur
+├ ƒ /kebijakan/syarat-ketentuan
+├ ƒ /koleksi
+├ ƒ /komunitas
+├ ƒ /kontak
+├ ƒ /login
+├ ƒ /lupa-password
+├ ƒ /notes
+├ ƒ /notes/[slug]
+├ ○ /opengraph-image
+├ ƒ /orders
+├ ƒ /orders/[id]
+├ ƒ /parfum
+├ ƒ /parfum/[slug]
+├ ƒ /profile
+├ ƒ /register
+├ ƒ /reset-password/[token]
+├ ○ /robots.txt
+├ ƒ /search
+├ ○ /sitemap.xml                            1h      1y
+└ ƒ /user/[id]
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

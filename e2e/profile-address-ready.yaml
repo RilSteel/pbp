@@ -1,0 +1,27 @@
+url: http://localhost:3100/api/auth/signout
+name: profile-address-ready
+tags: [address-book, task-179]
+clearState: true
+---
+- launchApp: "http://localhost:3100/api/auth/signout"
+- tapOn: {css: "#submitButton"}
+- openLink: "http://localhost:3100/login?callbackUrl=/profile"
+- assertVisible: {css: "h1", text: "Masuk ke akun kamu"}
+- takeScreenshot: "task179-login-bersih.png"
+- inputText: {selector: "#login-email", text: "task179-profile-ready@example.test"}
+- assertVisible: {css: "#login-email:valid"}
+- inputText: {selector: "#login-password", text: "Task179ProfileReady!2026"}
+- assertVisible: {css: "#login-password:valid"}
+- tapOn: {css: "form button"}
+- assertVisible: {css: "main h1", text: "Profil Kamu"}
+- assertVisible: {css: "#profile-email[value='task179-profile-ready@example.test']"}
+- assertVisible: {css: "#profile-name[value='Fixture Profil 179']"}
+- assertVisible: {css: "section[aria-labelledby='address-book-heading'] ol > li:first-child h3", text: "Rumah Fixture 179"}
+- assertVisible: {css: "section[aria-labelledby='address-book-heading'] ol > li:first-child span", text: "Utama"}
+- assertVisible: {css: "section[aria-labelledby='address-book-heading'] ol > li:first-child > p:first-of-type", text: "Penerima Rumah 179 · 081234567179"}
+- assertVisible: {css: "section[aria-labelledby='address-book-heading'] ol > li:nth-child(2) h3", text: "Kantor Fixture 179"}
+- assertVisible: {css: "section[aria-labelledby='address-book-heading'] ol > li:nth-child(2) > p:first-of-type", text: "Penerima Kantor 179 · 081234567180"}
+- assertNotVisible: {css: "section[aria-labelledby='address-book-heading'] ol > li:nth-child(3)"}
+- assertNotVisible: {css: "section[aria-labelledby='address-book-heading'] ol > li:nth-child(2) span"}
+- assertVisible: {css: "section[aria-labelledby='address-book-heading'] ol > li:nth-child(2) button[aria-label='Jadikan utama alamat 2: Kantor Fixture 179, penerima Penerima Kantor 179']"}
+- takeScreenshot: "task179-profil-dua-alamat.png"

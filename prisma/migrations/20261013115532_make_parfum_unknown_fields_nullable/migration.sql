@@ -1,0 +1,6 @@
+-- AlterTable
+ALTER TABLE "parfums" ALTER COLUMN "longevityLabel" DROP NOT NULL,
+ALTER COLUMN "concentration" DROP NOT NULL,
+ALTER COLUMN "sillage" DROP NOT NULL,
+ALTER COLUMN "projection" DROP NOT NULL,
+ALTER COLUMN "projection" DROP DEFAULT;

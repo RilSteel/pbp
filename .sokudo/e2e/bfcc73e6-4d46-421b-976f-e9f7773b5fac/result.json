@@ -1,0 +1,428 @@
+{
+  "runId": "bfcc73e6-4d46-421b-976f-e9f7773b5fac",
+  "workspace": "2df3d13a-bf44-4eb2-a4d6-dab1fd398112",
+  "trigger": "agent",
+  "workerId": "561a1c8f-ca15-4c2c-bc46-b475667d7d44",
+  "status": "failed",
+  "jobs": [
+    {
+      "flowPath": "e2e/profile-address-create.yaml",
+      "flowName": "profile-address-create",
+      "status": "failed",
+      "steps": [
+        {
+          "index": 0,
+          "label": "launchApp",
+          "sourceLine": 5,
+          "status": "failed",
+          "workedMs": 11,
+          "error": {
+            "kind": "js-error",
+            "message": "CDP protocol error -32000: Cannot navigate to invalid URL",
+            "sourceLine": 5,
+            "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/bfcc73e6-4d46-421b-976f-e9f7773b5fac/profile-address-create/step-0-fail.png",
+            "consoleTail": [],
+            "domExcerpt": "<body></body>"
+          },
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/bfcc73e6-4d46-421b-976f-e9f7773b5fac/profile-address-create/step-0-fail.png"
+        },
+        {
+          "index": 1,
+          "label": "assertVisible \"Masuk ke akun kamu\"",
+          "sourceLine": 6,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 2,
+          "label": "inputText \"task176-address-ui@example.test\"",
+          "sourceLine": 7,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 3,
+          "label": "inputText \"Task176Test!2026\"",
+          "sourceLine": 8,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 4,
+          "label": "tapOn \"Masuk dengan Email\"",
+          "sourceLine": 9,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 5,
+          "label": "assertVisible \"Belum ada alamat tersimpan.\"",
+          "sourceLine": 10,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 6,
+          "label": "tapOn \"Tambah alamat\"",
+          "sourceLine": 11,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 7,
+          "label": "tapOn \"Simpan alamat\"",
+          "sourceLine": 12,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 8,
+          "label": "assertVisible \"Label alamat wajib diisi.\"",
+          "sourceLine": 13,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 9,
+          "label": "inputText \"   \"",
+          "sourceLine": 14,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 10,
+          "label": "tapOn \"Simpan alamat\"",
+          "sourceLine": 15,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 11,
+          "label": "assertVisible \"Label alamat wajib diisi.\"",
+          "sourceLine": 16,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 12,
+          "label": "inputText \"  Rumah  \"",
+          "sourceLine": 17,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 13,
+          "label": "inputText \"  Pembeli Uji  \"",
+          "sourceLine": 18,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 14,
+          "label": "inputText \"abcdefgh\"",
+          "sourceLine": 19,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 15,
+          "label": "inputText \"  Jl. Cihampelas No. 8, RT 01 RW 02  \"",
+          "sourceLine": 20,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 16,
+          "label": "inputText \" Jawa Barat \"",
+          "sourceLine": 21,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 17,
+          "label": "inputText \" Bandung \"",
+          "sourceLine": 22,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 18,
+          "label": "inputText \" Coblong \"",
+          "sourceLine": 23,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 19,
+          "label": "inputText \" 40132 \"",
+          "sourceLine": 24,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 20,
+          "label": "tapOn \"Simpan alamat\"",
+          "sourceLine": 25,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 21,
+          "label": "assertVisible \"Nomor HP harus diawali\"",
+          "sourceLine": 26,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 22,
+          "label": "inputText \" 081234567890 \"",
+          "sourceLine": 27,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 23,
+          "label": "tapOn \"Simpan alamat\"",
+          "sourceLine": 28,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 24,
+          "label": "assertVisible \"Alamat berhasil disimpan.\"",
+          "sourceLine": 29,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 25,
+          "label": "assertVisible \"Utama\"",
+          "sourceLine": 30,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 26,
+          "label": "assertVisible \"Rumah\"",
+          "sourceLine": 31,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 27,
+          "label": "takeScreenshot \"task176-first-address.png\"",
+          "sourceLine": 32,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 28,
+          "label": "openLink \"http://localhost:3100/profile\"",
+          "sourceLine": 33,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 29,
+          "label": "assertVisible \"Rumah\"",
+          "sourceLine": 34,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 30,
+          "label": "assertVisible \"Utama\"",
+          "sourceLine": 35,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 31,
+          "label": "tapOn \"Tambah alamat\"",
+          "sourceLine": 36,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 32,
+          "label": "inputText \"Kantor\"",
+          "sourceLine": 37,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 33,
+          "label": "inputText \"Pembeli Kantor\"",
+          "sourceLine": 38,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 34,
+          "label": "inputText \"081234567891\"",
+          "sourceLine": 39,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 35,
+          "label": "inputText \"Jl. Asia Afrika No. 5, Lantai 2\"",
+          "sourceLine": 40,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 36,
+          "label": "inputText \"Jawa Barat\"",
+          "sourceLine": 41,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 37,
+          "label": "inputText \"Bandung\"",
+          "sourceLine": 42,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 38,
+          "label": "inputText \"Sumur Bandung\"",
+          "sourceLine": 43,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 39,
+          "label": "inputText \"40111\"",
+          "sourceLine": 44,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 40,
+          "label": "tapOn \"Simpan alamat\"",
+          "sourceLine": 45,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 41,
+          "label": "assertVisible \"Alamat berhasil disimpan.\"",
+          "sourceLine": 46,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 42,
+          "label": "assertVisible \"Kantor\"",
+          "sourceLine": 47,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 43,
+          "label": "tapOn \"Tambah alamat\"",
+          "sourceLine": 48,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 44,
+          "label": "inputText \"Keluarga\"",
+          "sourceLine": 49,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 45,
+          "label": "inputText \"Pembeli Keluarga\"",
+          "sourceLine": 50,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 46,
+          "label": "inputText \"081234567892\"",
+          "sourceLine": 51,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 47,
+          "label": "inputText \"Jl. Sukajadi No. 9, RT 03 RW 04\"",
+          "sourceLine": 52,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 48,
+          "label": "inputText \"Jawa Barat\"",
+          "sourceLine": 53,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 49,
+          "label": "inputText \"Bandung\"",
+          "sourceLine": 54,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 50,
+          "label": "inputText \"Sukajadi\"",
+          "sourceLine": 55,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 51,
+          "label": "inputText \"40162\"",
+          "sourceLine": 56,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 52,
+          "label": "tapOn \"Simpan alamat\"",
+          "sourceLine": 57,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 53,
+          "label": "assertVisible \"Alamat berhasil disimpan.\"",
+          "sourceLine": 58,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 54,
+          "label": "assertVisible \"Keluarga\"",
+          "sourceLine": 59,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 55,
+          "label": "assertVisible \"Batas tiga alamat tercapai.\"",
+          "sourceLine": 60,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 56,
+          "label": "takeScreenshot \"task176-three-addresses.png\"",
+          "sourceLine": 61,
+          "status": "skipped",
+          "workedMs": 0
+        }
+      ],
+      "startedMs": 1791043006298,
+      "endedMs": 1791043006382
+    }
+  ],
+  "startedMs": 1791043006297,
+  "endedMs": 1791043006382
+}

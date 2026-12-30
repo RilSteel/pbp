@@ -1,0 +1,4 @@
+# Task 1.1 — frozen zone diff-stat vs HEAD (BASELINE).
+# Paths: ticket=src/app/api/pos/ src/app/api/payment/midtrans/webhook/ src/lib/order-status.ts  + effective=src/lib/pos-service.ts src/lib/midtrans-service.ts src/app/api/payment/midtrans src/app/api/webhook/midtrans src/lib/order-status.ts
+# DIFF-STAT-HASLINES: bila di bawah ini tidak kosong → GATE-RED (Task 2+ terblokir).
+

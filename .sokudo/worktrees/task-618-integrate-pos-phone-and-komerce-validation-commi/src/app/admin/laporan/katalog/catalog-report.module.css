@@ -1,0 +1,68 @@
+.page {
+  overflow-wrap: anywhere;
+}
+
+.table {
+  width: 100%;
+  min-width: 58rem;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  vertical-align: top;
+}
+
+@media print {
+  :global(body):has(.page) :global(*):not(.page):not(:has(.page)):not(.page *) {
+    display: none !important;
+  }
+
+  :global(body):has(.page),
+  :global(body):has(.page) :global(*):has(.page) {
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  .page {
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 10mm;
+  }
+
+  .paper,
+  .paper * {
+    background: white !important;
+    color: black !important;
+    border-color: black !important;
+    box-shadow: none !important;
+  }
+
+  .paper {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .controls {
+    display: none !important;
+  }
+
+  .table {
+    min-width: 0;
+    font-size: 9pt;
+  }
+
+  .table thead {
+    display: table-header-group;
+  }
+
+  .table tr {
+    break-inside: avoid;
+  }
+}

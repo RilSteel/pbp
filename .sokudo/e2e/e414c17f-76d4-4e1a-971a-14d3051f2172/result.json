@@ -1,0 +1,66 @@
+{
+  "runId": "e414c17f-76d4-4e1a-971a-14d3051f2172",
+  "workspace": "2df3d13a-bf44-4eb2-a4d6-dab1fd398112",
+  "trigger": "agent",
+  "workerId": "59f8bc0a-1fdd-44a8-89c4-cb415a287793",
+  "status": "passed",
+  "jobs": [
+    {
+      "flowPath": "e2e/fase-c-auth-screens.yaml",
+      "flowName": "fase-c-auth-screens",
+      "status": "passed",
+      "steps": [
+        {
+          "index": 0,
+          "label": "launchApp",
+          "sourceLine": 5,
+          "status": "success",
+          "workedMs": 449
+        },
+        {
+          "index": 1,
+          "label": "assertVisible \"Daftar Akun Baru\"",
+          "sourceLine": 6,
+          "status": "success",
+          "workedMs": 2
+        },
+        {
+          "index": 2,
+          "label": "takeScreenshot \"fase-c-register.png\"",
+          "sourceLine": 7,
+          "status": "success",
+          "workedMs": 35,
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/e414c17f-76d4-4e1a-971a-14d3051f2172/fase-c-auth-screens/fase-c-register-png.png"
+        },
+        {
+          "index": 3,
+          "label": "openLink \"http://localhost:3000/lupa-password\"",
+          "sourceLine": 8,
+          "status": "success",
+          "workedMs": 408
+        },
+        {
+          "index": 4,
+          "label": "assertVisible \"Lupa Password\"",
+          "sourceLine": 9,
+          "status": "success",
+          "workedMs": 2
+        },
+        {
+          "index": 5,
+          "label": "takeScreenshot \"fase-c-forgot-password.png\"",
+          "sourceLine": 10,
+          "status": "success",
+          "workedMs": 36,
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/e414c17f-76d4-4e1a-971a-14d3051f2172/fase-c-auth-screens/fase-c-forgot-password-png.png"
+        }
+      ],
+      "startedMs": 1793298325666,
+      "endedMs": 1793298326603
+    }
+  ],
+  "startedMs": 1793298325666,
+  "endedMs": 1793298326603,
+  "tabOnEnd": "close",
+  "pageCommitted": true
+}

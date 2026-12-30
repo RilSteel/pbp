@@ -1,0 +1,408 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* ==========================
+     MONOCHROME COLOR SYSTEM — Fragrance de la Vie
+     Named after fragrance/paper materials, not generic gray-1/gray-2
+     ========================== */
+
+  --color-background: #F7F6F3;   /* Paper */
+  --color-surface: #FFFFFF;      /* Bone */
+  --color-surface-soft: #EFEDE9; /* Paper, one step down */
+
+  --color-primary: #161513;      /* Ink — used as primary action color instead of blue */
+  --color-primary-hover: #2B2926;
+  --color-accent: #33402F;       /* Moss — botanical olive, active/nav/focus accent */
+  --color-moss: #33402F;         /* alias eksplisit buat active-state nav & indicator */
+
+  --color-heading: #161513;      /* Ink */
+  --color-text-main: #37342F;    /* slightly softened Ink, easier for long body text */
+  --color-text-muted: #5E5A55;   /* darkened dari #6B6763 — 6.33:1 di Paper, headroom AA */
+  --color-text-placeholder: #8B8783; /* original Smoke — 3.30:1, LARGE TEXT / labels / placeholders ONLY, never body copy */
+
+  --color-border: #D8D5D0;       /* Mist */
+
+   --color-btn: #161513;          /* Ink */
+
+   --color-success: #37503F;      /* sage-tua — 8.82:1 putih-di-atasnya, ganti WA-green #25D366 (2.0:1) */
+    --color-warning: #7A6A3D;      /* verified: 5.1:1+ on Paper, muted amber-gray */
+    --color-danger: #6E3B35;       /* brick — 8.97:1 putih-di-atasnya (was #7A4A45) */
+
+   /* Aksen per keluarga aroma — SENGAJA dipertahankan berwarna (bukan
+      di-grayscale), karena fungsinya informatif (bantu user kenali
+      keluarga aroma sekilas). Ini "satu aksesoris" yang dipertahankan
+      di tengah desain monokrom, bukan kelalaian. Kalau kamu mau versi
+      monokrom PENUH tanpa pengecualian, tinggal ganti semua ke shade
+      Charcoal/Smoke — tapi badge accord jadi kurang gampang dibedain
+      sekilas mata. */
+   --color-accord-floral: #7E4C5E;
+   --color-accord-woody: #455245;
+   --color-accord-citrus: #7A562E;
+   --color-accord-fruity: #6E4560;
+   --color-accord-oriental: #7A6535;
+   --color-accord-aquatic: #386163;
+   --color-accord-gourmand: #634E3F;
+   --color-accord-spicy: #6E3B35;
+   --color-accord-aromatic: #525F3D;
+
+  /* Semantic button tokens for light mode */
+  --color-button-bg: #161513;
+  --color-button-text: #FFFFFF;
+  --color-button-bg-alt: #FFFFFF;
+  --color-button-text-alt: #161513;
+  --color-button-danger-bg: #6E3B35;
+  --color-button-danger-text: #FFFFFF;
+  --color-button-danger-hover: #7E4C46;
+  --color-button-disabled: #D8D5D0;
+
+  /* ==========================
+     TYPOGRAPHY
+     Cormorant Garamond: elegan editorial, asosiasi premium parfum
+     DM Sans: netral body, tidak bersaing dengan display face
+     ========================== */
+
+  --font-cormorant: "Cormorant Garamond", serif;
+  --font-dm: "DM Sans", sans-serif;
+
+  --tracking-display: -0.02em;
+  --tracking-heading: -0.01em;
+  --tracking-nav: 0.14em;
+  --tracking-label: 0.09em;
+
+  --leading-display: 0.98;
+  --leading-heading: 1.1;
+  --leading-body: 1.7;
+
+  /* ==========================
+     SHADOWS — monokrom, tanpa tint warna
+     ========================== */
+
+  --shadow-soft: 0 20px 60px rgba(22, 21, 19, 0.08);
+  --shadow-card: 0 12px 36px rgba(22, 21, 19, 0.06);
+}
+
+/* ==========================
+   DARK MODE
+   ========================== */
+
+.dark {
+  --color-background: #161513;   /* Ink */
+  --color-surface: #211F1C;
+  --color-surface-soft: #2B2926;
+
+  --color-primary: #F7F6F3;      /* Paper, inverted */
+  --color-primary-hover: #D8D5D0;
+  --color-accent: #B9C4B3;       /* Moss terang — 10.09:1 di Ink */
+  --color-moss: #B9C4B3;
+
+  --color-heading: #F7F6F3;
+  --color-text-main: #E4E1DC;
+  --color-text-muted: #B5B0A9;   /* ~8.5:1 di Ink (klaim lama 12.47:1 dikoreksi), tetap lolos AA */
+  --color-text-placeholder: #8B8783;
+
+  --color-border: #3A3733;
+
+  --color-btn: #F7F6F3;
+
+  --color-success: #A8BFAE;
+  --color-warning: #C9B37F;
+  --color-danger: #D3A49D;
+
+  --color-accord-floral: #C98FA5;
+  --color-accord-woody: #92A892;
+  --color-accord-citrus: #C6A05F;
+  --color-accord-fruity: #B58FAA;
+  --color-accord-oriental: #C6B07A;
+  --color-accord-aquatic: #7FAEB0;
+  --color-accord-gourmand: #B79C86;
+  --color-accord-spicy: #C98F87;
+  --color-accord-aromatic: #A3B58C;
+
+  /* Semantic button tokens for dark mode */
+  --color-button-bg: #F7F6F3;
+  --color-button-text: #161513;
+  --color-button-bg-alt: #211F1C;
+  --color-button-text-alt: #F7F6F3;
+  --color-button-danger-bg: #D3A49D;
+  --color-button-danger-text: #161513;
+  --color-button-danger-hover: #C1928B;
+  --color-button-disabled: #3A3733;
+
+  --shadow-soft: 0 20px 60px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.4);
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-text-main);
+    font-family: var(--font-dm);
+    line-height: var(--leading-body);
+    font-weight: 400;
+    overflow-x: hidden;
+
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-cormorant);
+    color: var(--color-heading);
+    font-weight: 500;
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  a {
+    transition:
+      color .3s ease,
+      opacity .3s ease;
+  }
+
+  /* Focus terlihat yang konsisten di semua kontrol interaktif
+     (input/select/chip/link di luar <Button /> hanya punya
+     focus:border-primary yang nyaris tak terlihat). */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline-color: Highlight;
+    }
+  }
+
+  button {
+    transition:
+      background-color .3s ease,
+      transform .3s ease,
+      box-shadow .3s ease;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@layer utilities {
+
+  /* ==========================
+     BACKGROUNDS — radial tints diganti ke Ink, bukan biru
+     ========================== */
+
+  .bg-radial-primary {
+    background:
+      radial-gradient(
+        circle,
+        rgba(22, 21, 19, .06) 0%,
+        transparent 70%
+      );
+  }
+
+  .bg-radial-accent {
+    background:
+      radial-gradient(
+        circle,
+        rgba(74, 71, 68, .05) 0%,
+        transparent 70%
+      );
+  }
+
+  .bg-winter-gradient {
+    background:
+      linear-gradient(
+        180deg,
+        #FFFFFF 0%,
+        #F7F6F3 40%,
+        #EFEDE9 100%
+      );
+  }
+
+  /* ==========================
+     TYPOGRAPHY
+     ========================== */
+
+  .hero-title {
+    font-family: var(--font-cormorant);
+    font-size: clamp(4rem, 8vw, 7rem);
+    font-weight: 400;
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .section-title {
+    font-family: var(--font-cormorant);
+    font-weight: 500;
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .nav-link {
+    font-family: var(--font-dm);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-nav);
+    font-size: .85rem;
+    font-weight: 500;
+  }
+
+  .label-text {
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    font-size: .75rem;
+    font-weight: 600;
+  }
+
+  /* ==========================
+     COMPONENT HELPERS
+     ========================== */
+
+  .glass-card {
+    background: rgba(255,255,255,.72);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .dark .glass-card {
+    background: rgba(33, 31, 28, .72);
+  }
+
+  .luxury-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+    border-radius: 1.5rem;
+  }
+
+  .luxury-divider {
+    border-color: var(--color-border);
+  }
+
+  .dark .bg-winter-gradient {
+    background:
+      linear-gradient(
+        180deg,
+        #211F1C 0%,
+        #161513 40%,
+        #2B2926 100%
+      );
+  }
+
+  /* ==========================
+     BUTTON UTILITIES — semantic, using CSS variables
+     ========================== */
+
+  .btn-primary {
+    @apply bg-button-bg text-button-text px-6 py-3 text-sm font-medium
+           rounded-full transition-colors duration-200
+           hover:bg-primary active:bg-primary-hover disabled:opacity-50
+           border-none cursor-pointer focus:outline-none focus:ring-2;
+  }
+
+  .btn-secondary {
+    @apply bg-button-bg-alt text-button-text-alt border border-border px-6 py-3
+           text-sm font-medium rounded-full transition-colors
+           duration-200 hover:text-primary active:text-primary-hover disabled:opacity-50
+           border-none cursor-pointer focus:outline-none focus:ring-2;
+  }
+
+  .btn-danger {
+    @apply bg-button-danger-bg text-button-danger-text px-6 py-3 text-sm font-medium
+           rounded-full transition-colors duration-200
+           hover:bg-button-danger-hover active:bg-button-danger-hover disabled:opacity-50
+           border-none cursor-pointer focus:outline-none focus:ring-2;
+  }
+}
+
+/* ==========================
+   ANIMATIONS — tidak diubah
+   ========================== */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatCard {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translateY(0);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) translateY(-12px);
+  }
+}
+
+@keyframes floatBadge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  button:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .receipt-container {
+    width: 80mm;
+    margin: 0 auto;
+    padding: 10mm;
+    box-shadow: none;
+    border: 1px solid #000;
+    page-break-inside: avoid;
+  }
+  .receipt-header {
+    text-align: center;
+  }
+  body {
+    background: white;
+    font-size: 12px;
+  }
+  h1, h2 {
+    color: #000;
+  }
+}

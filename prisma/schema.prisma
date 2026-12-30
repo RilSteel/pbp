@@ -1,0 +1,721 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id             String    @id @default(cuid())
+  name           String?
+  email          String?   @unique
+  emailVerified  DateTime?
+  image          String?
+  role           String    @default("user")
+  bio            String?
+  website        String?
+  passwordHash   String?
+  sessionVersion Int       @default(0)
+
+  accounts              Account[]
+  sessions              Session[]
+  reviews               Review[]
+  collections           Collection[]
+  performanceVotes      PerformanceVote[]
+  helpfulVotes          HelpfulVote[]
+  cart                  Cart?
+  addresses             Address[]
+  orders                Order[]
+  purchaseOrdersCreated PurchaseOrder[]   @relation("PurchaseOrderCreator")
+  goodsReceiptsCreated  GoodsReceipt[]    @relation("GoodsReceiptCreator")
+  processedOrders       Order[]           @relation("processedByOrders")
+  idempotencyKeys       IdempotencyKey[]
+
+  createdAt DateTime @default(now())
+
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  email     String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([email])
+  @@map("password_reset_tokens")
+}
+
+model RateLimitEntry {
+  key     String   @id
+  count   Int      @default(1)
+  resetAt DateTime
+
+  @@index([resetAt])
+  @@map("rate_limit_entries")
+}
+
+model RateLimitBucket {
+  key         String   @id
+  count       Int      @default(1)
+  windowStart DateTime @map("window_start") @db.Timestamptz(3)
+
+  @@index([windowStart])
+  @@map("rate_limit_buckets")
+}
+
+model Brand {
+  id                 String              @id @default(cuid())
+  name               String              @unique
+  slug               String              @unique
+  parfums            Parfum[]
+  purchaseOrderItems PurchaseOrderItem[]
+
+  @@map("brands")
+}
+
+model Note {
+  id          String  @id @default(cuid())
+  label       String  @unique
+  slug        String  @unique
+  emoji       String
+  imageUrl    String?
+  category    String // Floral / Woody / Citrus / Spicy / Gourmand / Aquatic / Resinous
+  description String  @db.Text
+  color       String // kelas Tailwind background, dicopy dari notes.ts
+  accent      String // hex color
+
+  parfumNotes ParfumNote[]
+
+  @@map("notes")
+}
+
+enum NotePosition {
+  TOP
+  MIDDLE
+  BASE
+}
+
+model ParfumNote {
+  id       String       @id @default(cuid())
+  parfumId String
+  noteId   String
+  position NotePosition
+
+  parfum Parfum @relation(fields: [parfumId], references: [id], onDelete: Cascade)
+  note   Note   @relation(fields: [noteId], references: [id], onDelete: Restrict)
+
+  @@unique([parfumId, noteId, position])
+  @@map("parfum_notes")
+}
+
+model AccordTag {
+  id      String         @id @default(cuid())
+  name    String         @unique // Woody, Floral, Citrus, Spicy, Oriental, Aquatic, Gourmand, Aromatic, dst
+  parfums ParfumAccord[]
+
+  @@map("accord_tags")
+}
+
+model ParfumAccord {
+  parfumId String
+  tagId    String
+
+  order Int @default(0)
+
+  parfum Parfum    @relation(fields: [parfumId], references: [id], onDelete: Cascade)
+  tag    AccordTag @relation(fields: [tagId], references: [id], onDelete: Restrict)
+
+  @@id([parfumId, tagId])
+  @@map("parfum_accords")
+}
+
+model Parfum {
+  id             String  @id @default(cuid())
+  name           String
+  slug           String  @unique
+  brandId        String
+  rating         Float   @default(0) // cache/denormalized dari AVG(Review.rating) — update tiap ada review baru
+  longevityLabel String? // "10–12 jam" — label tampilan (tetap disimpan apa adanya)
+  emoji          String
+  imageUrl       String?
+  bgGradient     String  @db.Text
+  large          Boolean @default(false) // dipakai buat card besar di homepage
+
+  year          Int? // opsional — data riset asli gak selalu nemu tahun rilis (mis. Daarej Pour Homme Extrait, 12 Juli 2026)
+  concentration String? // Eau de Parfum / Extrait de Parfum / dst
+  sillage       String? // Sedang / Kuat / Sangat Kuat
+  projection    String? // Sedang / Kuat / Sangat Kuat
+  gender        Gender
+  description   String  @db.Text
+  dupeInfo      String? @db.Text // "Sering dibandingkan dengan X" — differentiator utama (roadmap sejak awal), field ini baru diisi 12 Juli 2026 dari riset tim 2
+
+  hasVariants Boolean @default(false)
+
+  price      Float? // Harga dalam Rupiah (null kalau belum diisi)
+  volume     Int? // Volume dalam ml (50, 100, dll)
+  weightGram Int    @default(1000)
+
+  stock Int @default(0)
+
+  brand              Brand               @relation(fields: [brandId], references: [id])
+  notes              ParfumNote[]
+  accords            ParfumAccord[]
+  reviews            Review[]
+  collections        Collection[]
+  performanceVotes   PerformanceVote[]
+  variants           ParfumVariant[]
+  cartItems          CartItem[]
+  orderItems         OrderItem[]
+  stockMovements     StockMovement[]
+  purchaseOrderItems PurchaseOrderItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([name])
+  @@index([brandId])
+  @@index([price])
+  @@index([rating])
+  @@index([stock])
+  @@map("parfums")
+}
+
+model ParfumVariant {
+  id         String   @id @default(cuid())
+  parfumId   String
+  volumeMl   Int
+  price      Int?
+  stock      Int
+  weightGram Int
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  parfum             Parfum              @relation(fields: [parfumId], references: [id], onDelete: Cascade)
+  cartItems          CartItem[]
+  orderItems         OrderItem[]
+  stockMovements     StockMovement[]
+  purchaseOrderItems PurchaseOrderItem[]
+
+  @@unique([parfumId, volumeMl])
+  @@index([parfumId, isActive])
+  @@map("parfum_variants")
+}
+
+enum Gender {
+  UNISEX
+  PRIA
+  WANITA
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  PROCESSING
+  SHIPPED
+  COMPLETED
+  CANCELLED
+
+  @@map("order_status")
+}
+
+enum OrderChannel {
+  ONLINE
+  POS
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  parfumId   String
+  userId     String
+  rating     Int // 1-5, divalidasi juga di ReviewComposer.tsx sisi client
+  text       String   @db.Text
+  helpful    Int      @default(0) // denormalized count dari HelpfulVote — diupdate tiap vote
+  isSeedData Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  parfum Parfum        @relation(fields: [parfumId], references: [id], onDelete: Cascade)
+  user   User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  votes  HelpfulVote[]
+
+  orderItemId String?    @unique
+  orderItem   OrderItem? @relation(fields: [orderItemId], references: [id], onDelete: SetNull)
+
+  orderId String?
+  order   Order?  @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, orderId, parfumId])
+  @@index([parfumId])
+  @@map("reviews")
+}
+
+model HelpfulVote {
+  id       String @id @default(cuid())
+  userId   String
+  reviewId String
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  review Review @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, reviewId])
+  @@map("helpful_votes")
+}
+
+model PerformanceVote {
+  id         String   @id @default(cuid())
+  parfumId   String
+  userId     String
+  longevity  Int // 1-5
+  sillage    Int // 1-5
+  projection Int // 1-5
+  isSeedData Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  parfum Parfum @relation(fields: [parfumId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([parfumId, userId])
+  @@map("performance_votes")
+}
+
+model Collection {
+  id        String   @id @default(cuid())
+  userId    String
+  parfumId  String
+  createdAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parfum Parfum @relation(fields: [parfumId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, parfumId])
+  @@map("collections")
+}
+
+model Artikel {
+  id         String  @id @default(cuid())
+  title      String
+  slug       String  @unique
+  tag        String // Review / Panduan Pemula / Edukasi / Panduan / Rekomendasi
+  author     String  @default("Tim Redaksi")
+  readTime   String // "8 menit baca" — label tampilan, tetap string
+  emoji      String
+  imageUrl   String?
+  bgGradient String  @db.Text
+  excerpt    String  @db.Text
+  large      Boolean @default(false)
+
+  views Int @default(0)
+  likes Int @default(0)
+
+  content     ArtikelContentBlock[]
+  publishedAt DateTime              @default(now()) // pengganti field `date` string ("20 Mei 2026") — parsing jadi DateTime asli
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("artikels")
+}
+
+enum ArtikelBlockType {
+  PARAGRAPH
+  HEADING
+  CALLOUT
+}
+
+model ArtikelContentBlock {
+  id        String           @id @default(cuid())
+  artikelId String
+  type      ArtikelBlockType
+  text      String           @db.Text
+  order     Int
+
+  artikel Artikel @relation(fields: [artikelId], references: [id], onDelete: Cascade)
+
+  @@unique([artikelId, order])
+  @@map("artikel_content_blocks")
+}
+
+model Cart {
+  id        String     @id @default(cuid())
+  userId    String     @unique
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     CartItem[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@map("carts")
+}
+
+model CartItem {
+  id                String         @id @default(cuid())
+  cartId            String
+  cart              Cart           @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  parfumId          String
+  parfum            Parfum         @relation(fields: [parfumId], references: [id], onDelete: Cascade)
+  inventoryKind     InventoryKind  @default(LEGACY)
+  variantId         String?
+  variant           ParfumVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  variantIdSnapshot String?
+  variantVolumeMl   Int?
+  variantLabel      String?
+  quantity          Int            @default(1)
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  @@unique([cartId, parfumId])
+  @@index([parfumId])
+  @@index([variantId])
+  @@map("cart_items")
+}
+
+model Address {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label          String
+  recipientName  String
+  recipientPhone String
+  detailAddress  String   @db.Text
+  destinationId  String?
+  provinceCity   String
+  provinceName   String
+  cityName       String
+  districtName   String
+  postalCode     String
+  isDefault      Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([userId])
+  @@map("addresses")
+}
+
+model Order {
+  id                String       @id @default(cuid())
+  userId            String?
+  user              User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userEmailSnapshot String?
+  status            OrderStatus  @default(PENDING_PAYMENT)
+  channel           OrderChannel @default(ONLINE)
+  recipientName     String?
+  recipientPhone    String?
+  fullAddress       String?      @db.Text
+  provinceName      String?
+  cityName          String?
+  districtName      String?
+  postalCode        String?
+  rajaOngkirCityId  String?
+  courier           String?
+  service           String?
+  subtotal          Int
+  shippingCost      Int?
+  total             Int
+  items             OrderItem[]
+  reviews           Review[]
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  idempotencyKey          String?
+  idempotencyKeyExpiresAt DateTime?
+
+  expiresAt      DateTime?
+  paidAt         DateTime?
+  processingAt   DateTime?
+  shippedAt      DateTime?
+  completedAt    DateTime?
+  cancelledAt    DateTime?
+  cancelReason   String?   @db.Text
+  trackingNumber String?
+
+  processedByUserId String?
+  processedBy       User?   @relation("processedByOrders", fields: [processedByUserId], references: [id], onDelete: SetNull)
+
+  idempotencyRecord IdempotencyKey?
+
+  paymentMethod        String? // "cash" | "midtrans" | "qris" | "bank_transfer"
+  paymentTransactionId String? // Transaction ID dari payment gateway
+  paymentStatus        String? // "pending", "capture", "settlement", "expire", "cancel", "deny"
+  snapToken            String?
+  snapTokenExpiry      DateTime?
+
+  statusHistory OrderStatusHistory[]
+
+  paymentLogs PaymentLog[]
+
+  stockMovements StockMovement[]
+
+  @@unique([userId, idempotencyKey])
+  @@index([userId, createdAt])
+  @@index([status])
+  @@map("orders")
+}
+
+model OrderItem {
+  id                String         @id @default(cuid())
+  orderId           String
+  order             Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  parfumId          String?
+  parfum            Parfum?        @relation(fields: [parfumId], references: [id], onDelete: SetNull)
+  inventoryKind     InventoryKind  @default(LEGACY)
+  variantId         String?
+  variant           ParfumVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  parfumName        String
+  variantIdSnapshot String?
+  variantVolumeMl   Int?
+  variantLabel      String?
+  priceAtOrder      Int
+  quantity          Int
+
+  weightGramsSnapshot Int?
+
+  review Review?
+
+  @@index([orderId])
+  @@index([parfumId])
+  @@index([variantId])
+  @@map("order_items")
+}
+
+enum IdempotencyStatus {
+  PENDING
+  COMPLETED
+}
+
+enum InventoryKind {
+  LEGACY
+  VARIANT
+
+  @@map("inventory_kind")
+}
+
+model IdempotencyKey {
+  key             String            @id
+  userId          String?
+  user            User?             @relation(fields: [userId], references: [id], onDelete: SetNull)
+  clientIp        String?
+  fingerprintHash String?
+  status          IdempotencyStatus @default(PENDING)
+  orderId         String?           @unique
+  order           Order?            @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  payloadHash     String?
+  expiresAt       DateTime
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  @@index([expiresAt])
+  @@map("idempotency_keys")
+}
+
+model OrderStatusHistory {
+  id        String       @id @default(cuid())
+  orderId   String
+  from      OrderStatus? // null = entri pertama (order dibuat)
+  to        OrderStatus
+  changedBy String? // userId admin, atau "system" untuk cron/expiry
+  createdAt DateTime     @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@map("order_status_history")
+}
+
+model PaymentLog {
+  id                    String   @id @default(cuid())
+  orderId               String
+  order                 Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  midtransTransactionId String
+  transactionStatus     String
+  createdAt             DateTime @default(now())
+
+  @@unique([orderId, midtransTransactionId, transactionStatus])
+  @@index([orderId])
+  @@map("payment_logs")
+}
+
+enum StockMovementType {
+  SALE
+  CANCEL_RESTORE
+  EXPIRE_RESTORE
+  ADJUSTMENT
+  OPENING_BALANCE
+  PO_RECEIPT
+}
+
+enum PurchaseOrderStatus {
+  DRAFT
+  ORDERED
+  PARTIALLY_RECEIVED
+  RECEIVED
+  CANCELLED
+}
+
+model Supplier {
+  id          String   @id @default(cuid())
+  name        String
+  contactName String?
+  phone       String?
+  email       String?
+  address     String?  @db.Text
+  notes       String?  @db.Text
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  purchaseOrders PurchaseOrder[]
+
+  @@map("suppliers")
+}
+
+model PurchaseOrder {
+  id          String              @id @default(cuid())
+  poNumber    String              @unique
+  supplierId  String
+  status      PurchaseOrderStatus @default(DRAFT)
+  note        String?             @db.Text
+  orderedAt   DateTime?
+  cancelledAt DateTime?
+  createdBy   String
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  supplier Supplier            @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  creator  User                @relation("PurchaseOrderCreator", fields: [createdBy], references: [id])
+  items    PurchaseOrderItem[]
+  receipts GoodsReceipt[]
+
+  @@index([status])
+  @@index([supplierId])
+  @@map("purchase_orders")
+}
+
+model PurchaseOrderItem {
+  id                String        @id @default(cuid())
+  purchaseOrderId   String
+  parfumId          String?
+  inventoryKind     InventoryKind @default(LEGACY)
+  variantId         String?
+  variantIdSnapshot String?
+  variantVolumeMl   Int?
+  variantLabel      String?
+  parfumName        String
+  brandId           String?
+  brandName         String?
+  qtyOrdered        Int
+  qtyReceived       Int           @default(0)
+  unitCost          Int
+
+  purchaseOrder PurchaseOrder      @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  parfum        Parfum?            @relation(fields: [parfumId], references: [id], onDelete: SetNull)
+  variant       ParfumVariant?     @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  brand         Brand?             @relation(fields: [brandId], references: [id], onDelete: SetNull)
+  receiptItems  GoodsReceiptItem[]
+
+  @@unique([purchaseOrderId, parfumId])
+  @@index([parfumId])
+  @@index([variantId])
+  @@map("purchase_order_items")
+}
+
+model GoodsReceipt {
+  id              String   @id @default(cuid())
+  purchaseOrderId String
+  requestId       String   @unique
+  note            String?  @db.Text
+  receivedAt      DateTime @default(now())
+  createdBy       String
+
+  purchaseOrder  PurchaseOrder      @relation(fields: [purchaseOrderId], references: [id], onDelete: Restrict)
+  creator        User               @relation("GoodsReceiptCreator", fields: [createdBy], references: [id])
+  items          GoodsReceiptItem[]
+  stockMovements StockMovement[]
+
+  @@map("goods_receipts")
+}
+
+model GoodsReceiptItem {
+  id                  String @id @default(cuid())
+  goodsReceiptId      String
+  purchaseOrderItemId String
+  qty                 Int
+
+  goodsReceipt      GoodsReceipt      @relation(fields: [goodsReceiptId], references: [id], onDelete: Cascade)
+  purchaseOrderItem PurchaseOrderItem @relation(fields: [purchaseOrderItemId], references: [id], onDelete: Restrict)
+
+  @@map("goods_receipt_items")
+}
+
+model StockMovement {
+  id                String            @id @default(cuid())
+  seq               Int               @unique @default(autoincrement())
+  parfumId          String?
+  parfum            Parfum?           @relation(fields: [parfumId], references: [id], onDelete: SetNull)
+  inventoryKind     InventoryKind     @default(LEGACY)
+  variantId         String?
+  variant           ParfumVariant?    @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  parfumName        String
+  variantIdSnapshot String?
+  variantVolumeMl   Int?
+  variantLabel      String?
+  delta             Int
+  stockAfter        Int
+  type              StockMovementType
+  reason            String            @db.Text
+  orderId           String?
+  order             Order?            @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  goodsReceiptId    String?
+  goodsReceipt      GoodsReceipt?     @relation(fields: [goodsReceiptId], references: [id], onDelete: SetNull)
+  createdBy         String?
+  createdAt         DateTime          @default(now())
+
+  @@index([parfumId, seq])
+  @@index([variantId, seq])
+  @@index([orderId])
+  @@index([goodsReceiptId])
+  @@map("stock_movements")
+}

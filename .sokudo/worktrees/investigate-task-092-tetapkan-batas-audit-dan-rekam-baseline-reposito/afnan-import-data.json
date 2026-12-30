@@ -1,0 +1,1955 @@
+[
+  {
+    "name": "9 Am pour femme 100ml",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Sedang",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "WANITA",
+    "description": "Varian wanita dari lini 9AM AFNAN, dibuka segar dengan grapefruit dan bergamot, mengalir ke buah beri dan black currant, ditutup musk-amber hangat.",
+    "notes": [
+      {
+        "label": "Grapefruit",
+        "position": "TOP"
+      },
+      {
+        "label": "Bergamot",
+        "position": "TOP"
+      },
+      {
+        "label": "Mandarin",
+        "position": "TOP"
+      },
+      {
+        "label": "Musk",
+        "position": "BASE"
+      },
+      {
+        "label": "Amber",
+        "position": "BASE"
+      },
+      {
+        "label": "Orange",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Citrus",
+        "order": 1
+      },
+      {
+        "name": "Fruity",
+        "order": 2
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "9 Pm White",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Sedang",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "WANITA",
+    "description": "Bagian dari lini 9PM AFNAN dengan karakter floral-woody yang lebih lembut, mengikuti pola varian 'Pour Femme' di lini ini. Formula spesifik untuk edisi 'White' belum terverifikasi.",
+    "notes": [],
+    "accords": [
+      {
+        "name": "Floral",
+        "order": 1
+      },
+      {
+        "name": "Woody",
+        "order": 2
+      }
+    ],
+    "tingkatKeyakinan": "Estimasi family/brand"
+  },
+  {
+    "name": "9AM Dive biru",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Sedang",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "WANITA",
+    "description": "Bagian dari lini 9AM AFNAN; nama 'Dive' mengindikasikan karakter aquatic-segar, namun formula pasti belum ditemukan datanya.",
+    "notes": [],
+    "accords": [
+      {
+        "name": "Aquatic",
+        "order": 1
+      },
+      {
+        "name": "Citrus",
+        "order": 2
+      }
+    ],
+    "tingkatKeyakinan": "Estimasi family/brand"
+  },
+  {
+    "name": "9PM 100ml",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Kuat",
+    "projection": "Kuat",
+    "longevityLabel": "Tahan Lama (8–12 jam)",
+    "gender": "PRIA",
+    "description": "9PM adalah salah satu produk andalan AFNAN, dibuka dengan bergamot-lavender-cinnamon, hati orange blossom, dan dasar vanilla-tonka-amber yang hangat dan tahan lama.",
+    "notes": [
+      {
+        "label": "Bergamot",
+        "position": "TOP"
+      },
+      {
+        "label": "Lavender",
+        "position": "TOP"
+      },
+      {
+        "label": "Cinnamon",
+        "position": "TOP"
+      },
+      {
+        "label": "Orange Blossom",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Vanilla",
+        "position": "BASE"
+      },
+      {
+        "label": "Tonka Bean",
+        "position": "BASE"
+      },
+      {
+        "label": "Amber",
+        "position": "BASE"
+      },
+      {
+        "label": "Patchouli",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Oriental",
+        "order": 1
+      },
+      {
+        "name": "Aromatic",
+        "order": 2
+      },
+      {
+        "name": "Spicy",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "9PM Elixir 100ml",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Kuat",
+    "projection": "Kuat",
+    "longevityLabel": "Tahan Lama (8–12 jam)",
+    "gender": "UNISEX",
+    "description": "9PM Elixir (2025) membawa pembukaan rempah hangat nutmeg-elemi-cardamom menuju dasar patchouli-vanilla yang elegan.",
+    "notes": [
+      {
+        "label": "Nutmeg",
+        "position": "TOP"
+      },
+      {
+        "label": "Elemi",
+        "position": "TOP"
+      },
+      {
+        "label": "Cardamom",
+        "position": "TOP"
+      },
+      {
+        "label": "Lavender",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Labdanum",
+        "position": "BASE"
+      },
+      {
+        "label": "Patchouli",
+        "position": "BASE"
+      },
+      {
+        "label": "Vanilla",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Oriental",
+        "order": 1
+      },
+      {
+        "name": "Spicy",
+        "order": 2
+      },
+      {
+        "name": "Woody",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "9PM Night Out Extrait 100ml",
+    "brand": "AFNAN",
+    "concentration": "Parfum (Extrait de Parfum): 20–40%",
+    "sillage": "Kuat",
+    "projection": "Kuat",
+    "longevityLabel": "Sangat Tahan Lama (12+ jam)",
+    "gender": "UNISEX",
+    "description": "9PM Night Out versi Extrait, karakter gourmand-woody malam hari dengan sentuhan cognac dan buah eksotis di pembukaan, base tonka-patchouli yang tahan lama.",
+    "notes": [
+      {
+        "label": "Lavender",
+        "position": "TOP"
+      },
+      {
+        "label": "Bergamot",
+        "position": "TOP"
+      },
+      {
+        "label": "Caramel",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Suede",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Cardamom",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Cedar",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Tonka Bean",
+        "position": "BASE"
+      },
+      {
+        "label": "Ambroxan",
+        "position": "BASE"
+      },
+      {
+        "label": "Patchouli",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Gourmand",
+        "order": 1
+      },
+      {
+        "name": "Woody",
+        "order": 2
+      },
+      {
+        "name": "Oriental",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "9PM Rebel 100ml",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Kuat",
+    "projection": "Kuat",
+    "longevityLabel": "Tahan Lama (8–12 jam)",
+    "gender": "PRIA",
+    "description": "9PM Rebel adalah varian fruity-woody dari lini 9PM, dibuka dengan mandarin-pineapple-green apple lalu turun ke dasar caramel-ambergris-musk yang manis dan maskulin.",
+    "notes": [
+      {
+        "label": "Mandarin",
+        "position": "TOP"
+      },
+      {
+        "label": "Pineapple",
+        "position": "TOP"
+      },
+      {
+        "label": "Green Apple",
+        "position": "TOP"
+      },
+      {
+        "label": "Cedar",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Oakmoss",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Vanilla",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Caramel",
+        "position": "BASE"
+      },
+      {
+        "label": "Dry Woods",
+        "position": "BASE"
+      },
+      {
+        "label": "Ambergris",
+        "position": "BASE"
+      },
+      {
+        "label": "Musk",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Fruity",
+        "order": 1
+      },
+      {
+        "name": "Woody",
+        "order": 2
+      },
+      {
+        "name": "Gourmand",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Delicius Buqet",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Sedang",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "WANITA",
+    "description": "Delicious Bouquet (di katalog tertulis 'Delicius') dari koleksi Bouquet AFNAN, karakter gourmand-floral manis, lemon-bergamot di awal dan vanilla-musk-caramel di dasar.",
+    "notes": [
+      {
+        "label": "Lemon",
+        "position": "TOP"
+      },
+      {
+        "label": "Bergamot",
+        "position": "TOP"
+      },
+      {
+        "label": "White Flowers",
+        "position": "TOP"
+      },
+      {
+        "label": "Sweet Notes",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Praline",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Orange Blossom",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Vanilla",
+        "position": "BASE"
+      },
+      {
+        "label": "Musk",
+        "position": "BASE"
+      },
+      {
+        "label": "Tonka Bean",
+        "position": "BASE"
+      },
+      {
+        "label": "Caramel",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Gourmand",
+        "order": 1
+      },
+      {
+        "name": "Floral",
+        "order": 2
+      },
+      {
+        "name": "Oriental",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Floral bouqet",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Sedang",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "WANITA",
+    "description": "Nama 'Floral Bouquet' kemungkinan merujuk ke salah satu produk koleksi Bouquet AFNAN (feminin, floral), tapi produk dengan nama persis ini belum ditemukan datanya.",
+    "notes": [],
+    "accords": [
+      {
+        "name": "Floral",
+        "order": 1
+      }
+    ],
+    "tingkatKeyakinan": "Estimasi family/brand"
+  },
+  {
+    "name": "Historic omelda",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Kuat",
+    "projection": "Kuat",
+    "longevityLabel": "Tahan Lama (8–12 jam)",
+    "gender": "UNISEX",
+    "description": "Historic Olmeda (di katalog tertulis 'omelda') dari lini Historic AFNAN (2022), karakter aromatic-spicy dengan grapefruit-pink pepper di awal dan ambergris-musk-patchouli di dasar.",
+    "notes": [
+      {
+        "label": "Grapefruit",
+        "position": "TOP"
+      },
+      {
+        "label": "Pink Pepper",
+        "position": "TOP"
+      },
+      {
+        "label": "Cardamom",
+        "position": "TOP"
+      },
+      {
+        "label": "Bergamot",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Cedar",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Nutmeg",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Jasmine",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Ambergris",
+        "position": "BASE"
+      },
+      {
+        "label": "Musk",
+        "position": "BASE"
+      },
+      {
+        "label": "Patchouli",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Aromatic",
+        "order": 1
+      },
+      {
+        "name": "Spicy",
+        "order": 2
+      },
+      {
+        "name": "Woody",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Historik Sahara",
+    "brand": "AFNAN",
+    "concentration": "Parfum (Extrait de Parfum): 20–40%",
+    "sillage": "Kuat",
+    "projection": "Kuat",
+    "longevityLabel": "Tahan Lama (8–12 jam)",
+    "gender": "UNISEX",
+    "description": "Historic Sahara dari lini Historic AFNAN (2025), karakter oriental vanilla hangat dengan cardamom-cinnamon di awal dan praline-tonka-musk di dasar.",
+    "notes": [
+      {
+        "label": "Cardamom",
+        "position": "TOP"
+      },
+      {
+        "label": "Cinnamon",
+        "position": "TOP"
+      },
+      {
+        "label": "Bergamot",
+        "position": "TOP"
+      },
+      {
+        "label": "Vanilla",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Elemi",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Sweet Notes",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Praline",
+        "position": "BASE"
+      },
+      {
+        "label": "Bitter Almond",
+        "position": "BASE"
+      },
+      {
+        "label": "Tonka Bean",
+        "position": "BASE"
+      },
+      {
+        "label": "Ambroxan",
+        "position": "BASE"
+      },
+      {
+        "label": "Musk",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Oriental",
+        "order": 1
+      },
+      {
+        "name": "Gourmand",
+        "order": 2
+      },
+      {
+        "name": "Spicy",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Historik doria",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Sedang",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "UNISEX",
+    "description": "Historic Doria dari lini Historic AFNAN (2022), karakter floral dengan lemon-orange blossom di awal dan woody-musk di dasar.",
+    "notes": [
+      {
+        "label": "Lemon",
+        "position": "TOP"
+      },
+      {
+        "label": "Orange Blossom",
+        "position": "TOP"
+      },
+      {
+        "label": "Ambroxan",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Mandarin",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Jasmine",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Woodsy Notes",
+        "position": "BASE"
+      },
+      {
+        "label": "Musk",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Floral",
+        "order": 1
+      },
+      {
+        "name": "Woody",
+        "order": 2
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "In haven",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Sedang",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "PRIA",
+    "description": "Kemungkinan singkatan dari 'Supremacy In Heaven' (2018), karakter woody-aromatic dengan bergamot-mandarin di awal dan sandalwood-musk di dasar.",
+    "notes": [
+      {
+        "label": "Bergamot",
+        "position": "TOP"
+      },
+      {
+        "label": "Mandarin",
+        "position": "TOP"
+      },
+      {
+        "label": "Musk",
+        "position": "BASE"
+      },
+      {
+        "label": "Woodsy Notes",
+        "position": "BASE"
+      },
+      {
+        "label": "Sandalwood",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Woody",
+        "order": 1
+      },
+      {
+        "name": "Aromatic",
+        "order": 2
+      },
+      {
+        "name": "Citrus",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Estimasi family/brand"
+  },
+  {
+    "name": "Kiaana Angel (new)",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Sedang",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "WANITA",
+    "description": "Kiaana Angel (2024) dari lini Kiaana AFNAN, karakter floral-fruity-gourmand manis dengan bergamot di awal dan tonka-sandalwood-cedar di dasar.",
+    "notes": [
+      {
+        "label": "Bergamot",
+        "position": "TOP"
+      },
+      {
+        "label": "Pear",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Jasmine",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Tonka Bean",
+        "position": "BASE"
+      },
+      {
+        "label": "Sandalwood",
+        "position": "BASE"
+      },
+      {
+        "label": "Cedar",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Floral",
+        "order": 1
+      },
+      {
+        "name": "Fruity",
+        "order": 2
+      },
+      {
+        "name": "Gourmand",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Kiana Engek",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Sedang",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "WANITA",
+    "description": "Kemungkinan bagian lini Kiaana AFNAN (floral-fruity-gourmand, feminin), tapi nama 'Engek' tidak cocok dengan produk resmi manapun di lini ini (Angel/Crush/Vibes) yang ditemukan.",
+    "notes": [],
+    "accords": [
+      {
+        "name": "Floral",
+        "order": 1
+      },
+      {
+        "name": "Fruity",
+        "order": 2
+      },
+      {
+        "name": "Gourmand",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Estimasi family/brand"
+  },
+  {
+    "name": "La Fluer Buqet",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Sedang",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "WANITA",
+    "description": "La Fleur Bouquet dari koleksi Bouquet AFNAN, karakter floral-fruity lembut dengan white flowers-orange blossom-bergamot di awal dan musk-rose di dasar.",
+    "notes": [
+      {
+        "label": "White Flowers",
+        "position": "TOP"
+      },
+      {
+        "label": "Orange Blossom",
+        "position": "TOP"
+      },
+      {
+        "label": "Bergamot",
+        "position": "TOP"
+      },
+      {
+        "label": "Jasmine",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Musk",
+        "position": "BASE"
+      },
+      {
+        "label": "Rose",
+        "position": "BASE"
+      },
+      {
+        "label": "Woodsy Notes",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Floral",
+        "order": 1
+      },
+      {
+        "name": "Fruity",
+        "order": 2
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Lynked Forever",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Sedang",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "WANITA",
+    "description": "Lynked Forever (2025), separuh feminin dari koleksi Lynked, floral-fruity dengan mandarin di awal dan coconut-musk-sandalwood di dasar.",
+    "notes": [
+      {
+        "label": "Mandarin",
+        "position": "TOP"
+      },
+      {
+        "label": "Coconut",
+        "position": "BASE"
+      },
+      {
+        "label": "Musk",
+        "position": "BASE"
+      },
+      {
+        "label": "Dry Woods",
+        "position": "BASE"
+      },
+      {
+        "label": "Sandalwood",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Floral",
+        "order": 1
+      },
+      {
+        "name": "Fruity",
+        "order": 2
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Lynked Freedom",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Sedang",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "PRIA",
+    "description": "Lynked Freedom (2025), separuh maskulin dari koleksi Lynked, aromatic-spicy dengan bergamot-grapefruit di awal dan caramel-vetiver di dasar.",
+    "notes": [
+      {
+        "label": "Bergamot",
+        "position": "TOP"
+      },
+      {
+        "label": "Grapefruit",
+        "position": "TOP"
+      },
+      {
+        "label": "Lavender",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Cardamom",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Caramel",
+        "position": "BASE"
+      },
+      {
+        "label": "Vetiver",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Aromatic",
+        "order": 1
+      },
+      {
+        "name": "Spicy",
+        "order": 2
+      },
+      {
+        "name": "Oriental",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Rare Carbon",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Kuat",
+    "projection": "Kuat",
+    "longevityLabel": "Tahan Lama (8–12 jam)",
+    "gender": "PRIA",
+    "description": "Rare Carbon (2020) dari lini Rare AFNAN, karakter leather-woody-spicy (dupe Tom Ford Ombre Leather), dasar vetiver-sandalwood-amber.",
+    "notes": [
+      {
+        "label": "Nutmeg",
+        "position": "TOP"
+      },
+      {
+        "label": "Cinnamon",
+        "position": "TOP"
+      },
+      {
+        "label": "Oud",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Rose",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Cedar",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Vetiver",
+        "position": "BASE"
+      },
+      {
+        "label": "Sandalwood",
+        "position": "BASE"
+      },
+      {
+        "label": "Amber",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Woody",
+        "order": 1
+      },
+      {
+        "name": "Leather",
+        "order": 2
+      },
+      {
+        "name": "Spicy",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Rare Reef",
+    "brand": "AFNAN",
+    "concentration": "Parfum (Extrait de Parfum): 20–40%",
+    "sillage": "Sedang",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "UNISEX",
+    "description": "Rare Reef (2025) dari lini Rare AFNAN, karakter aromatic-fruity segar terinspirasi suasana laut, dasar amberwood yang hangat.",
+    "notes": [
+      {
+        "label": "Orange",
+        "position": "TOP"
+      },
+      {
+        "label": "Lemon",
+        "position": "TOP"
+      },
+      {
+        "label": "Grapefruit",
+        "position": "TOP"
+      },
+      {
+        "label": "Rose",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Amberwood",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Aromatic",
+        "order": 1
+      },
+      {
+        "name": "Fruity",
+        "order": 2
+      },
+      {
+        "name": "Citrus",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Revival potrait",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Kuat",
+    "projection": "Kuat",
+    "longevityLabel": "Tahan Lama (8–12 jam)",
+    "gender": "UNISEX",
+    "description": "Portrait: Revival (2022) - baris ini duplikat dari baris 23, hanya beda ejaan 'Revial'/'Revival'.",
+    "notes": [
+      {
+        "label": "Cinnamon",
+        "position": "TOP"
+      },
+      {
+        "label": "Sweet Notes",
+        "position": "TOP"
+      },
+      {
+        "label": "Saffron",
+        "position": "TOP"
+      },
+      {
+        "label": "Incense",
+        "position": "TOP"
+      },
+      {
+        "label": "Tonka Bean",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Praline",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Sandalwood",
+        "position": "BASE"
+      },
+      {
+        "label": "Caramel",
+        "position": "BASE"
+      },
+      {
+        "label": "Cacao",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Gourmand",
+        "order": 1
+      },
+      {
+        "name": "Oriental",
+        "order": 2
+      },
+      {
+        "name": "Spicy",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Souvenir Bloming Blus",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Sedang",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "WANITA",
+    "description": "Kemungkinan 'Souvenir Blooming Bliss' dari koleksi Souvenir AFNAN (karakter gourmand-floral lembut dan manis), tapi formula notes spesifik belum ditemukan.",
+    "notes": [],
+    "accords": [
+      {
+        "name": "Gourmand",
+        "order": 1
+      },
+      {
+        "name": "Floral",
+        "order": 2
+      }
+    ],
+    "tingkatKeyakinan": "Estimasi family/brand"
+  },
+  {
+    "name": "Souvenir Desert Rose",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Sedang",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "WANITA",
+    "description": "Souvenir Desert Rose (2020) dari koleksi Souvenir AFNAN, karakter amber-floral-fruity dengan peach-raspberry di awal dan sandalwood-amber di dasar.",
+    "notes": [
+      {
+        "label": "Musk",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Sandalwood",
+        "position": "BASE"
+      },
+      {
+        "label": "Amber",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Floral",
+        "order": 1
+      },
+      {
+        "name": "Fruity",
+        "order": 2
+      },
+      {
+        "name": "Oriental",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Suoremacy gala",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Sedang",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "WANITA",
+    "description": "Supremacy Gala (2023), oriental-floral mewah dengan pear blossom-mandarin di awal dan vanilla-caramel-patchouli di dasar.",
+    "notes": [
+      {
+        "label": "Mandarin",
+        "position": "TOP"
+      },
+      {
+        "label": "Vanilla",
+        "position": "BASE"
+      },
+      {
+        "label": "Sweet Notes",
+        "position": "BASE"
+      },
+      {
+        "label": "Caramel",
+        "position": "BASE"
+      },
+      {
+        "label": "Praline",
+        "position": "BASE"
+      },
+      {
+        "label": "Patchouli",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Oriental",
+        "order": 1
+      },
+      {
+        "name": "Floral",
+        "order": 2
+      },
+      {
+        "name": "Gourmand",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Supremacy Collector Edition",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Kuat",
+    "projection": "Kuat",
+    "longevityLabel": "Tahan Lama (8–12 jam)",
+    "gender": "PRIA",
+    "description": "Supremacy Collector Edition, salah satu varian dupe Creed Aventus Absolu di lini Supremacy, pembukaan pineapple smoky, dasar oakmoss-musk-ambergris-vanilla.",
+    "notes": [
+      {
+        "label": "Pineapple",
+        "position": "TOP"
+      },
+      {
+        "label": "Orange Blossom",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Birch",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Oakmoss",
+        "position": "BASE"
+      },
+      {
+        "label": "Musk",
+        "position": "BASE"
+      },
+      {
+        "label": "Ambergris",
+        "position": "BASE"
+      },
+      {
+        "label": "Vanilla",
+        "position": "BASE"
+      },
+      {
+        "label": "Amber",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Fruity",
+        "order": 1
+      },
+      {
+        "name": "Woody",
+        "order": 2
+      },
+      {
+        "name": "Floral",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Supremacy In Haven",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Kuat",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "PRIA",
+    "description": "Supremacy In Heaven (2018), woody-aromatic dengan bergamot-mandarin di awal dan sandalwood-musk di dasar.",
+    "notes": [
+      {
+        "label": "Bergamot",
+        "position": "TOP"
+      },
+      {
+        "label": "Mandarin",
+        "position": "TOP"
+      },
+      {
+        "label": "Musk",
+        "position": "BASE"
+      },
+      {
+        "label": "Woodsy Notes",
+        "position": "BASE"
+      },
+      {
+        "label": "Sandalwood",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Woody",
+        "order": 1
+      },
+      {
+        "name": "Aromatic",
+        "order": 2
+      },
+      {
+        "name": "Citrus",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Supremacy Not only intense",
+    "brand": "AFNAN",
+    "concentration": "Parfum (Extrait de Parfum): 20–40%",
+    "sillage": "Kuat",
+    "projection": "Kuat",
+    "longevityLabel": "Tahan Lama (8–12 jam)",
+    "gender": "PRIA",
+    "description": "Supremacy Not Only Intense (2021), salah satu dupe Creed Aventus paling populer di lini Supremacy, bergamot di awal, dasar saffron-musk-ambergris.",
+    "notes": [
+      {
+        "label": "Bergamot",
+        "position": "TOP"
+      },
+      {
+        "label": "Lavender",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Patchouli",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Oakmoss",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Saffron",
+        "position": "BASE"
+      },
+      {
+        "label": "Musk",
+        "position": "BASE"
+      },
+      {
+        "label": "Ambergris",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Oriental",
+        "order": 1
+      },
+      {
+        "name": "Spicy",
+        "order": 2
+      },
+      {
+        "name": "Woody",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Estimasi family/brand"
+  },
+  {
+    "name": "Supremacy in oud",
+    "brand": "AFNAN",
+    "concentration": "Parfum (Extrait de Parfum): 20–40%",
+    "sillage": "Kuat",
+    "projection": "Kuat",
+    "longevityLabel": "Tahan Lama (8–12 jam)",
+    "gender": "UNISEX",
+    "description": "Supremacy in Oud (2021), oriental-spicy dengan saffron-lavender-nutmeg di awal dan oud-musk-patchouli di dasar.",
+    "notes": [
+      {
+        "label": "Saffron",
+        "position": "TOP"
+      },
+      {
+        "label": "Lavender",
+        "position": "TOP"
+      },
+      {
+        "label": "Nutmeg",
+        "position": "TOP"
+      },
+      {
+        "label": "Oud",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Sweet Notes",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Musk",
+        "position": "BASE"
+      },
+      {
+        "label": "Patchouli",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Oriental",
+        "order": 1
+      },
+      {
+        "name": "Spicy",
+        "order": 2
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Supremacy lapus rounge",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Sedang",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "WANITA",
+    "description": "Supremacy Tapis Rouge (2023/2024), floral-fruity feminin, hati rose-jasmine, dasar vetiver.",
+    "notes": [
+      {
+        "label": "Rose",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Jasmine",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Vetiver",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Floral",
+        "order": 1
+      },
+      {
+        "name": "Fruity",
+        "order": 2
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Supremacy not only intense 150ml",
+    "brand": "AFNAN",
+    "concentration": "Parfum (Extrait de Parfum): 20–40%",
+    "sillage": "Kuat",
+    "projection": "Kuat",
+    "longevityLabel": "Tahan Lama (8–12 jam)",
+    "gender": "PRIA",
+    "description": "Supremacy Not Only Intense varian 150ml (disebut 'Luxury Extrait' di situs resmi), formula sama dengan varian 100ml di baris 30.",
+    "notes": [
+      {
+        "label": "Bergamot",
+        "position": "TOP"
+      },
+      {
+        "label": "Lavender",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Patchouli",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Oakmoss",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Saffron",
+        "position": "BASE"
+      },
+      {
+        "label": "Musk",
+        "position": "BASE"
+      },
+      {
+        "label": "Ambergris",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Oriental",
+        "order": 1
+      },
+      {
+        "name": "Spicy",
+        "order": 2
+      },
+      {
+        "name": "Woody",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Supremacy pour femme",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Kuat",
+    "projection": "Kuat",
+    "longevityLabel": "Tahan Lama (8–12 jam)",
+    "gender": "WANITA",
+    "description": "Supremacy Pour Femme, dominan amber-fruity dengan orange-bergamot di awal, dasar pear-musk-vanilla. Kemungkinan sama dengan 'Supremacy Purple'.",
+    "notes": [
+      {
+        "label": "Orange",
+        "position": "TOP"
+      },
+      {
+        "label": "Bergamot",
+        "position": "TOP"
+      },
+      {
+        "label": "Amber",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Musk",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Pear",
+        "position": "BASE"
+      },
+      {
+        "label": "Vanilla",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Oriental",
+        "order": 1
+      },
+      {
+        "name": "Fruity",
+        "order": 2
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Supremacy silver 100ml",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Kuat",
+    "projection": "Kuat",
+    "longevityLabel": "Tahan Lama (8–12 jam)",
+    "gender": "PRIA",
+    "description": "Supremacy Silver (2013), dupe Creed Aventus paling ikonik dari AFNAN, pineapple-bergamot di awal, dasar oakmoss-musk-ambergris-vanilla.",
+    "notes": [
+      {
+        "label": "Pineapple",
+        "position": "TOP"
+      },
+      {
+        "label": "Bergamot",
+        "position": "TOP"
+      },
+      {
+        "label": "Birch",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Patchouli",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Jasmine",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Rose",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Oakmoss",
+        "position": "BASE"
+      },
+      {
+        "label": "Musk",
+        "position": "BASE"
+      },
+      {
+        "label": "Ambergris",
+        "position": "BASE"
+      },
+      {
+        "label": "Vanilla",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Woody",
+        "order": 1
+      },
+      {
+        "name": "Floral",
+        "order": 2
+      },
+      {
+        "name": "Fruity",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Supremacy silver 150ml",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Kuat",
+    "projection": "Kuat",
+    "longevityLabel": "Tahan Lama (8–12 jam)",
+    "gender": "PRIA",
+    "description": "Supremacy Silver varian 150ml, formula sama dengan varian 100ml di baris 35.",
+    "notes": [
+      {
+        "label": "Pineapple",
+        "position": "TOP"
+      },
+      {
+        "label": "Bergamot",
+        "position": "TOP"
+      },
+      {
+        "label": "Birch",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Patchouli",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Jasmine",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Rose",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Oakmoss",
+        "position": "BASE"
+      },
+      {
+        "label": "Musk",
+        "position": "BASE"
+      },
+      {
+        "label": "Ambergris",
+        "position": "BASE"
+      },
+      {
+        "label": "Vanilla",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Woody",
+        "order": 1
+      },
+      {
+        "name": "Floral",
+        "order": 2
+      },
+      {
+        "name": "Fruity",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Supremacy souvenir flaoral buqet",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Sedang",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "WANITA",
+    "description": "Nama produk mencampur tiga nama koleksi AFNAN berbeda (Supremacy, Souvenir, Bouquet); kemungkinan merujuk ke 'Souvenir Floral Bouquet' (gift set) tapi identitas pastinya tidak bisa dipastikan.",
+    "notes": [],
+    "accords": [
+      {
+        "name": "Floral",
+        "order": 1
+      }
+    ],
+    "tingkatKeyakinan": "Estimasi family/brand"
+  },
+  {
+    "name": "Supremacy violet buqet",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Sedang",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "WANITA",
+    "description": "Kemungkinan merujuk ke 'Violet Bouquet' dari koleksi Bouquet AFNAN (lihat baris 43), meski di katalog tertulis dengan prefix 'Supremacy' yang tidak sesuai koleksi resminya.",
+    "notes": [],
+    "accords": [
+      {
+        "name": "Floral",
+        "order": 1
+      }
+    ],
+    "tingkatKeyakinan": "Estimasi family/brand"
+  },
+  {
+    "name": "Tobaco rush",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Kuat",
+    "projection": "Kuat",
+    "longevityLabel": "Tahan Lama (8–12 jam)",
+    "gender": "UNISEX",
+    "description": "Tobacco Rush (2022), leather-woody-spicy unisex dengan tobacco di awal, dasar oud-amber-cedar.",
+    "notes": [
+      {
+        "label": "Woodsy Notes",
+        "position": "TOP"
+      },
+      {
+        "label": "Lavender",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Sweet Notes",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Oud",
+        "position": "BASE"
+      },
+      {
+        "label": "Amber",
+        "position": "BASE"
+      },
+      {
+        "label": "Cedar",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Woody",
+        "order": 1
+      },
+      {
+        "name": "Leather",
+        "order": 2
+      },
+      {
+        "name": "Spicy",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Turathi Blue",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Kuat",
+    "projection": "Sedang",
+    "longevityLabel": "Tahan Lama (8–12 jam)",
+    "gender": "PRIA",
+    "description": "Turathi Blue (2021), aromatic-aquatic segar (dupe Bvlgari Le Gemme Tygar), bergamot-mandarin di awal, dasar musk-patchouli.",
+    "notes": [
+      {
+        "label": "Bergamot",
+        "position": "TOP"
+      },
+      {
+        "label": "Mandarin",
+        "position": "TOP"
+      },
+      {
+        "label": "Amber",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Woodsy Notes",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Musk",
+        "position": "BASE"
+      },
+      {
+        "label": "Patchouli",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Aromatic",
+        "order": 1
+      },
+      {
+        "name": "Aquatic",
+        "order": 2
+      },
+      {
+        "name": "Woody",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Turathi Brown",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Kuat",
+    "projection": "Kuat",
+    "longevityLabel": "Tahan Lama (8–12 jam)",
+    "gender": "PRIA",
+    "description": "Turathi Brown (2023), woody-spicy (dupe YSL Tuxedo), amber-patchouli-woody di awal, dasar rose.",
+    "notes": [
+      {
+        "label": "Amber",
+        "position": "TOP"
+      },
+      {
+        "label": "Patchouli",
+        "position": "TOP"
+      },
+      {
+        "label": "Woodsy Notes",
+        "position": "TOP"
+      },
+      {
+        "label": "Sea Notes",
+        "position": "TOP"
+      },
+      {
+        "label": "Vanilla",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Rose",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Woody",
+        "order": 1
+      },
+      {
+        "name": "Spicy",
+        "order": 2
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Turathi Electric",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Kuat",
+    "projection": "Kuat",
+    "longevityLabel": "Tahan Lama (8–12 jam)",
+    "gender": "UNISEX",
+    "description": "Turathi Electric (2025), fruity-citrus segar (dupe Ex Nihilo Blue Talisman), pear-mandarin-bergamot-grapefruit di awal, dasar musk-amber-vanilla.",
+    "notes": [
+      {
+        "label": "Pear",
+        "position": "TOP"
+      },
+      {
+        "label": "Mandarin",
+        "position": "TOP"
+      },
+      {
+        "label": "Bergamot",
+        "position": "TOP"
+      },
+      {
+        "label": "Grapefruit",
+        "position": "TOP"
+      },
+      {
+        "label": "Orange Blossom",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Cedar",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Musk",
+        "position": "BASE"
+      },
+      {
+        "label": "Amber",
+        "position": "BASE"
+      },
+      {
+        "label": "Vanilla",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Fruity",
+        "order": 1
+      },
+      {
+        "name": "Citrus",
+        "order": 2
+      },
+      {
+        "name": "Oriental",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  },
+  {
+    "name": "Violet Bouqet",
+    "brand": "AFNAN",
+    "concentration": "Eau de Parfum (EDP): 10–20%",
+    "sillage": "Sedang",
+    "projection": "Sedang",
+    "longevityLabel": "Sedang (5–8 jam)",
+    "gender": "WANITA",
+    "description": "Violet Bouquet dari koleksi Bouquet AFNAN (2020), floral-woody dengan saffron-woodsy di awal, dasar ambergris-oakmoss.",
+    "notes": [
+      {
+        "label": "Sweet Notes",
+        "position": "TOP"
+      },
+      {
+        "label": "Saffron",
+        "position": "TOP"
+      },
+      {
+        "label": "Woodsy Notes",
+        "position": "TOP"
+      },
+      {
+        "label": "Amber",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Orange",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Lemon",
+        "position": "MIDDLE"
+      },
+      {
+        "label": "Ambergris",
+        "position": "BASE"
+      },
+      {
+        "label": "Oakmoss",
+        "position": "BASE"
+      },
+      {
+        "label": "Woodsy Notes",
+        "position": "BASE"
+      }
+    ],
+    "accords": [
+      {
+        "name": "Floral",
+        "order": 1
+      },
+      {
+        "name": "Woody",
+        "order": 2
+      },
+      {
+        "name": "Oriental",
+        "order": 3
+      }
+    ],
+    "tingkatKeyakinan": "Terverifikasi"
+  }
+]

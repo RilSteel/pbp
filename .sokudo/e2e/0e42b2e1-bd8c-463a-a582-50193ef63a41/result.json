@@ -1,0 +1,66 @@
+{
+  "runId": "0e42b2e1-bd8c-463a-a582-50193ef63a41",
+  "workspace": "2df3d13a-bf44-4eb2-a4d6-dab1fd398112",
+  "trigger": "agent",
+  "workerId": "59f8bc0a-1fdd-44a8-89c4-cb415a287793",
+  "status": "passed",
+  "jobs": [
+    {
+      "flowPath": "e2e/fase-c-public-baseline.yaml",
+      "flowName": "fase-c-public-baseline",
+      "status": "passed",
+      "steps": [
+        {
+          "index": 0,
+          "label": "launchApp",
+          "sourceLine": 5,
+          "status": "success",
+          "workedMs": 429
+        },
+        {
+          "index": 1,
+          "label": "assertVisible \"Jelajahi semua parfum\"",
+          "sourceLine": 6,
+          "status": "success",
+          "workedMs": 32
+        },
+        {
+          "index": 2,
+          "label": "takeScreenshot \"fase-c-public-catalog.png\"",
+          "sourceLine": 7,
+          "status": "success",
+          "workedMs": 88,
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/0e42b2e1-bd8c-463a-a582-50193ef63a41/fase-c-public-baseline/fase-c-public-catalog-png.png"
+        },
+        {
+          "index": 3,
+          "label": "openLink \"http://localhost:3000/parfum/9pm-100ml\"",
+          "sourceLine": 8,
+          "status": "success",
+          "workedMs": 1019
+        },
+        {
+          "index": 4,
+          "label": "assertVisible \"9PM 100ml\"",
+          "sourceLine": 9,
+          "status": "success",
+          "workedMs": 10
+        },
+        {
+          "index": 5,
+          "label": "takeScreenshot \"fase-c-public-detail.png\"",
+          "sourceLine": 10,
+          "status": "success",
+          "workedMs": 172,
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/0e42b2e1-bd8c-463a-a582-50193ef63a41/fase-c-public-baseline/fase-c-public-detail-png.png"
+        }
+      ],
+      "startedMs": 1793298010599,
+      "endedMs": 1793298012357
+    }
+  ],
+  "startedMs": 1793298010599,
+  "endedMs": 1793298012358,
+  "tabOnEnd": "close",
+  "pageCommitted": true
+}

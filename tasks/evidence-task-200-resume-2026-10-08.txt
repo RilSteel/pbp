@@ -1,0 +1,193 @@
+
+UTC: 2026-10-08T16:56:58.855475+00:00
+$ git rev-parse HEAD
+80c09bc1a4291a97f13fc24c543078e37b59b45a
+
+Exit code: 0
+
+UTC: 2026-10-08T16:56:59.791026+00:00
+$ npm run test:unit -- tests/unit/order-detail-polling.test.ts tests/unit/checkout-online-payment.test.ts
+
+> fhreiz-fragrance@0.1.0 test:unit
+> vitest run --project unit tests/unit/order-detail-polling.test.ts tests/unit/checkout-online-payment.test.ts
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.11 /home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/worktrees/task-200-remove-fitur-tanya-via-whatsapp-dari-detail-parf
+
+
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+   Start at  23:56:59
+   Duration  245ms (transform 54ms, setup 0ms, import 83ms, tests 50ms, environment 0ms)
+
+
+Exit code: 0
+
+UTC: 2026-10-08T16:57:01.631150+00:00
+$ npm run lint -- 'src/app/(storefront)/parfum/[slug]/page.tsx' tests/unit/order-detail-polling.test.ts
+
+> fhreiz-fragrance@0.1.0 lint
+> eslint src/app/(storefront)/parfum/[slug]/page.tsx tests/unit/order-detail-polling.test.ts
+
+
+Exit code: 0
+
+UTC: 2026-10-08T16:57:03.093740+00:00
+$ npx --no-install tsc --noEmit
+
+Exit code: 0
+
+UTC: 2026-10-08T16:57:46.402790+00:00
+$ git grep -n -E 'buildWhatsAppLink|isWhatsAppConfigured|@/lib/whatsapp|src/lib/whatsapp.ts' 2f50d957 -- src tests
+2f50d957:src/app/(storefront)/parfum/[slug]/page.tsx:13:import { buildWhatsAppLink, isWhatsAppConfigured } from "@/lib/whatsapp";
+2f50d957:src/app/(storefront)/parfum/[slug]/page.tsx:53:  if (!isWhatsAppConfigured()) {
+2f50d957:src/app/(storefront)/parfum/[slug]/page.tsx:195:                  href={buildWhatsAppLink({ name: parfum.name, brand: parfum.brand })}
+2f50d957:src/lib/whatsapp.ts:8: * beneran (lihat `isWhatsAppConfigured`).
+2f50d957:src/lib/whatsapp.ts:10:export function buildWhatsAppLink(parfum: { name: string; brand: string }): string {
+2f50d957:src/lib/whatsapp.ts:17:export function isWhatsAppConfigured(): boolean {
+2f50d957:tests/unit/order-detail-polling.test.ts:98:    const w = readFileSync(join(process.cwd(), "src/lib/whatsapp.ts"), "utf8");
+2f50d957:tests/unit/order-detail-polling.test.ts:102:    expect(w).toContain("buildWhatsAppLink");
+2f50d957:tests/unit/order-detail-polling.test.ts:103:    expect(w).toContain("isWhatsAppConfigured");
+
+Exit code: 0
+
+UTC: 2026-10-08T16:57:46.486150+00:00
+$ git grep -n -E 'buildWhatsAppLink|isWhatsAppConfigured|@/lib/whatsapp|src/lib/whatsapp.ts' HEAD -- src tests
+
+Exit code: 1
+
+UTC: 2026-10-08T16:57:46.636271+00:00
+$ node /tmp/task200-resume-probe.cjs
+[ { database: 'fragrance_dev', read_only: 'on' } ]
+{"serverPid":109534,"serverCwd":"/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/worktrees/task-200-remove-fitur-tanya-via-whatsapp-dari-detail-parf","host":"127.0.0.1","port":"5433","database":"/fragrance_dev","readOnlyOptions":"-c default_transaction_read_only=on","PGOPTIONS":"-c default_transaction_read_only=on","googleIdPresent":false,"googleSecretPresent":false}
+
+Exit code: 0
+
+UTC: 2026-10-08T17:00:37.090847+00:00
+$ curl --max-time 30 -s -o /tmp/task200-resume.html -w 'HTTP %{http_code}\n' http://localhost:3200/parfum/9pm-100ml
+HTTP 200
+
+Exit code: 0
+
+UTC: 2026-10-08T17:01:05.770521+00:00
+$ git diff HEAD -- src tests
+
+Exit code: 0
+
+UTC: 2026-10-08T17:01:05.800515+00:00
+$ rg -n 'WhatsApp|whatsapp|wa.me|Tanya via' docs README.md .env.example 'src/app/(storefront)/kontak/page.tsx' src/lib/env.ts
+src/lib/env.ts:14://     Cloudinary, WhatsApp, CRON_SECRET) — di dev, kekosongan
+README.md:379:- `NEXT_PUBLIC_WHATSAPP_NUMBER` — nomor WhatsApp toko.
+src/app/(storefront)/kontak/page.tsx:12:    ? `https://wa.me/${waNumber}`
+src/app/(storefront)/kontak/page.tsx:13:    : "https://wa.me/6281234567890";
+src/app/(storefront)/kontak/page.tsx:23:          lainnya, hubungi kami lewat WhatsApp.
+src/app/(storefront)/kontak/page.tsx:32:          Chat via WhatsApp
+.env.example:17:# Nomor WhatsApp toko (format internasional tanpa +, mis. 6281234567890)
+
+Exit code: 0
+
+UTC: 2026-10-08T17:01:05.830113+00:00
+$ cat /tmp/task200-resume-server.log
+{"cwd":"/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/worktrees/task-200-remove-fitur-tanya-via-whatsapp-dari-detail-parf","host":"127.0.0.1","port":"5433","database":"/fragrance_dev","readOnlyOptions":"-c default_transaction_read_only=on","AUTH_SECRET":true,"RATE_LIMIT_IP_SALT":true}
+Next supervisor PID 109523
+▲ Next.js 16.3.5 (webpack)
+- Local:         http://127.0.0.1:3200
+- Network:       http://127.0.0.1:3200
+✓ Ready in 357ms
+✓ Running next.config.ts took 67ms
+
+✓ Generated AGENTS.md for AI agents. Set `agentRules: false` in next.config to disable.
+○ Compiling /parfum/[slug] ...
+ GET /parfum/9pm-100ml 200 in 6.3s (next.js: 5.3s, proxy.ts: 190ms, application-code: 827ms)
+ GET /parfum/9pm-100ml 200 in 435ms (next.js: 44ms, proxy.ts: 19ms, application-code: 373ms)
+ GET /api/auth/session 200 in 2.5s (next.js: 2.2s, proxy.ts: 4ms, application-code: 265ms)
+ GET /api/auth/session 200 in 44ms (next.js: 35ms, proxy.ts: 5ms, application-code: 4ms)
+ GET /api/auth/session 200 in 12ms (next.js: 6ms, proxy.ts: 3ms, application-code: 3ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 3ms, application-code: 5ms)
+ GET /parfum/9pm-100ml 200 in 837ms (next.js: 86ms, proxy.ts: 5ms, application-code: 746ms)
+ GET /parfum/9pm-100ml 200 in 432ms (next.js: 11ms, proxy.ts: 10ms, application-code: 411ms)
+ GET /parfum/9pm-100ml 200 in 108ms (next.js: 13ms, proxy.ts: 3ms, application-code: 91ms)
+ GET /parfum/9pm-100ml 200 in 380ms (next.js: 47ms, proxy.ts: 4ms, application-code: 329ms)
+ GET /parfum/9pm-100ml 200 in 262ms (next.js: 44ms, proxy.ts: 9ms, application-code: 208ms)
+ GET /api/auth/session 200 in 70ms (next.js: 54ms, proxy.ts: 10ms, application-code: 7ms)
+ GET /api/auth/session 200 in 25ms (next.js: 6ms, proxy.ts: 5ms, application-code: 14ms)
+ GET /api/auth/session 200 in 14ms (next.js: 5ms, proxy.ts: 5ms, application-code: 4ms)
+ GET /api/auth/session 200 in 12ms (next.js: 4ms, proxy.ts: 4ms, application-code: 4ms)
+ GET /api/auth/session 200 in 12ms (next.js: 4ms, proxy.ts: 3ms, application-code: 4ms)
+ GET /api/auth/session 200 in 16ms (next.js: 6ms, proxy.ts: 5ms, application-code: 5ms)
+ GET /api/auth/session 200 in 50ms (next.js: 37ms, proxy.ts: 2ms, application-code: 11ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 3ms, application-code: 6ms)
+ GET /api/auth/session 200 in 8ms (next.js: 2ms, proxy.ts: 2ms, application-code: 4ms)
+ GET /api/auth/session 200 in 9ms (next.js: 3ms, proxy.ts: 3ms, application-code: 3ms)
+ GET /parfum/9pm-100ml 200 in 48ms (next.js: 39ms, proxy.ts: 3ms, application-code: 5ms)
+ GET /api/auth/providers 200 in 41ms (next.js: 35ms, proxy.ts: 3ms, application-code: 3ms)
+ GET /api/auth/signin?callbackUrl=http%3A%2F%2Flocalhost%3A3200%2Fparfum%2F9pm-100ml%23review-composer 302 in 14ms (next.js: 5ms, proxy.ts: 4ms, application-code: 5ms)
+ GET /login?callbackUrl=http%3A%2F%2Flocalhost%3A3200%2Fparfum%2F9pm-100ml%23review-composer 200 in 1346ms (next.js: 975ms, proxy.ts: 10ms, application-code: 361ms)
+ GET /parfum/9pm-100ml 200 in 311ms (next.js: 53ms, proxy.ts: 4ms, application-code: 254ms)
+ GET /api/auth/session 200 in 65ms (next.js: 48ms, proxy.ts: 8ms, application-code: 8ms)
+ GET /parfum/9pm-100ml 200 in 244ms (next.js: 8ms, proxy.ts: 4ms, application-code: 232ms)
+ GET /api/auth/session 200 in 39ms (next.js: 20ms, proxy.ts: 12ms, application-code: 6ms)
+ GET /api/auth/session 200 in 21ms (next.js: 3ms, proxy.ts: 13ms, application-code: 5ms)
+ GET /api/auth/session 200 in 12ms (next.js: 4ms, proxy.ts: 5ms, application-code: 4ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 3ms, application-code: 5ms)
+ GET /api/auth/session 200 in 12ms (next.js: 3ms, proxy.ts: 3ms, application-code: 6ms)
+ GET /api/auth/session 200 in 58ms (next.js: 46ms, proxy.ts: 8ms, application-code: 5ms)
+ GET /api/auth/session 200 in 9ms (next.js: 3ms, proxy.ts: 3ms, application-code: 4ms)
+ GET /api/auth/session 200 in 10ms (next.js: 3ms, proxy.ts: 4ms, application-code: 3ms)
+ GET /api/auth/session 200 in 11ms (next.js: 4ms, proxy.ts: 3ms, application-code: 4ms)
+ GET /api/auth/providers 200 in 11ms (next.js: 4ms, proxy.ts: 3ms, application-code: 5ms)
+ GET /api/auth/signin?callbackUrl=http%3A%2F%2Flocalhost%3A3200%2Fparfum%2F9pm-100ml 302 in 13ms (next.js: 5ms, proxy.ts: 3ms, application-code: 6ms)
+ GET /login?callbackUrl=http%3A%2F%2Flocalhost%3A3200%2Fparfum%2F9pm-100ml 200 in 51ms (next.js: 1.9ms, proxy.ts: 3ms, application-code: 46ms)
+ GET /api/auth/session 200 in 41ms (next.js: 35ms, proxy.ts: 3ms, application-code: 4ms)
+ GET /api/auth/session 200 in 10ms (next.js: 3ms, proxy.ts: 4ms, application-code: 3ms)
+ GET /api/auth/session 200 in 15ms (next.js: 3ms, proxy.ts: 9ms, application-code: 3ms)
+ GET /api/auth/session 200 in 9ms (next.js: 4ms, proxy.ts: 3ms, application-code: 3ms)
+ GET /api/auth/session 200 in 8ms (next.js: 3ms, proxy.ts: 2ms, application-code: 2ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, proxy.ts: 4ms, application-code: 4ms)
+ GET /login?callbackUrl=http%3A%2F%2Flocalhost%3A3200%2Fparfum%2F9pm-100ml 200 in 283ms (next.js: 16ms, proxy.ts: 36ms, application-code: 231ms)
+ GET /parfum/9pm-100ml 200 in 659ms (next.js: 51ms, proxy.ts: 4ms, application-code: 604ms)
+ GET /login?callbackUrl=http%3A%2F%2Flocalhost%3A3200%2Fparfum%2F9pm-100ml 200 in 225ms (next.js: 9ms, proxy.ts: 8ms, application-code: 208ms)
+ GET /parfum/9pm-100ml 200 in 829ms (next.js: 76ms, proxy.ts: 28ms, application-code: 725ms)
+ GET /parfum/9pm-100ml 200 in 451ms (next.js: 31ms, proxy.ts: 30ms, application-code: 390ms)
+ GET /login?callbackUrl=http%3A%2F%2Flocalhost%3A3200%2Fparfum%2F9pm-100ml 200 in 185ms (next.js: 4ms, proxy.ts: 6ms, application-code: 174ms)
+ GET /parfum/9pm-100ml 200 in 206ms (next.js: 66ms, proxy.ts: 6ms, application-code: 134ms)
+
+Exit code: 0
+
+UTC: 2026-10-08T17:03:49.117572+00:00
+$ git diff --check
+
+Exit code: 0
+
+UTC: 2026-10-08T17:03:49.153288+00:00
+$ git diff HEAD -- src tests
+
+Exit code: 0
+
+UTC: 2026-10-08T17:03:49.188669+00:00
+$ git status --short
+ M AGENTS.md
+?? anti-slop/audit-002-2026-10-09.md
+?? tasks/checkpoint-task-200-resume-2026-10-09.md
+?? tasks/e2e-task-200-resume-desktop.json
+?? tasks/e2e-task-200-resume-mobile.json
+?? tasks/evidence-task-200-resume-2026-10-08.txt
+?? tasks/lsp-task-200-resume-2026-10-09.json
+?? tasks/task200-mobile-buybar-cart-resume.png
+?? tasks/task200-mobile-cart-resume.png
+?? tasks/task200-mobile-collection-login-resume.png
+?? tasks/task200-mobile-cta-resume.png
+?? tasks/task200-mobile-review-buybar-resume.png
+?? tasks/task200-mobile-review-login-resume.png
+?? tasks/task200-resume-desktop-viewport-fail.png
+
+Exit code: 0

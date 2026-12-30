@@ -1,0 +1,50 @@
+url: http://localhost:3100/api/auth/signout
+name: profile-address-default
+tags: [address-book, task-178]
+clearState: true
+---
+- launchApp: "http://localhost:3100/api/auth/signout"
+- tapOn: {css: "#submitButton"}
+- openLink: "http://localhost:3100/login?callbackUrl=/profile"
+- assertVisible: "Masuk ke akun kamu"
+- inputText: {"selector":"#login-email","text":"task177-address-ui@example.test"}
+- inputText: {"selector":"#login-password","text":"Task177Test!2026"}
+- tapOn: "Masuk dengan Email"
+- assertVisible: "Batas tiga alamat tercapai."
+- assertVisible: {css: "section[aria-labelledby='address-book-heading'] ol li:first-child > p:first-of-type", text: "Penerima Rumah"}
+- assertVisible: {css: "section[aria-labelledby='address-book-heading'] ol li:first-child span", text: "Utama"}
+- assertVisible: {css: "section[aria-labelledby='address-book-heading'] ol li:nth-child(2) h3", text: "Kantor"}
+- assertNotVisible: {css: "section[aria-labelledby='address-book-heading'] ol li:nth-child(2) span"}
+- assertVisible: "Penerima Rumah · 081234567890"
+- assertVisible: "Jl. Asia Afrika No. 5 Lantai 2"
+- tapOn: {css: "button[aria-label*='Kantor, penerima Penerima Kantor']"}
+- assertVisible: {css: "p[role='status']:focus", text: "Kantor sekarang menjadi alamat utama."}
+- assertVisible: {css: "section[aria-labelledby='address-book-heading'] ol li:first-child h3", text: "Kantor"}
+- assertVisible: {css: "section[aria-labelledby='address-book-heading'] ol li:first-child span", text: "Utama"}
+- assertNotVisible: {css: "section[aria-labelledby='address-book-heading'] ol li:nth-child(2) span"}
+- assertNotVisible: {css: "section[aria-labelledby='address-book-heading'] ol li:nth-child(3) span"}
+- takeScreenshot: "task178-kantor-utama.png"
+- pressKey: "Tab"
+- pressKey: "Tab"
+- pressKey: "Tab"
+- assertVisible: {css: "button[aria-label*='penerima Penerima Rumah']:focus"}
+- pressKey: "Enter"
+- assertVisible: {css: "p[role='status']:focus", text: "sekarang menjadi alamat utama."}
+- assertVisible: {css: "section[aria-labelledby='address-book-heading'] ol li:first-child > p:first-of-type", text: "Penerima Rumah"}
+- tapOn: {css: "button[aria-label*='Kantor, penerima Penerima Kantor']"}
+- assertVisible: "Kantor sekarang menjadi alamat utama."
+- openLink: "http://localhost:3100/profile"
+- assertVisible: {css: "section[aria-labelledby='address-book-heading'] ol li:first-child h3", text: "Kantor"}
+- assertVisible: {css: "section[aria-labelledby='address-book-heading'] ol li:first-child span", text: "Utama"}
+- assertNotVisible: {css: "section[aria-labelledby='address-book-heading'] ol li:nth-child(2) span"}
+- assertNotVisible: {css: "section[aria-labelledby='address-book-heading'] ol li:nth-child(3) span"}
+- assertVisible: "Penerima Rumah · 081234567890"
+- assertVisible: "Jl. Asia Afrika No. 5 Lantai 2"
+- takeScreenshot: "task178-kantor-setelah-reload.png"
+- tapOn: {css: "button[aria-label*='penerima Penerima Rumah']"}
+- assertVisible: {css: "p[role='status']:focus", text: "sekarang menjadi alamat utama."}
+- assertVisible: {css: "section[aria-labelledby='address-book-heading'] ol li:first-child > p:first-of-type", text: "Penerima Rumah"}
+- assertVisible: {css: "section[aria-labelledby='address-book-heading'] ol li:first-child span", text: "Utama"}
+- assertNotVisible: {css: "section[aria-labelledby='address-book-heading'] ol li:nth-child(2) span"}
+- assertNotVisible: {css: "section[aria-labelledby='address-book-heading'] ol li:nth-child(3) span"}
+- takeScreenshot: "task178-rumah-dipulihkan.png"

@@ -1,0 +1,12 @@
+{
+  "safeAssertion": "fixture-safe-value",
+  "url": "https://example.test/callback?token=CANARY-TASK-447&safe=kept",
+  "headers": {
+    "Authorization": "Bearer CANARY-TASK-447",
+    "Cookie": "session=CANARY-TASK-447"
+  },
+  "nested": {
+    "apiKey": "CANARY-TASK-447",
+    "items": ["safe-array-value", {"password": "CANARY-TASK-447"}]
+  }
+}

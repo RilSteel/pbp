@@ -1,0 +1,40 @@
+url: http://localhost:3200/parfum/9pm-100ml
+name: task200-detail-revision-desktop
+clearState: true
+---
+- launchApp
+- assertVisible: {css: "nav ul.hidden.md\\:flex"}
+- scrollUntilVisible: {element: {css: "main h1"}, direction: DOWN, centerElement: true}
+- assertVisible: {css: "main [style*='opacity: 1'] h1"}
+- assertVisible: "9PM 100ml"
+- scrollUntilVisible: {element: {css: "#pdp-hero-cta"}, direction: DOWN, centerElement: true}
+- assertVisible: {css: "#pdp-hero-cta > button:nth-of-type(1)"}
+- assertVisible: {css: "#pdp-hero-cta > button:nth-of-type(2)"}
+- assertNotVisible: {css: "main a[href*='wa.me']"}
+- assertNotVisible: "Tanya via WhatsApp"
+- waitForAnimationToEnd: {timeout: 3000}
+- takeScreenshot: task200-desktop-cta.png
+- tapOn: {css: "#pdp-hero-cta > button:nth-of-type(1)"}
+- assertVisible: "Silakan login terlebih dahulu"
+- takeScreenshot: task200-desktop-cart.png
+- tapOn: {css: "[data-sonner-toast] button[data-close-button]"}
+- assertNotVisible: {css: "[data-sonner-toast]"}
+- tapOn: {css: "#pdp-hero-cta a[href='#review-composer']"}
+- scrollUntilVisible: {element: {css: "#review-composer"}, direction: DOWN, centerElement: true}
+- assertVisible: {css: "main [style*='opacity: 1'] #review-composer"}
+- assertVisible: "Masuk dulu buat nulis review parfum ini."
+- assertNotVisible: {css: "div.md\\:hidden[aria-hidden='false']"}
+- waitForAnimationToEnd: {timeout: 3000}
+- takeScreenshot: task200-desktop-review.png
+- tapOn: {css: "#review-composer button"}
+- assertVisible: {css: "#login-email"}
+- assertVisible: "Masuk ke akun kamu"
+- takeScreenshot: task200-desktop-review-login.png
+- openLink: "http://localhost:3200/parfum/9pm-100ml"
+- scrollUntilVisible: {element: {css: "main h1"}, direction: DOWN, centerElement: true}
+- assertVisible: {css: "main [style*='opacity: 1'] h1"}
+- scrollUntilVisible: {element: {css: "#pdp-hero-cta"}, direction: DOWN, centerElement: true}
+- tapOn: {css: "#pdp-hero-cta > button:nth-of-type(2)"}
+- assertVisible: {css: "#login-email"}
+- assertVisible: "Masuk ke akun kamu"
+- takeScreenshot: task200-desktop-collection-login.png

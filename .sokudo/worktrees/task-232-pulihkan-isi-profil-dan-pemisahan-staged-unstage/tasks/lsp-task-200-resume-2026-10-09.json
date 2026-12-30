@@ -1,0 +1,18 @@
+{
+  "tool": "lsp_diagnostics",
+  "paths": [
+    "src/app/(storefront)/parfum/[slug]/page.tsx",
+    "tests/unit/order-detail-polling.test.ts"
+  ],
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"diagnostics\": \"src/app/(storefront)/parfum/[slug]/page.tsx: diagnostics did not arrive in time\\ntests/unit/order-detail-polling.test.ts: diagnostics did not arrive in time\"\n}"
+      }
+    ],
+    "structuredContent": {
+      "diagnostics": "src/app/(storefront)/parfum/[slug]/page.tsx: diagnostics did not arrive in time\ntests/unit/order-detail-polling.test.ts: diagnostics did not arrive in time"
+    }
+  }
+}

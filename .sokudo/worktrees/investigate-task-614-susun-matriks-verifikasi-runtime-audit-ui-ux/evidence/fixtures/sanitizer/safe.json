@@ -1,0 +1,5 @@
+{
+  "safeAssertion": "fixture-safe-value",
+  "count": 2,
+  "nested": ["alpha", "beta"]
+}

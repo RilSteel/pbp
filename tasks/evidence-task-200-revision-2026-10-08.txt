@@ -1,0 +1,162 @@
+TASK-200 reviewer revision checkpoint, 8 October 2026 UTC
+Base SHA: 2f50d95730bb491a310789f00a0bdc0dc714e358
+Starting HEAD: 9cdb41c38726e39e07d06cb10c945d4051c1628a
+Starting git status --short: empty (exit 0).
+No additional TypeScript source edits in this revision; original feature-removal source retained.
+Read Next local page.md, link.md and 06-cli/next.md via ../../../node_modules/next/dist/docs before flow edits/server setup.
+No install/generate/migration/seed/DB writes. Database enforced read-only in process env.
+
+Sokudo e2e_validate original structured outputs, inline BEFORE saving and file BEFORE running:
+mobile final: {"diagnostics":[],"stepCount":40,"valid":true}
+desktop final: {"diagnostics":[],"stepCount":36,"valid":true}
+
+Sokudo lsp_diagnostics, two calls with absolute paths (same original output):
+{"diagnostics":"src/app/(storefront)/parfum/[slug]/page.tsx: diagnostics did not arrive in time\ntests/unit/order-detail-polling.test.ts: diagnostics did not arrive in time"}
+No LSP PASS claimed. CLI TypeScript output follows.
+
+Mobile acceptance evidence limited to guest interactions, 394x762:
+run 670b02bd-5a2b-4bb1-886e-c83b86d5cb04, status passed, 40/40 steps.
+Raw record: tasks/e2e-task-200-revision-mobile.json
+Six native screenshots: tasks/task200-mobile-*-revision.png
+Desktop is NOT verified:
+run b861065d-28eb-4004-a326-10b24feed02d, status failed at required desktop breakpoint assertion.
+Raw record: tasks/e2e-task-200-revision-desktop.json
+Sokudo has no browser/viewport tool exposed in this session; setViewport validation rejected unknown-command.
+Validated zoom probe run 4a539dc1-c4a3-42f4-8a33-4512812c2a9d rejected Control+- as unknown key; raw record saved, probe flow removed.
+
+Earlier revision run b9faf88a had blank screenshots during animation; run 641740fb used broad button/h1 selectors and gave false positives. Neither is acceptance evidence.
+Antislop audit and remaining blocker: tasks/checkpoint-task-200-revision-2026-10-08.md.
+
+
+UTC: 2026-10-08T16:40:19.603052+00:00
+$ npm run test:unit -- tests/unit/order-detail-polling.test.ts tests/unit/checkout-online-payment.test.ts
+
+> fhreiz-fragrance@0.1.0 test:unit
+> vitest run --project unit tests/unit/order-detail-polling.test.ts tests/unit/checkout-online-payment.test.ts
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.11 /home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/worktrees/task-200-remove-fitur-tanya-via-whatsapp-dari-detail-parf
+
+
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+   Start at  23:40:19
+   Duration  223ms (transform 61ms, setup 0ms, import 82ms, tests 39ms, environment 0ms)
+
+
+Exit code: 0
+
+UTC: 2026-10-08T16:40:21.918774+00:00
+$ npm run lint -- 'src/app/(storefront)/parfum/[slug]/page.tsx' tests/unit/order-detail-polling.test.ts
+
+> fhreiz-fragrance@0.1.0 lint
+> eslint src/app/(storefront)/parfum/[slug]/page.tsx tests/unit/order-detail-polling.test.ts
+
+
+Exit code: 0
+
+UTC: 2026-10-08T16:40:23.624511+00:00
+$ npx tsc --noEmit
+
+Exit code: 0
+
+UTC: 2026-10-08T16:45:19.805645+00:00
+$ git grep -n -E 'buildWhatsAppLink|isWhatsAppConfigured|@/lib/whatsapp|src/lib/whatsapp.ts' 2f50d957 -- src tests
+2f50d957:src/app/(storefront)/parfum/[slug]/page.tsx:13:import { buildWhatsAppLink, isWhatsAppConfigured } from "@/lib/whatsapp";
+2f50d957:src/app/(storefront)/parfum/[slug]/page.tsx:53:  if (!isWhatsAppConfigured()) {
+2f50d957:src/app/(storefront)/parfum/[slug]/page.tsx:195:                  href={buildWhatsAppLink({ name: parfum.name, brand: parfum.brand })}
+2f50d957:src/lib/whatsapp.ts:8: * beneran (lihat `isWhatsAppConfigured`).
+2f50d957:src/lib/whatsapp.ts:10:export function buildWhatsAppLink(parfum: { name: string; brand: string }): string {
+2f50d957:src/lib/whatsapp.ts:17:export function isWhatsAppConfigured(): boolean {
+2f50d957:tests/unit/order-detail-polling.test.ts:98:    const w = readFileSync(join(process.cwd(), "src/lib/whatsapp.ts"), "utf8");
+2f50d957:tests/unit/order-detail-polling.test.ts:102:    expect(w).toContain("buildWhatsAppLink");
+2f50d957:tests/unit/order-detail-polling.test.ts:103:    expect(w).toContain("isWhatsAppConfigured");
+
+Exit code: 0
+
+UTC: 2026-10-08T16:45:19.890584+00:00
+$ git grep -n -E 'buildWhatsAppLink|isWhatsAppConfigured|@/lib/whatsapp|src/lib/whatsapp.ts' -- src tests
+
+Exit code: 1
+
+UTC: 2026-10-08T16:45:40.030675+00:00
+$ node /tmp/task200-revision-probe.cjs
+[ { database: 'fragrance_dev', read_only: 'on' } ]
+{"serverPid":89868,"serverCwd":"/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/worktrees/task-200-remove-fitur-tanya-via-whatsapp-dari-detail-parf","host":"127.0.0.1","port":"5433","database":"/fragrance_dev","readOnlyOptions":"-c default_transaction_read_only=on","PGOPTIONS":"-c default_transaction_read_only=on","googleIdPresent":false,"googleSecretPresent":false}
+
+Exit code: 0
+
+UTC: 2026-10-08T16:46:12.520340+00:00
+$ git diff 2f50d957 -- AGENTS.md
+
+Exit code: 0
+
+UTC: 2026-10-08T16:47:35.397836+00:00
+$ git diff --check
+
+Exit code: 0
+
+UTC: 2026-10-08T16:47:35.426118+00:00
+$ git diff --stat
+ AGENTS.md                                     |  6 +-----
+ e2e/parfum-detail-without-whatsapp-guest.yaml | 17 -----------------
+ 2 files changed, 1 insertion(+), 22 deletions(-)
+
+Exit code: 0
+
+UTC: 2026-10-08T16:47:35.452033+00:00
+$ git hash-object AGENTS.md
+609e7a2f8e265f05f6b43044cf5c3d4d8bb142ba
+
+Exit code: 0
+
+UTC: 2026-10-08T16:47:35.477695+00:00
+$ git rev-parse 2f50d957:AGENTS.md
+609e7a2f8e265f05f6b43044cf5c3d4d8bb142ba
+
+Exit code: 0
+
+UTC: 2026-10-08T16:48:17.000912+00:00
+$ git status --short
+ M AGENTS.md
+ D e2e/parfum-detail-without-whatsapp-guest.yaml
+?? e2e/task200-detail-revision-desktop.yaml
+?? e2e/task200-detail-revision-mobile.yaml
+?? tasks/checkpoint-task-200-revision-2026-10-08.md
+?? tasks/e2e-task-200-revision-desktop.json
+?? tasks/e2e-task-200-revision-mobile.json
+?? tasks/e2e-task-200-revision-viewport-probe.json
+?? tasks/evidence-task-200-revision-2026-10-08.txt
+?? tasks/task200-mobile-buybar-cart-revision.png
+?? tasks/task200-mobile-cart-revision.png
+?? tasks/task200-mobile-collection-login-revision.png
+?? tasks/task200-mobile-cta-revision.png
+?? tasks/task200-mobile-review-buybar-revision.png
+?? tasks/task200-mobile-review-login-revision.png
+?? tasks/ui-task-200-revision-desktop-viewport-fail.png
+
+Exit code: 0
+
+UTC: 2026-10-08T16:48:17.029591+00:00
+$ git diff HEAD -- src tests
+
+Exit code: 0
+
+UTC: 2026-10-08T16:48:17.057292+00:00
+$ git diff 2f50d957 -- docs tasks/plan.md
+
+Exit code: 0
+
+UTC: 2026-10-08T16:48:17.088755+00:00
+$ git -C ../../.. diff -- e2e
+
+Exit code: 0

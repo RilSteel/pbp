@@ -1,0 +1,339 @@
+{
+  "runId": "be5f82e6-8362-41a2-962b-7e586802eaf6",
+  "workspace": "2df3d13a-bf44-4eb2-a4d6-dab1fd398112",
+  "trigger": "agent",
+  "workerId": "2beca9ce-b5f5-4fb1-977a-3c77c24e7cf0",
+  "status": "failed",
+  "jobs": [
+    {
+      "flowPath": "e2e/profile-address-default.yaml",
+      "flowName": "profile-address-default",
+      "status": "failed",
+      "steps": [
+        {
+          "index": 0,
+          "label": "launchApp",
+          "sourceLine": 6,
+          "status": "success",
+          "workedMs": 1126
+        },
+        {
+          "index": 1,
+          "label": "assertVisible \"Masuk ke akun kamu\"",
+          "sourceLine": 7,
+          "status": "failed",
+          "workedMs": 17002,
+          "error": {
+            "kind": "not-found",
+            "message": "no element matched within 17000ms",
+            "sourceLine": 7,
+            "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/be5f82e6-8362-41a2-962b-7e586802eaf6/profile-address-default/step-1-fail.png",
+            "consoleTail": [
+              "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+              "log: [HMR] connected",
+              "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+              "log: [HMR] connected",
+              "error: %o\n\n%s PrismaClientKnownRequestError: \nInvalid `__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\"prisma\"].user.findUniqueOrThrow()` invocation in\n/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/worktrees/task-178-implement-pilihan-alamat-utama-di-profil/.next/dev/server/chunks/ssr/[root-of-the-server]__0eebzan._.js:208:156\n\n  205 if (!session?.user) {\n  206     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$components$2f$navigation$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\"redirect\"])(\"/login?callbackUrl=/profile\");\n  207 }\n→ 208 const user = await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\"prisma\"].user.findUniqueOrThrow(\nAn operation failed because it depends on one or more records that were required but not found. No record was found for a query.\n    at  ProfilePage (about://React/Server/file:///home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/worktrees/task-178-implement-pilihan-alamat-utama-di-profil/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__0eebzan._.js?0:208:18)\n    at resolveErrorDev (http://localhost:3100/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:1937:105)\n    at processFullStringRow (http://localhost:3100/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2456:29)\n    at processFullBinaryRow (http://localhost:3100/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2415:9)\n    at processBinaryChunk (http://localhost:3100/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2524:221)\n    at progress (http://localhost:3100/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2711:13) The above error occurred in the <ProfilePage> component. It was handled by the <ErrorBoundaryHandler> error boundary.",
+              "error: PrismaClientKnownRequestError: \nInvalid `__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\"prisma\"].user.findUniqueOrThrow()` invocation in\n/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/worktrees/task-178-implement-pilihan-alamat-utama-di-profil/.next/dev/server/chunks/ssr/[root-of-the-server]__0eebzan._.js:208:156\n\n  205 if (!session?.user) {\n  206     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$components$2f$navigation$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\"redirect\"])(\"/login?callbackUrl=/profile\");\n  207 }\n→ 208 const user = await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\"prisma\"].user.findUniqueOrThrow(\nAn operation failed because it depends on one or more records that were required but not found. No record was found for a query.\n    at  ProfilePage (about://React/Server/file:///home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/worktrees/task-178-implement-pilihan-alamat-utama-di-profil/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__0eebzan._.js?0:208:18)\n    at resolveErrorDev (http://localhost:3100/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:1937:105)\n    at processFullStringRow (http://localhost:3100/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2456:29)\n    at processFullBinaryRow (http://localhost:3100/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2415:9)\n    at processBinaryChunk (http://localhost:3100/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2524:221)\n    at progress (http://localhost:3100/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2711:13)",
+              "error: PrismaClientKnownRequestError: \nInvalid `__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\"prisma\"].user.findUniqueOrThrow()` invocation in\n/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/worktrees/task-178-implement-pilihan-alamat-utama-di-profil/.next/dev/server/chunks/ssr/[root-of-the-server]__0eebzan._.js:208:156\n\n  205 if (!session?.user) {\n  206     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$components$2f$navigation$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\"redirect\"])(\"/login?callbackUrl=/profile\");\n  207 }\n→ 208 const user = await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\"prisma\"].user.findUniqueOrThrow(\nAn operation failed because it depends on one or more records that were required but not found. No record was found for a query.\n    at  ProfilePage (about://React/Server/file:///home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/worktrees/task-178-implement-pilihan-alamat-utama-di-profil/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__0eebzan._.js?0:208:18)\n    at resolveErrorDev (http://localhost:3100/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:1937:105)\n    at processFullStringRow (http://localhost:3100/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2456:29)\n    at processFullBinaryRow (http://localhost:3100/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2415:9)\n    at processBinaryChunk (http://localhost:3100/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2524:221)\n    at progress (http://localhost:3100/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-6._.js:2711:13)",
+              "error: Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+            ],
+            "domExcerpt": "<body class=\"antialiased\"><div hidden=\"\"><!--$--><!--/$--></div><script nonce=\"\">((e, i, s, u, m, a, l, h)=>{\n    let d = document.documentElement, w = [\n        \"light\",\n        \"dark\"\n    ];\n    function p(n) {\n        (Array.isArray(e) ? e : [\n            e\n        ]).forEach((y)=>{\n            let k = y === \"class\", S = k && a ? m.map((f)=>a[f] || f) : m;\n            k ? (d.classList.remove(...S), d.classList.add(a && a[n] ? a[n] : n)) : d.setAttribute(y, n);\n        }), R(n);\n    }\n    function R(n) {\n        h && w.includes(n) && (d.style.colorScheme = n);\n    }\n    function c() {\n        return window.matchMedia(\"(prefers-color-scheme: dark)\").matches ? \"dark\" : \"light\";\n    }\n    if (u) p(u);\n    else try {\n        let n = localStorage.getItem(i) || s, y = l && n === \"system\" ? c() : n;\n        p(y);\n    } catch (n) {}\n})(\"class\",\"theme\",\"system\",null,[\"light\",\"dark\"],null,true,true)</script><!--$--><nav class=\"fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 md:px-12 py-3 md:py-5 bg-background/85 backdrop-blur-md border-b border-border\"><a class=\"no-underline block\" href=\"/\"><img src=\"/fhreiz_fragrance_logo_light.webp\" alt=\"Fhreiz Fragrance\" class=\"h-9 md:h-10 w-auto object-contain dark:hidden\"><img src=\"/fhreiz_fragrance_logo_dark.webp\" alt=\"Fhreiz Fragrance\" class=\"h-9 md:h-10 w-auto object-contain hidden dark:block\"></a><ul class=\"hidden md:flex gap-10 list-none items-center\"><li class=\"relative group\">          <a aria-haspopup=\"true\" class=\"text-xs font-medium tracking-widest uppercase text-text-muted no-underline hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 transition-colors duration-200\" href=\"/parfum\">Parfum</a><div class=\"absolute left-1/2 -translate-x-1/2 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-200 z-50\"><div class=\"bg-background border border-borde…"
+          },
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/be5f82e6-8362-41a2-962b-7e586802eaf6/profile-address-default/step-1-fail.png"
+        },
+        {
+          "index": 2,
+          "label": "inputText \"task177-address-ui@example.test\"",
+          "sourceLine": 8,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 3,
+          "label": "inputText \"Task177Test!2026\"",
+          "sourceLine": 9,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 4,
+          "label": "tapOn \"Masuk dengan Email\"",
+          "sourceLine": 10,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 5,
+          "label": "assertVisible \"Batas tiga alamat tercapai.\"",
+          "sourceLine": 11,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 6,
+          "label": "assertVisible \"Penerima Rumah\"",
+          "sourceLine": 12,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 7,
+          "label": "assertVisible \"Utama\"",
+          "sourceLine": 13,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 8,
+          "label": "assertVisible \"Kantor\"",
+          "sourceLine": 14,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 9,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 15,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 10,
+          "label": "assertVisible \"Penerima Rumah · 081234567890\"",
+          "sourceLine": 16,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 11,
+          "label": "assertVisible \"Jl. Asia Afrika No. 5 Lantai 2\"",
+          "sourceLine": 17,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 12,
+          "label": "tapOn css=\"button[aria-label*='Kantor, penerima Penerima Kantor']\"",
+          "sourceLine": 18,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 13,
+          "label": "assertVisible \"Kantor sekarang menjadi alamat utama.\"",
+          "sourceLine": 19,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 14,
+          "label": "assertVisible \"Kantor\"",
+          "sourceLine": 20,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 15,
+          "label": "assertVisible \"Utama\"",
+          "sourceLine": 21,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 16,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 22,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 17,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 23,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 18,
+          "label": "takeScreenshot \"task178-kantor-utama.png\"",
+          "sourceLine": 24,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 19,
+          "label": "pressKey \"Tab\"",
+          "sourceLine": 25,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 20,
+          "label": "pressKey \"Tab\"",
+          "sourceLine": 26,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 21,
+          "label": "pressKey \"Tab\"",
+          "sourceLine": 27,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 22,
+          "label": "assertVisible css=\"button[aria-label*='penerima Penerima Rumah']:focus\"",
+          "sourceLine": 28,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 23,
+          "label": "pressKey \"Enter\"",
+          "sourceLine": 29,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 24,
+          "label": "assertVisible \"sekarang menjadi alamat utama.\"",
+          "sourceLine": 30,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 25,
+          "label": "assertVisible \"Penerima Rumah\"",
+          "sourceLine": 31,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 26,
+          "label": "tapOn css=\"button[aria-label*='Kantor, penerima Penerima Kantor']\"",
+          "sourceLine": 32,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 27,
+          "label": "assertVisible \"Kantor sekarang menjadi alamat utama.\"",
+          "sourceLine": 33,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 28,
+          "label": "openLink \"http://localhost:3100/profile\"",
+          "sourceLine": 34,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 29,
+          "label": "assertVisible \"Kantor\"",
+          "sourceLine": 35,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 30,
+          "label": "assertVisible \"Utama\"",
+          "sourceLine": 36,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 31,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 37,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 32,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 38,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 33,
+          "label": "assertVisible \"Penerima Rumah · 081234567890\"",
+          "sourceLine": 39,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 34,
+          "label": "assertVisible \"Jl. Asia Afrika No. 5 Lantai 2\"",
+          "sourceLine": 40,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 35,
+          "label": "takeScreenshot \"task178-kantor-setelah-reload.png\"",
+          "sourceLine": 41,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 36,
+          "label": "tapOn css=\"button[aria-label*='penerima Penerima Rumah']\"",
+          "sourceLine": 42,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 37,
+          "label": "assertVisible \"sekarang menjadi alamat utama.\"",
+          "sourceLine": 43,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 38,
+          "label": "assertVisible \"Penerima Rumah\"",
+          "sourceLine": 44,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 39,
+          "label": "assertVisible \"Utama\"",
+          "sourceLine": 45,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 40,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 46,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 41,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 47,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 42,
+          "label": "takeScreenshot \"task178-rumah-dipulihkan.png\"",
+          "sourceLine": 48,
+          "status": "skipped",
+          "workedMs": 0
+        }
+      ],
+      "startedMs": 1791045370078,
+      "endedMs": 1791045388243
+    }
+  ],
+  "startedMs": 1791045370078,
+  "endedMs": 1791045388243
+}

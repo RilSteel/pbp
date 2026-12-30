@@ -1,0 +1,910 @@
+// ─────────────────────────────────────────────────────────────────────────
+// Prisma schema — Fanatic Fragrance
+//
+// Diturunkan langsung dari tipe TypeScript yang sudah final di:
+//   prisma/seed-data/parfum.ts (ParfumItem, ParfumReview, NoteMini)
+//   prisma/seed-data/artikel.ts  (ArtikelItem, ArtikelContentBlock)
+//   prisma/seed-data/notes.ts    (NoteItem)
+//   src/lib/mock-auth.ts (MockUser → jadi acuan model User beneran)
+//
+// CATATAN PENTING: schema ini TIDAK menunggu data asli dari pemilik toko.
+// Data asli cuma ngisi ROW (lewat seed/admin panel), bukan ngubah bentuk
+// TABEL. Kalau nanti data asli datang dengan field baru yang belum
+// kepikiran, baru schema ini di-migrate lagi — itu normal & murah di
+// Prisma (`prisma migrate dev`), beda kasus sama redesign dari nol.
+// ─────────────────────────────────────────────────────────────────────────
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  // Prisma 7: `url` TIDAK BOLEH lagi ditulis di sini — pindah ke
+  // `prisma.config.ts` (dipakai CLI: migrate/generate/studio) dan
+  // di-pass eksplisit sebagai `adapter` ke `PrismaClient` (dipakai
+  // runtime app, lihat src/lib/prisma.ts). Ini perubahan besar di
+  // Prisma 7 (Rust-free, driver-adapter wajib) — bukan salah ketik.
+}
+
+// ─── Auth (Auth.js v5 / NextAuth Prisma Adapter — Google OAuth + Credentials) ─
+// Model User/Account/Session/VerificationToken ini bentuk standar yang
+// dipakai @auth/prisma-adapter. Login via Google OAuth (provider Google)
+// dan Credentials email/password (lihat src/auth.ts).
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  // Ditambahkan bareng Auth.js v5 setup (langkah 6) — dibutuhkan roadmap
+  // langkah berikutnya buat admin route guard (`session.user.role === "admin"`,
+  // lihat SPRINT-PLAN Minggu 2). Default "user" aman buat existing rows,
+  // set admin manual lewat Prisma Studio nanti (belum ada UI buat ini).
+  role          String    @default("user")
+  bio           String?
+  website       String?
+  passwordHash  String?
+  // Versi sesi. Di-increment tiap password di-reset/diubah — jwt() callback
+  // di src/auth.ts ngebandingin nilai ini dengan token; mismatch berarti
+  // sesi lama (yang mungkin dicuri) TIDAK berlaku lagi setelah ganti password.
+  sessionVersion Int      @default(0)
+
+  accounts    Account[]
+  sessions    Session[]
+  reviews           Review[]
+  collections       Collection[]
+  performanceVotes  PerformanceVote[]
+  helpfulVotes      HelpfulVote[]
+  cart              Cart?
+  addresses         Address[]
+  orders            Order[]
+  purchaseOrdersCreated PurchaseOrder[] @relation("PurchaseOrderCreator")
+  goodsReceiptsCreated GoodsReceipt[] @relation("GoodsReceiptCreator")
+  processedOrders   Order[]     @relation("processedByOrders")
+  // Kunci idempotency checkout milik user ini (Task 7.x). Guest tidak
+  // punya baris di sini (userId null di IdempotencyKey) — kepemilikan
+  // guest dipegang clientIp + fingerprintHash, bukan relasi.
+  idempotencyKeys   IdempotencyKey[]
+
+  createdAt DateTime @default(now())
+
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  email     String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  // Admin nge-list token per email → butuh index, bukan full scan.
+  @@index([email])
+  @@map("password_reset_tokens")
+}
+
+// Rate limiter PERSISTEN (anti brute-force / credential stuffing). Sebelumnya
+// in-memory Map — tiap instance serverless Vercel punya counter sendiri, jadi
+// gampang di-bypass (sebar request antar instance). Sekarang counter disimpan
+// di DB: key = "<namespace>:ip:<ip>" atau "email:<email>", count di-reset
+// otomatis begitu resetAt lewat (upsert ganti baris).
+model RateLimitEntry {
+  key     String   @id
+  count   Int      @default(1)
+  resetAt DateTime
+
+  // Cleanup berkala (deleteMany expired) butuh index ini — tanpa index tiap
+  // sweep jadi full scan.
+  @@index([resetAt])
+  @@map("rate_limit_entries")
+}
+
+// Rate limiter Upstash + Postgres (TASK-038.3): bucket fixed-window untuk
+// key anonim `rate:anon:<hash>:<route>`. Upsert kondisional window di
+// src/lib/rate-limit.ts — baris dalam window → count+1, di luar → reset.
+// `RateLimitEntry` lama dipertahankan untuk limit berbasis email (login).
+model RateLimitBucket {
+  key         String   @id
+  count       Int      @default(1)
+  windowStart DateTime @map("window_start") @db.Timestamptz(3)
+
+  @@index([windowStart])
+  @@map("rate_limit_buckets")
+}
+
+// ─── Brand ──────────────────────────────────────────────────────────────
+// Dulu cuma string ("brand: 'Afnan'") di ParfumItem. Dinormalisasi jadi
+// tabel sendiri karena roadmap sudah menyebut fitur "Halaman Brand"
+// (listing semua parfum per brand) — butuh entity, bukan cuma label.
+
+model Brand {
+  id      String   @id @default(cuid())
+  name    String   @unique
+  slug    String   @unique
+  parfums Parfum[]
+  purchaseOrderItems PurchaseOrderItem[]
+
+  @@map("brands")
+}
+
+// ─── Note (top/middle/base notes) ──────────────────────────────────────
+// Diturunkan dari NoteItem di notes.ts. `totalParfum` SENGAJA tidak
+// disimpan sebagai kolom — itu angka turunan (COUNT dari ParfumNote),
+// supaya gak ada risiko data basi antara angka tersimpan vs jumlah asli.
+
+model Note {
+  id          String  @id @default(cuid())
+  label       String  @unique
+  slug        String  @unique
+  emoji       String
+  // Foto asli dari Cloudinary — nullable, fallback ke emoji kalau belum diisi.
+  // Konsisten sama pola Parfum.imageUrl dan Artikel.imageUrl.
+  imageUrl    String?
+  category    String // Floral / Woody / Citrus / Spicy / Gourmand / Aquatic / Resinous
+  description String  @db.Text
+  color       String // kelas Tailwind background, dicopy dari notes.ts
+  accent      String // hex color
+
+  parfumNotes ParfumNote[]
+
+  @@map("notes")
+}
+
+// Posisi note di dalam piramida aroma sebuah parfum
+enum NotePosition {
+  TOP
+  MIDDLE
+  BASE
+}
+
+// Join table many-to-many Parfum ↔ Note, dengan info posisi
+model ParfumNote {
+  id       String       @id @default(cuid())
+  parfumId String
+  noteId   String
+  position NotePosition
+
+  parfum Parfum @relation(fields: [parfumId], references: [id], onDelete: Cascade)
+  note   Note   @relation(fields: [noteId], references: [id], onDelete: Restrict)
+
+  @@unique([parfumId, noteId, position])
+  @@map("parfum_notes")
+}
+
+// ─── Accord tag (Woody, Floral, dst — dipakai buat filter chip) ────────
+// Sebelumnya field `accord` di ParfumItem cuma string gabungan
+// ("Woody · Amber"), lalu filter cocokin pakai `.includes()` di JS.
+// Dinormalisasi jadi tag terpisah supaya filter bisa jadi query DB
+// (`WHERE tag = 'Woody'`) begitu endpoint /api/parfum dibikin —
+// persis kontrak query string yang sudah dipakai ParfumBrowser
+// (?accord=Woody&sort=&page=).
+
+model AccordTag {
+  id      String        @id @default(cuid())
+  name    String        @unique // Woody, Floral, Citrus, Spicy, Oriental, Aquatic, Gourmand, Aromatic, dst
+  parfums ParfumAccord[]
+
+  @@map("accord_tags")
+}
+
+model ParfumAccord {
+  parfumId String
+  tagId    String
+
+  // `order` PENTING: field `accord` lama di ParfumItem itu string BERURUTAN
+  // ("Woody · Amber" ≠ "Amber · Woody" secara tampilan/makna — accord pertama
+  // dianggap dominan). Postgres tidak menjamin urutan baris tanpa ORDER BY,
+  // jadi urutan insert SAJA gak cukup buat rekonstruksi string itu dengan
+  // benar — makanya posisinya disimpan eksplisit di sini, dipakai di query
+  // listing lewat `orderBy: { order: "asc" }`.
+  order Int @default(0)
+
+  parfum Parfum    @relation(fields: [parfumId], references: [id], onDelete: Cascade)
+  tag    AccordTag @relation(fields: [tagId], references: [id], onDelete: Restrict)
+
+  @@id([parfumId, tagId])
+  @@map("parfum_accords")
+}
+
+// ─── Parfum ─────────────────────────────────────────────────────────────
+// Field 1:1 dari ParfumItem di parfum.ts, minus `notes`/`accord`/`reviews`
+// yang jadi relasi (lihat di atas).
+
+model Parfum {
+  id             String   @id @default(cuid())
+  name           String
+  slug           String   @unique
+  brandId        String
+  rating         Float    @default(0) // cache/denormalized dari AVG(Review.rating) — update tiap ada review baru
+  longevityLabel String // "10–12 jam" — label tampilan (tetap disimpan apa adanya)
+  emoji          String
+  // Foto asli dari Cloudinary — nullable karena belum semua produk ada
+  // fotonya. Kalau null, tampilan tetap fallback ke `emoji` (progresif,
+  // gak perlu big-bang migration semua card sekaligus).
+  imageUrl       String?
+  bgGradient     String   @db.Text
+  large          Boolean  @default(false) // dipakai buat card besar di homepage
+
+  year            Int? // opsional — data riset asli gak selalu nemu tahun rilis (mis. Daarej Pour Homme Extrait, 12 Juli 2026)
+  concentration   String // Eau de Parfum / Extrait de Parfum / dst
+  sillage         String // Sedang / Kuat / Sangat Kuat
+  projection      String @default("Sedang") // Sedang / Kuat / Sangat Kuat
+  gender          Gender
+  description     String @db.Text
+  dupeInfo        String? @db.Text // "Sering dibandingkan dengan X" — differentiator utama (roadmap sejak awal), field ini baru diisi 12 Juli 2026 dari riset tim 2
+
+  price           Float?  // Harga dalam Rupiah (null kalau belum diisi)
+   volume          Int?    // Volume dalam ml (50, 100, dll)
+   // Berat paket dalam gram — dipakai hitung ongkir (sum(weightGram*qty),
+   // fallback 1000 di kode toleran pra-migrasi, assert-not-null pasca).
+   // Batas 1–50000 ditegakkan di CHECK constraint + Zod.
+   weightGram      Int     @default(1000)
+
+   // Stok fisik siap jual. DIKURANGI saat checkout (atomik, lihat
+   // order-service.ts createOrder) dan DIKEMBALIKAN saat order dibatalkan
+   // (transitionOrder → CANCELLED). Satu kolom aja cukup untuk alur
+   // pembayaran manual via WhatsApp; `reservedStock` terpisah baru perlu
+   // kalau nanti ada payment gateway dengan window bayar panjang.
+   stock Int @default(0)
+
+   @@index([name])
+   @@index([brandId])
+   @@index([price])
+   @@index([rating])
+   @@index([stock])
+
+  brand   Brand         @relation(fields: [brandId], references: [id])
+  notes   ParfumNote[]
+  accords ParfumAccord[]
+  reviews Review[]
+  collections Collection[]
+  // performanceLongevity/Sillage/Projection (dulu Int statis di sini)
+  // dihapus — sekarang dihitung live dari AVG(PerformanceVote.*), sama
+  // pola kayak `totalReviews` yang juga udah dihitung dari reviews.length,
+  // bukan disimpen sebagai angka dekoratif. Lihat model PerformanceVote.
+  performanceVotes PerformanceVote[]
+  cartItems        CartItem[]
+  orderItems       OrderItem[]
+  // Jejak ledger stok Fase 1 — relasi balik StockMovement (SetNull di sana:
+  // parfum dihapus → riwayat tetap ada, parfumId null + parfumName snapshot).
+  stockMovements   StockMovement[]
+  purchaseOrderItems PurchaseOrderItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("parfums")
+}
+
+enum Gender {
+  UNISEX
+  PRIA
+  WANITA
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  SHIPPED
+  COMPLETED
+  CANCELLED
+
+  @@map("order_status")
+}
+
+enum OrderChannel {
+  ONLINE
+  POS
+}
+
+// ─── Review ─────────────────────────────────────────────────────────────
+// 1:1 dari ParfumReview di parfum.ts. `helpful` (int) dipertahankan simpel
+// dulu — kalau nanti mau cegah orang vote berkali-kali, tambah model
+// HelpfulVote(userId, reviewId) terpisah, tapi itu di luar scope MVP.
+//
+// CATATAN KONSISTENSI: `ParfumItem.totalReviews` (data dummy TS, misal 892)
+// SENGAJA tidak dijadikan kolom di model Parfum — sama seperti `totalParfum`
+// di Note, ini angka turunan (COUNT dari Review), bukan data tersimpan.
+// Di data dummy saat ini angka itu jauh lebih besar dari jumlah review
+// yang benar-benar ada di array `reviews` (biasanya cuma 2) — begitu
+// halaman detail parfum dipindah ke query database, tampilannya bakal
+// jadi jumlah review ASLI (`_count.reviews`), bukan angka dekoratif itu.
+// Ini SEKALIAN membenerin bug lama di frontend: sebelumnya angka besar
+// itu ditampilkan berdampingan dengan cuma 2 review card yang dirender —
+// keliatan janggal kalau diperhatikan. Sama persis kasusnya dengan
+// `Note.totalParfum` yang juga masih dipakai sebagai angka statis di
+// `notes/[slug]/page.tsx` ("342 parfum tersedia") padahal cuma segelintir
+// parfum yang benar-benar match — dua-duanya perlu diganti ke angka count
+// asli pas wiring API (bukan cuma masalah backend, ini juga bug tampilan
+// yang sudah ada dari data dummy awal).
+
+model Review {
+  id         String   @id @default(cuid())
+  parfumId   String
+  userId     String
+  rating     Int // 1-5, divalidasi juga di ReviewComposer.tsx sisi client
+  text       String   @db.Text
+  helpful    Int      @default(0) // denormalized count dari HelpfulVote — diupdate tiap vote
+  isSeedData Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  parfum Parfum   @relation(fields: [parfumId], references: [id], onDelete: Cascade)
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  votes  HelpfulVote[]
+
+  // Relasi ke OrderItem — null kalau review ditulis TANPA pembelian
+  // terverifikasi. Dipakai buat badge "Pembelian Terverifikasi": ada isinya
+  // berarti review ini dibuat dari pesanan sungguhan yang pernah di-checkout.
+  // Nullable + backward compatible — review lama gak perlu diubah.
+  orderItemId String?     @unique
+  orderItem   OrderItem?  @relation(fields: [orderItemId], references: [id], onDelete: SetNull)
+
+  // Denormalisasi orderId dari OrderItem (diisi service saat review dibuat
+  // dari pembelian terverifikasi, null kalau tanpa pembelian). Dipakai
+  // triple unik di bawah: satu user boleh review parfum yang sama
+  // BERULANG, asal dari order yang BERBEDA (beli lagi → boleh review lagi),
+  // tapi tidak boleh dua review dari order yang sama.
+  orderId String?
+  order   Order?    @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  // Index buat filter/aggregate per parfum (recompute rating, halaman
+  // detail, sort "popular") — tanpa ini tiap aggregate review = full scan.
+  @@index([parfumId])
+  // Unik selamanya (anti-spam review): satu baris per kombinasi user +
+  // order + parfum. Duplikat (double-submit, retry, bot) nabrak constraint
+  // ini → P2002 → service memetakan jadi 409, bukan 500.
+  // CATATAN NULL: Postgres menganggap NULL itu distinct, jadi review TANPA
+  // pembelian (orderId null) tidak dibatasi constraint ini — duplikatnya
+  // dicegah pre-check di review-service (satu review tanpa pembelian per
+  // user per parfum), dengan P2002 tetap sebagai jaring pengaman race.
+  @@unique([userId, orderId, parfumId])
+  @@map("reviews")
+}
+
+model HelpfulVote {
+  id       String @id @default(cuid())
+  userId   String
+  reviewId String
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  review Review @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, reviewId])
+  @@map("helpful_votes")
+}
+
+// Vote performa (longevity/sillage/projection) — SENGAJA model terpisah
+// dari Review, bukan field tambahan di form review. Alasannya: biar user
+// bisa vote performa tanpa wajib nulis review dulu (friction rendah,
+// mirip pola Fragrantica) — beda dari review yang emang perlu effort
+// nulis teks. `@@unique([parfumId, userId])` — 1 vote per user per
+// parfum, tapi bisa di-upsert/ganti kapan aja (bukan numpuk banyak vote).
+model PerformanceVote {
+  id         String   @id @default(cuid())
+  parfumId   String
+  userId     String
+  longevity  Int // 1-5
+  sillage    Int // 1-5
+  projection Int // 1-5
+  // Sama pola kayak Review.isSeedData — vote dummy buat 23 produk lama
+  // (biar meter-nya gak keliatan kosong pas fitur ini baru diluncurkan)
+  // ditandain di sini, biar db:seed gak pernah ikut ngehapus vote asli.
+  isSeedData Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  parfum Parfum @relation(fields: [parfumId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([parfumId, userId])
+  @@map("performance_votes")
+}
+
+// ─── Collection ("Tambah ke Koleksi") ──────────────────────────────────
+// Belum di-wire di frontend (lihat catatan §7.5 di analisis teknis),
+// tapi modelnya dibuat sekarang sekalian karena bentuknya sederhana
+// dan sudah jelas dari nama tombolnya — biar gak jadi utang desain lagi.
+
+model Collection {
+  id        String   @id @default(cuid())
+  userId    String
+  parfumId  String
+  createdAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parfum Parfum @relation(fields: [parfumId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, parfumId])
+  @@map("collections")
+}
+
+// ─── Artikel ────────────────────────────────────────────────────────────
+
+model Artikel {
+  id         String   @id @default(cuid())
+  title      String
+  slug       String   @unique
+  tag        String // Review / Panduan Pemula / Edukasi / Panduan / Rekomendasi
+  author     String   @default("Tim Redaksi")
+  readTime   String // "8 menit baca" — label tampilan, tetap string
+  emoji      String
+  // Sama kayak Parfum.imageUrl — nullable, fallback ke emoji kalau belum diisi.
+  imageUrl   String?
+  bgGradient String   @db.Text
+  excerpt    String   @db.Text
+  large      Boolean  @default(false)
+
+  // Placeholder metrik popularitas — belum ada di data dummy TS,
+  // dicatat juga di analisis teknis §2 (Metrik popularitas artikel).
+  // Ditaruh di sini dari awal supaya sort "Terpopuler"/"Paling Banyak
+  // Dibaca" di ArtikelBrowser gak perlu migration susulan.
+  views Int @default(0)
+  likes Int @default(0)
+
+  content   ArtikelContentBlock[]
+  publishedAt DateTime @default(now()) // pengganti field `date` string ("20 Mei 2026") — parsing jadi DateTime asli
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("artikels")
+}
+
+enum ArtikelBlockType {
+  PARAGRAPH
+  HEADING
+  CALLOUT
+}
+
+// 1:1 dari ArtikelContentBlock (union type paragraph/heading/callout).
+// `order` wajib ada karena urutan block itu bagian dari makna kontennya
+// (beda dari relasi lain yang urutannya gak penting).
+model ArtikelContentBlock {
+  id        String           @id @default(cuid())
+  artikelId String
+  type      ArtikelBlockType
+  text      String           @db.Text
+  order     Int
+
+  artikel Artikel @relation(fields: [artikelId], references: [id], onDelete: Cascade)
+
+  @@unique([artikelId, order])
+  @@map("artikel_content_blocks")
+}
+
+// ─── Cart & Order ───────────────────────────────────────────────────────
+// Cart: 1 per user. CartItem: junction dengan quantity.
+// Order: snapshot alamat + harga saat order (tidak live-link ke Parfum).
+// OrderItem: parfumName & priceAtOrder di-copy (snapshot), bukan relasi
+// hidup — jadi kalau admin ubah harga besok, order lama tetap sesuai.
+// ────────────────────────────────────────────────────────────────────────
+
+model Cart {
+  id        String     @id @default(cuid())
+  userId    String     @unique
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     CartItem[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@map("carts")
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  cartId    String
+  cart      Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  parfumId  String
+  parfum    Parfum   @relation(fields: [parfumId], references: [id], onDelete: Cascade)
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([cartId, parfumId])
+  @@map("cart_items")
+}
+
+model Address {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label          String
+  recipientName  String
+  recipientPhone String
+  detailAddress  String   @db.Text
+  destinationId  String?
+  provinceCity   String
+  provinceName   String
+  cityName       String
+  districtName   String
+  postalCode     String
+  isDefault      Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([userId])
+  @@map("addresses")
+}
+
+model Order {
+  id               String      @id @default(cuid())
+  userId           String?
+  // SetNull (bukan Restrict/Cascade): user dihapus → order tetap ada dengan
+  // userId null, penerima email tetap stabil via userEmailSnapshot di bawah
+  // (kontrak TASK-007: email.to == snapshot, anti hilang saat user dihapus).
+  user             User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  // Snapshot email pembeli saat checkout — ditulis SEKALI dari User.email,
+  // stabil walau user ganti email / akun dihapus (lihat createOrder).
+  userEmailSnapshot String?
+  status           OrderStatus @default(PENDING_PAYMENT)
+  channel          OrderChannel @default(ONLINE)
+  recipientName    String?
+  recipientPhone   String?
+  fullAddress      String?     @db.Text
+  provinceName     String?
+  cityName         String?
+  districtName     String?
+  postalCode       String?
+  rajaOngkirCityId String?
+  // Pilihan pengiriman terverifikasi server (fresh-fetch RajaOngkir saat
+  // checkout, lihat verifyShippingServerSide): courier+service dibekukan di
+  // sini agar order lama tidak berubah saat katalog layanan berubah.
+  // Nullable: order tanpa info ini = tanpa ongkir terverifikasi
+  // (shipping null, total = subtotal; dipakai e2e/beli langsung).
+  courier          String?
+  service          String?
+  subtotal         Int
+  shippingCost     Int?
+  total            Int
+  items            OrderItem[]
+  // Back-relation untuk Review.order (denormalisasi orderId) — wajib ada
+  // supaya relasi dua arah Prisma valid. Tidak dipakai buat query rutin.
+  reviews          Review[]
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  // ── Anti double-submit checkout ──────────────────────────────────────
+  // Client kirim UUID unik per sesi checkout (lihat checkout/page.tsx);
+  // kalau request POST /api/orders datang lagi dengan key yang sama,
+  // order yang sudah dibuat tadi dikembalikan, bukan dibuat baru.
+  idempotencyKey String?
+  // TTL 24 jam jam aplikasi (new Date(Date.now())) — key kedaluwarsa
+  // dianggap hilang: tulis baru meng-overwrite kedua kolom via `update`
+  // (bukan `create`, agar tidak nabrak @@unique). Null = order lama
+  // pra-TTL / tanpa key.
+  idempotencyKeyExpiresAt DateTime?
+
+  // ── Timeline status ──────────────────────────────────────────────────
+  // Pembayaran manual via WhatsApp: order kadaluarsa (expiresAt) kalau
+  // gak dibayar → dibatalkan otomatis oleh cron (Fase 3) → stok dikembalikan.
+  expiresAt    DateTime?
+  paidAt       DateTime?
+  shippedAt    DateTime?
+  cancelledAt  DateTime?
+  cancelReason String?    @db.Text
+
+  processedByUserId String?
+  processedBy       User?       @relation("processedByOrders", fields: [processedByUserId], references: [id], onDelete: SetNull)
+
+  // Balik-relasi kunci idempotency yang menelurkan order ini (1:1,
+  // orderId UNIQUE di sana). Null untuk order lama pra-Task 7.x.
+  idempotencyRecord IdempotencyKey?
+
+  // ── Payment gateway fields (Fase 3: Midtrans) ──────────────────
+  paymentMethod     String?    // "cash" | "midtrans" | "qris" | "bank_transfer"
+  paymentTransactionId String?  // Transaction ID dari payment gateway
+  paymentStatus     String?    // "pending", "capture", "settlement", "expire", "cancel", "deny"
+  // Token Snap Midtrans (token/redirect_url/expiry_time dari
+  // createSnapToken): dipakai-t ulang selama belum kedaluwarsa, overwrite
+  // kalau sudah (kontrak TASK-006). Null = cash / belum minta token.
+  snapToken       String?
+  snapTokenExpiry DateTime?
+
+  statusHistory OrderStatusHistory[]
+
+  // Jejak notifikasi gateway per order (TASK-030) — relasi balik wajib ada
+  // supaya relasi dua arah Prisma valid. Tidak dipakai buat query rutin.
+  paymentLogs PaymentLog[]
+
+  // Jejak ledger stok Fase 1 — relasi balik StockMovement (SetNull di sana).
+  stockMovements StockMovement[]
+
+  // Index: list order per user (getOrders), filter status (admin/cron).
+  @@index([userId, createdAt])
+  @@index([status])
+  @@unique([userId, idempotencyKey])
+  @@map("orders")
+}
+
+model OrderItem {
+  id           String  @id @default(cuid())
+  orderId      String
+  order        Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  parfumId     String?
+  parfum       Parfum? @relation(fields: [parfumId], references: [id], onDelete: SetNull)
+  parfumName   String
+  priceAtOrder Int
+  quantity     Int
+
+  // Snapshot berat paket (gram) saat checkout — dibekukan agar perubahan
+  // berat katalog belakangan tidak mengubah dasar hitung ongkir order ini
+  // (weightGrams = SUM(snapshot × qty)). Nullable sementara: baris lama
+  // di-backfill dari Parfum.weightGram saat migrasi, baris yatim (parfum
+  // dihapus) diisi lazy sekali saat dibaca (lihat order-service).
+  weightGramsSnapshot Int?
+
+  review Review?
+
+  // Index: ambil semua item per order, dan cek "pembelian terverifikasi"
+  // per parfum (review POST).
+  @@index([orderId])
+  @@index([parfumId])
+  @@map("order_items")
+}
+
+// ─── Idempotency checkout (Task 7.x) ───────────────────────────────────
+// Satu baris per upaya checkout: key UUID v4 dari header `Idempotency-Key`.
+// Mencegah double-order dari double-submit / retry jaringan / balapan
+// dua worker — lapis pertama sebelum dedup lama `Order.idempotencyKey`.
+//   - Login: pemilik = userId. Guest: pemilik = clientIp + fingerprintHash.
+//   - `createdAt` IMMUTABLE (audit umur reclaim) — kode aplikasi DILARANG
+//     meng-SET-nya; `updatedAt` hanya last-touch.
+//   - `expiresAt` = createdAt + 24 jam; baris expired TIDAK bisa di-reclaim
+//     (client wajib pakai key baru) dan disapu cron harian — index
+//     [expiresAt] WAJIB ada agar sweep tidak full scan.
+// ────────────────────────────────────────────────────────────────────────
+
+enum IdempotencyStatus {
+  PENDING
+  COMPLETED
+}
+
+model IdempotencyKey {
+  key             String            @id
+  userId          String?
+  user            User?             @relation(fields: [userId], references: [id], onDelete: SetNull)
+  clientIp        String?
+  fingerprintHash String?
+  status          IdempotencyStatus @default(PENDING)
+  orderId         String?           @unique
+  order           Order?            @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  // Hash stabil (sha256 hex) body checkout yang pertama memakai key ini
+  // (TASK-005, Req 3.5): key sama + payload SAMA → replay 200; key sama +
+  // payload BEDA → 409 CONFLICT (pakai key baru). Null = baris lama
+  // pra-kolom ini → perbandingan dilewati (backward compatible).
+  payloadHash     String?
+  expiresAt       DateTime
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  @@index([expiresAt])
+  @@map("idempotency_keys")
+}
+
+// Audit trail transisi status order. Setiap perubahan status (manual admin
+// atau otomatis oleh cron) WAJIB dicatat di sini lewat transitionOrder()
+// (src/lib/order-service.ts) — bukan update langsung `order.update`.
+model OrderStatusHistory {
+  id        String       @id @default(cuid())
+  orderId   String
+  from      OrderStatus? // null = entri pertama (order dibuat)
+  to        OrderStatus
+  changedBy String?      // userId admin, atau "system" untuk cron/expiry
+  createdAt DateTime     @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@map("order_status_history")
+}
+
+// ─── Log idempotensi webhook pembayaran (TASK-030, Req 14.x) ────────────
+// KUNCI SCHEMA (tertulis di deskripsi PR, dilarang rename di task ini):
+//   model PaymentLog @ line 679, enum OrderStatus 5 values @ line 319.
+// Satu baris per notifikasi gateway: triple
+// (orderId, midtransTransactionId, transactionStatus) UNIK — retry dengan
+// triple SAMA nabrak constraint → P2002 → route balas 200
+// { error: "duplicate notification" } tanpa mutasi. Dua notifikasi beda
+// transactionStatus (capture vs settlement) untuk order sama SENGAJA lolos
+// triple-unique (baris beda) — tepat-satunya eksekusi dijamin guard status
+// PENDING di dalam tx yang sama (lihat processMidtransNotification).
+// Tabel `idempotency_keys` DILARANG untuk webhook — itu milik checkout
+// (kepemilikan userId/ip); webhook diidentifikasi via signature, bukan key.
+model PaymentLog {
+  id                     String   @id @default(cuid())
+  orderId                String
+  order                  Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  midtransTransactionId  String
+  transactionStatus      String
+  createdAt              DateTime @default(now())
+
+  @@unique([orderId, midtransTransactionId, transactionStatus])
+  @@index([orderId])
+  @@map("payment_logs")
+}
+
+// ─── Ledger stok Fase 1 (StockMovement) ───────────────────────────────────
+// Setiap perubahan Parfum.stock WAJIB menghasilkan tepat 1 baris di sini,
+// dalam transaksi yang sama (lihat src/lib/stock-service.ts) — D1.
+// `seq` (bukan createdAt) adalah urutan riwayat: createdAt = waktu mulai
+// transaksi sehingga bisa tidak sesuai urutan commit saat konkurensi (D6).
+enum StockMovementType {
+  SALE
+  CANCEL_RESTORE
+  EXPIRE_RESTORE
+  ADJUSTMENT
+  OPENING_BALANCE
+  // Dicadangkan untuk Fase 2 (penerimaan PO) — belum dipakai.
+  PO_RECEIPT
+}
+
+enum PurchaseOrderStatus {
+  DRAFT
+  ORDERED
+  PARTIALLY_RECEIVED
+  RECEIVED
+  CANCELLED
+}
+
+model Supplier {
+  id          String   @id @default(cuid())
+  name        String
+  contactName String?
+  phone       String?
+  email       String?
+  address     String?  @db.Text
+  notes       String?  @db.Text
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  purchaseOrders PurchaseOrder[]
+
+  @@map("suppliers")
+}
+
+model PurchaseOrder {
+  id          String              @id @default(cuid())
+  poNumber    String              @unique
+  supplierId  String
+  status      PurchaseOrderStatus @default(DRAFT)
+  note        String?             @db.Text
+  orderedAt   DateTime?
+  cancelledAt DateTime?
+  createdBy   String
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  supplier  Supplier      @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  creator   User          @relation("PurchaseOrderCreator", fields: [createdBy], references: [id])
+  items     PurchaseOrderItem[]
+  receipts  GoodsReceipt[]
+
+  @@index([status])
+  @@index([supplierId])
+  @@map("purchase_orders")
+}
+
+model PurchaseOrderItem {
+  id               String @id @default(cuid())
+  purchaseOrderId  String
+  parfumId         String?
+  parfumName       String
+  brandId          String?
+  brandName        String?
+  qtyOrdered       Int
+  qtyReceived      Int    @default(0)
+  unitCost         Int
+
+  purchaseOrder PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  parfum        Parfum?       @relation(fields: [parfumId], references: [id], onDelete: SetNull)
+  brand         Brand?        @relation(fields: [brandId], references: [id], onDelete: SetNull)
+  receiptItems  GoodsReceiptItem[]
+
+  @@unique([purchaseOrderId, parfumId])
+  @@map("purchase_order_items")
+}
+
+model GoodsReceipt {
+  id              String   @id @default(cuid())
+  purchaseOrderId String
+  requestId       String   @unique
+  note            String?  @db.Text
+  receivedAt      DateTime @default(now())
+  createdBy       String
+
+  purchaseOrder PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Restrict)
+  creator       User          @relation("GoodsReceiptCreator", fields: [createdBy], references: [id])
+  items         GoodsReceiptItem[]
+  stockMovements StockMovement[]
+
+  @@map("goods_receipts")
+}
+
+model GoodsReceiptItem {
+  id                  String @id @default(cuid())
+  goodsReceiptId      String
+  purchaseOrderItemId String
+  qty                 Int
+
+  goodsReceipt     GoodsReceipt     @relation(fields: [goodsReceiptId], references: [id], onDelete: Cascade)
+  purchaseOrderItem PurchaseOrderItem @relation(fields: [purchaseOrderItemId], references: [id], onDelete: Restrict)
+
+  @@map("goods_receipt_items")
+}
+
+model StockMovement {
+  id         String            @id @default(cuid())
+  // Diambil saat INSERT setelah baris stok terkunci di tx yang sama, jadi
+  // urutannya = urutan perubahan (D6).
+  seq        Int               @default(autoincrement()) @unique
+  parfumId   String?
+  // SetNull (bukan Restrict/Cascade): parfum dihapus admin → riwayat tetap
+  // ada (parfumId null) dan delete tidak terhalang (keputusan D5/Q1).
+  parfum     Parfum?           @relation(fields: [parfumId], references: [id], onDelete: SetNull)
+  // Snapshot nama parfum agar riwayat tetap terbaca setelah parfum dihapus
+  // (pola OrderItem.parfumName).
+  parfumName String
+  // Negatif = keluar (SALE), positif = masuk (restore/adjust/receipt).
+  delta      Int
+  stockAfter Int
+  type       StockMovementType
+  reason     String            @db.Text
+  orderId    String?
+  // SetNull: order dihapus → ledger tidak ikut hilang (keputusan D5/Q2:
+  // hanya orderId, tanpa kolom `source`).
+  order      Order?            @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  goodsReceiptId String?
+  goodsReceipt   GoodsReceipt? @relation(fields: [goodsReceiptId], references: [id], onDelete: SetNull)
+  // userId admin; "system" untuk cron; "midtrans" untuk webhook.
+  createdBy  String?
+  createdAt  DateTime          @default(now())
+
+  @@index([parfumId, seq])
+  @@index([orderId])
+  @@index([goodsReceiptId])
+  @@map("stock_movements")
+}

@@ -1,0 +1,140 @@
+TASK-200 implementation evidence, 8 October 2026
+Worktree: /home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/worktrees/task-200-remove-fitur-tanya-via-whatsapp-dari-detail-parf
+Base SHA: 2f50d95730bb491a310789f00a0bdc0dc714e358
+Initial tool transcript: $ git rev-parse HEAD && git status --short
+2f50d95730bb491a310789f00a0bdc0dc714e358
+Exit code: 0; status output empty.
+Dependencies reused from ../../../node_modules (Next 16.3.5); no install/generate/migrate/seed.
+DB probe original output: host 127.0.0.1:5433, database fragrance_dev, read_only on. Server DATABASE_URL options and PGOPTIONS enforce default_transaction_read_only=on. Guest only; no business DB writes.
+Next local docs read before edits: ../../../node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/page.md; 02-components/link.md. CLI next.md read before --webpack.
+
+UTC: 2026-10-08T16:21:16.218731+00:00
+$ git grep -n -E 'buildWhatsAppLink|isWhatsAppConfigured|@/lib/whatsapp|src/lib/whatsapp.ts' -- src tests
+
+Exit code: 1
+
+UTC: 2026-10-08T16:21:16.234476+00:00
+$ git grep -n -E 'buildWhatsAppLink|isWhatsAppConfigured|@/lib/whatsapp|src/lib/whatsapp.ts' HEAD -- src tests
+HEAD:src/app/(storefront)/parfum/[slug]/page.tsx:13:import { buildWhatsAppLink, isWhatsAppConfigured } from "@/lib/whatsapp";
+HEAD:src/app/(storefront)/parfum/[slug]/page.tsx:53:  if (!isWhatsAppConfigured()) {
+HEAD:src/app/(storefront)/parfum/[slug]/page.tsx:195:                  href={buildWhatsAppLink({ name: parfum.name, brand: parfum.brand })}
+HEAD:src/lib/whatsapp.ts:8: * beneran (lihat `isWhatsAppConfigured`).
+HEAD:src/lib/whatsapp.ts:10:export function buildWhatsAppLink(parfum: { name: string; brand: string }): string {
+HEAD:src/lib/whatsapp.ts:17:export function isWhatsAppConfigured(): boolean {
+HEAD:tests/unit/order-detail-polling.test.ts:98:    const w = readFileSync(join(process.cwd(), "src/lib/whatsapp.ts"), "utf8");
+HEAD:tests/unit/order-detail-polling.test.ts:102:    expect(w).toContain("buildWhatsAppLink");
+HEAD:tests/unit/order-detail-polling.test.ts:103:    expect(w).toContain("isWhatsAppConfigured");
+
+Exit code: 0
+
+UTC: 2026-10-08T16:21:17.056825+00:00
+$ npm run test:unit -- tests/unit/order-detail-polling.test.ts tests/unit/checkout-online-payment.test.ts
+
+> fhreiz-fragrance@0.1.0 test:unit
+> vitest run --project unit tests/unit/order-detail-polling.test.ts tests/unit/checkout-online-payment.test.ts
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.11 /home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/worktrees/task-200-remove-fitur-tanya-via-whatsapp-dari-detail-parf
+
+
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+   Start at  23:21:16
+   Duration  237ms (transform 41ms, setup 0ms, import 76ms, tests 44ms, environment 0ms)
+
+
+Exit code: 0
+
+UTC: 2026-10-08T16:21:18.794117+00:00
+$ npm run lint -- 'src/app/(storefront)/parfum/[slug]/page.tsx' tests/unit/order-detail-polling.test.ts
+
+> fhreiz-fragrance@0.1.0 lint
+> eslint src/app/(storefront)/parfum/[slug]/page.tsx tests/unit/order-detail-polling.test.ts
+
+
+Exit code: 0
+
+UTC: 2026-10-08T16:21:29.276254+00:00
+$ npx tsc --noEmit
+
+Exit code: 0
+
+UTC: 2026-10-08T16:21:51.961041+00:00
+$ node /tmp/task200-readonly-probe.js
+{"host":"127.0.0.1","port":"5433","database":"/fragrance_dev","AUTH_SECRET":true,"RATE_LIMIT_IP_SALT":true}
+[ { database: 'fragrance_dev', read_only: 'on' } ]
+{"serverPid":70161,"serverCwd":"/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/worktrees/task-200-remove-fitur-tanya-via-whatsapp-dari-detail-parf","host":"127.0.0.1","port":"5433","database":"/fragrance_dev","readOnlyOptions":"-c default_transaction_read_only=on","PGOPTIONS":"-c default_transaction_read_only=on"}
+
+Exit code: 0
+
+UTC: 2026-10-08T16:22:20.687417+00:00
+$ curl --silent --show-error --max-time 30 --output /tmp/task200-detail-current.html --write-out 'HTTP %{http_code}\n' http://localhost:3200/parfum/9pm-100ml
+curl: (28) Operation timed out after 30002 milliseconds with 0 bytes received
+HTTP 000
+
+Exit code: 28
+
+UTC: 2026-10-08T16:23:26.937590+00:00
+$ git diff --check
+
+Exit code: 0
+
+UTC: 2026-10-08T16:23:26.964958+00:00
+$ git diff -- src tests AGENTS.md
+Stdout encoded as JSON to preserve raw diff whitespace exactly:
+"diff --git a/AGENTS.md b/AGENTS.md\nindex 609e7a2..73a71d0 100755\n--- a/AGENTS.md\n+++ b/AGENTS.md\n@@ -1,7 +1,11 @@\n <!-- BEGIN:nextjs-agent-rules -->\n+\n # This is NOT the Next.js you know\n \n-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.\n+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.\n+\n+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.\n+\n <!-- END:nextjs-agent-rules -->\n \n # Fhreiz Fragrance — Agent Guide\ndiff --git a/src/app/(storefront)/parfum/[slug]/page.tsx b/src/app/(storefront)/parfum/[slug]/page.tsx\nindex a722e8c..da72941 100755\n--- a/src/app/(storefront)/parfum/[slug]/page.tsx\n+++ b/src/app/(storefront)/parfum/[slug]/page.tsx\n@@ -10,8 +10,6 @@ import TrustBlock from \"@/components/ui/TrustBlock\";\n import ParfumCard from \"@/components/ui/ParfumCard\";\n import { getParfumDetailDb, getSimilarParfumDb } from \"@/lib/parfum-service\";\n import { getAccordAccentClass } from \"@/lib/accord-accent\";\n-import { buildWhatsAppLink, isWhatsAppConfigured } from \"@/lib/whatsapp\";\n-import { MessageCircle } from \"lucide-react\";\n import { cache } from \"react\";\n import type { Metadata } from \"next\";\n import Link from \"next/link\";\n@@ -46,16 +44,6 @@ export default async function ParfumDetailPage({ params }: Props) {\n \n   if (!parfum) notFound();\n \n-  // Safety net biar gak kelewat pas deploy — kalau nomor WA masih placeholder,\n-  // ini nongol di server log tiap halaman detail parfum dibuka. Tombolnya\n-  // sendiri tetap dirender ke pengunjung (gak nge-block apa pun), ini\n-  // cuma buat developer/pemilik toko yang lagi ngecek server log sebelum go-live.\n-  if (!isWhatsAppConfigured()) {\n-    console.warn(\n-      \"[whatsapp] NEXT_PUBLIC_WHATSAPP_NUMBER belum diisi/masih placeholder — tombol 'Tanya via WhatsApp' bakal ngarah ke nomor contoh, bukan nomor toko asli.\"\n-    );\n-  }\n-\n   // JSON-LD schema.org/Product — bikin parfum layak dapat rich snippet\n   // (rating bintang, harga, stok) di hasil Google. Satu-satunya tempat\n   // dangerouslySetInnerHTML di codebase: JSON.stringify data DB (aman,\n@@ -187,19 +175,9 @@ export default async function ParfumDetailPage({ params }: Props) {\n                 ))}\n               </div>\n \n-              {/* CTA — \"+ Keranjang\" jadi aksi utama (posisi pertama, bobot\n-                  visual paling kuat); WhatsApp & koleksi jadi sekunder. */}\n+              {/* Keranjang ditempatkan pertama agar pembelian tetap jadi aksi utama. */}\n               <div id=\"pdp-hero-cta\" className=\"flex flex-wrap gap-3\">\n                 <AddToCartButton parfumId={parfum.id} outOfStock={parfum.stock <= 0} />\n-                <a\n-                  href={buildWhatsAppLink({ name: parfum.name, brand: parfum.brand })}\n-                  target=\"_blank\"\n-                  rel=\"noopener noreferrer\"\n-                  className=\"inline-flex items-center gap-2 border border-border text-text-main px-6 py-3.5 text-sm font-medium rounded-full bg-transparent cursor-pointer hover:border-primary hover:text-primary transition-colors duration-200 no-underline\"\n-                >\n-                  <MessageCircle size={16} />\n-                  Tanya via WhatsApp\n-                </a>\n                 <CollectionButton parfumId={parfum.id} />\n                 <Link\n                   href=\"#review-composer\"\ndiff --git a/src/lib/whatsapp.ts b/src/lib/whatsapp.ts\ndeleted file mode 100644\nindex 61b246d..0000000\n--- a/src/lib/whatsapp.ts\n+++ /dev/null\n@@ -1,20 +0,0 @@\n-const PLACEHOLDER_NUMBER = \"6281234567890\";\n-\n-/**\n- * Generate link wa.me dengan pesan pre-filled buat nanya ketersediaan parfum.\n- * Nomor diambil dari NEXT_PUBLIC_WHATSAPP_NUMBER (lihat .env.example) —\n- * kalau belum diisi/masih placeholder, tetap jalan (biar gak nge-block\n- * dev/demo) tapi caller sebaiknya kasih tau user ini belum dikonfigurasi\n- * beneran (lihat `isWhatsAppConfigured`).\n- */\n-export function buildWhatsAppLink(parfum: { name: string; brand: string }): string {\n-  const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || PLACEHOLDER_NUMBER;\n-  const message = `Halo! Saya tertarik dengan parfum *${parfum.name}* dari ${parfum.brand}. Apakah masih tersedia?`;\n-  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;\n-}\n-\n-/** True kalau nomor WA toko udah diisi beneran, bukan placeholder contoh. */\n-export function isWhatsAppConfigured(): boolean {\n-  const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;\n-  return Boolean(number) && number !== PLACEHOLDER_NUMBER;\n-}\ndiff --git a/tests/unit/order-detail-polling.test.ts b/tests/unit/order-detail-polling.test.ts\nindex f5b517f..78e975c 100644\n--- a/tests/unit/order-detail-polling.test.ts\n+++ b/tests/unit/order-detail-polling.test.ts\n@@ -74,8 +74,7 @@ describe(\"kontrak polling order-detail (TASK-006)\", () => {\n \n   it(\"tanpa link WhatsApp order; fallback generik untuk order lama non-midtrans\", () => {\n     // Konfirmasi via WA dicabut dari jalur order (ONLINE hanya-Midtrans) —\n-    // buildWhatsAppOrderLink dihapus dari whatsapp.ts dan tidak diimport\n-    // halaman ini lagi. Kondisi render dipertahankan sebagai fallback\n+    // Helper link order dan import-nya dihapus. Kondisi render tetap sebagai fallback\n     // generik (tanpa link/nomor) agar 2 order lama ONLINE+cash+PENDING_PAYMENT\n     // di DEV tidak crash/blank.\n     const s = src();\n@@ -94,15 +93,6 @@ describe(\"kontrak polling order-detail (TASK-006)\", () => {\n     expect(s).toContain('\"Idempotency-Key\"');\n   });\n \n-  it(\"whatsapp.ts: order-link dicabut, PDP/kontak tetap ada\", () => {\n-    const w = readFileSync(join(process.cwd(), \"src/lib/whatsapp.ts\"), \"utf8\");\n-    expect(w).not.toContain(\"buildWhatsAppOrderLink\");\n-    expect(w).not.toContain(\"WhatsAppOrder\");\n-    // Dipakai PDP (tanya produk) dan halaman kontak — tetap dipertahankan.\n-    expect(w).toContain(\"buildWhatsAppLink\");\n-    expect(w).toContain(\"isWhatsAppConfigured\");\n-  });\n-\n   it(\"tanpa fetch/setInterval top-level module\", () => {\n     const lines = src().split(\"\\n\");\n     for (const line of lines) {\n"
+
+Exit code: 0
+
+UTC: 2026-10-08T16:23:26.993136+00:00
+$ git grep -n -i -E 'whatsapp|wa\.me|tanya produk' -- docs
+
+Exit code: 1
+
+Original tool transcript before recovery, same worktree/source:
+$ curl --silent --show-error --max-time 45 --output /tmp/task200-detail.html --write-out 'HTTP %{http_code}\n' http://localhost:3200/parfum/9pm-100ml
+HTTP 200
+Exit code: 0
+HTML audit original output:
+{'waLinks': [], 'waCtaPresent': False, 'heroTarget': True, 'reviewTarget': True, 'reviewLink': True, 'buttonCount': 9}
+Exit code: 0
+
+Sokudo e2e_validate: inline guest YAML before save and root temporary copy after save
+{"diagnostics":[],"stepCount":13,"valid":true}
+Sokudo lsp_diagnostics, three calls, paths:
+src/app/(storefront)/parfum/[slug]/page.tsx
+tests/unit/order-detail-polling.test.ts
+Each returned:
+src/app/(storefront)/parfum/[slug]/page.tsx: diagnostics did not arrive in time
+tests/unit/order-detail-polling.test.ts: diagnostics did not arrive in time
+No clean LSP result claimed.
+
+Sokudo e2e_run({files:["e2e/task200-parfum-detail-desktop-temporary.yaml"]})
+Result stored verbatim: tasks/e2e-task-200-attempt-1.json
+Sokudo e2e_run({files:["e2e/task200-parfum-detail-guest-temporary.yaml"]})
+Result stored verbatim: tasks/e2e-task-200-attempt-2.json
+Both runs status failed; no browser runner replacement.
+
+UTC: 2026-10-08T16:24:26.072602+00:00
+$ python3 /tmp/task200-cleanup.py
+Removed temporary runner copy; original flows unchanged.
+SIGTERM own dev process 70161
+SIGTERM own dev process 70136
+SIGTERM own dev process 70129
+Port 3200 closed.
+
+Exit code: 0
+
+UTC: 2026-10-08T16:24:26.139713+00:00
+$ git diff --check
+
+Exit code: 0

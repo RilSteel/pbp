@@ -1,0 +1,344 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Secret dummy untuk lolos validasi env fail-fast (src/lib/env.ts) di
+  # lint/typecheck/build — hanya syarat bentuk, bukan kredensial asli.
+  AUTH_SECRET: ci-dummy-secret-bukan-production
+  CRON_SECRET: ci-dummy-secret-bukan-production
+  # RESEND_API_KEY sekarang HARD-required di production (server menolak
+  # start kalau kosong — cegah token reset password bocor ke log). Build
+  # job jalan dengan NODE_ENV=production, jadi butuh dummy juga.
+  RESEND_API_KEY: ci-dummy-resend-bukan-production
+  # Biar `prisma generate` (postinstall `npm ci`) lolos di semua job:
+  # Prisma 7 me-load prisma.config.ts yang butuh DATABASE_URL ter-resolve.
+  # generate tidak menyambung DB, jadi URL dummy cukup. Job integration
+  # tetap memakai TEST_DATABASE_URL (setup-env override), dan build
+  # meng-override ini ke DB asli di job-level env.
+  DATABASE_URL: postgres://ci:ci@localhost:5432/ci_generate
+  # DIRECT_URL juga wajib ter-resolve: prisma.config.ts (dibaca CLI —
+  # generate/migrate) memakai env("DIRECT_URL"), bukan DATABASE_URL.
+  # Dummy ini cukup untuk postinstall `prisma generate` di semua job;
+  # job yang butuh DB beneran meng-override DIRECT_URL sendiri di job env.
+  DIRECT_URL: postgres://ci:ci@localhost:5432/ci_generate
+
+jobs:
+  quality:
+    name: Lint · Typecheck · Unit tests
+    runs-on: ubuntu-24.04
+    # Unit test 100% DB-free (project `unit` tanpa setupFiles/globalSetup —
+    # lihat vitest.config.ts) — tidak butuh TEST_DATABASE_URL sama sekali.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - name: Audit Zod v4 (tolak pola v3)
+        # TASK-065 gerbang strict Req 10.x: pola error kustom Zod v3
+        # (`errorMap`, `zodErrorMap`, `required_error`/`invalid_type_error`)
+        # tidak boleh muncul di src/ — v4 memakai param `error`
+        # (`z.string({ error: "pesan" })` / `error: (issue) => "..."`).
+        # Scan UMUM seluruh src/ (rekursif, semua .ts/.tsx), bukan hardcode
+        # satu file validasi. Grep harus NOL; kalau ada, job gagal
+        # (fail-closed, tiket `unverified`). Log step ini adalah artifact
+        # audit yang dilampirkan tiap tiket.
+        run: |
+          echo "── grep pola v3 (harus NOL di seluruh src/) ──"
+          if grep -rnE "errorMap|zodErrorMap|required_error|invalid_type_error" src/; then
+            echo "ZOD-AUDIT-GAGAL: pola v3 ditemukan"
+            exit 1
+          fi
+          echo "bersih: pola v3 nol"
+          echo "── pola message: di validasi ──"
+          grep -rn "message:" src/lib/validation.ts || echo "catatan: tidak ada 'message:' di validation.ts"
+      - name: Audit side-effect top-level (Req 10.x)
+        # Efek samping (fetch eksternal, DB write) wajib di dalam fungsi —
+        # bukan top-level module. Pola kolom-0 di tiga file rawan-boot;
+        # `const metrics`/`circuit` dan `getRedis()` tidak match pola ini
+        # (state in-memory + konstruksi lazy). Pengecualian src/auth.ts:20-21
+        # dicatat Req 6.3.
+        run: |
+          echo "── grep fetch/prisma kolom-0 (harus NOL) ──"
+          if grep -nE '^(await fetch|fetch\(|prisma\.[A-Za-z]+\.(find|create|update|delete))' src/proxy.ts src/instrumentation.ts src/lib/rate-limit.ts; then
+            echo "SIDE-EFFECT-GAGAL: fetch/prisma top-level"
+            exit 1
+          fi
+          echo "bersih: tanpa side-effect top-level"
+      - name: Audit secrets (Req 10.x)
+        # .env.example tanpa nilai secret non-kosong; nama secret server-side
+        # tanpa kemunculan di kode client-facing (components + page.tsx).
+        run: |
+          echo "── .env.example AUTH_SECRET (harus NOL non-kosong) ──"
+          if grep -nE 'AUTH_SECRET=.+[^"]' .env.example; then
+            echo "SECRETS-GAGAL: nilai non-kosong di .env.example"
+            exit 1
+          fi
+          echo "bersih: .env.example tanpa secret terisi"
+          echo "── secret di components/page.tsx (harus NOL) ──"
+          if grep -rnE 'AUTH_SECRET|AUTH_GOOGLE_SECRET|DATABASE_URL|RESEND_API_KEY' src/components/ $(find src/app -name 'page.tsx'); then
+            echo "SECRETS-GAGAL: secret di kode client-facing"
+            exit 1
+          fi
+          echo "bersih: tanpa secret di client-facing"
+      - name: Audit Prisma adapter singleton (anti-regresi 24 Jul)
+        # Gerbang anti-regresi: `const adapter = new PrismaPg(...)` sebelum `??` DILARANG
+        # (fix 24 Jul: PrismaPg harus di dalam ?? supaya hot-reload tidak leak koneksi).
+        # + verifikasi prisma.config.ts sibling, schema tanpa url, validateEnv tolak prisma+postgres, log prisma_adapter_failed, serverExternalPackages
+        run: |
+          echo "── grep 'const adapter = new PrismaPg' (harus NOL di src/lib/prisma.ts) ──"
+          if grep -rn "const adapter = new PrismaPg" src/lib/prisma.ts; then
+            echo "PRISMA-AUDIT-GAGAL: const adapter = new PrismaPg(...) sebelum ?? ditemukan"
+            exit 1
+          fi
+          echo "bersih: const adapter nol"
+          echo "── verifikasi pola kanonik src/lib/prisma.ts ──"
+          if ! grep -q "??" src/lib/prisma.ts || ! grep -q "new PrismaPg" src/lib/prisma.ts || ! grep -q "new PrismaClient" src/lib/prisma.ts; then
+            echo "PRISMA-AUDIT-GAGAL: src/lib/prisma.ts harus pakai ?? dengan new PrismaPg & new PrismaClient"
+            exit 1
+          fi
+          echo "bersih: pola ?? + new PrismaPg + new PrismaClient ada"
+          if ! grep -q "prisma_adapter_failed" src/lib/prisma.ts; then
+            echo "PRISMA-AUDIT-GAGAL: src/lib/prisma.ts harus log code prisma_adapter_failed"
+            exit 1
+          fi
+          echo "bersih: prisma_adapter_failed ada"
+          if [ ! -f "prisma.config.ts" ]; then
+            echo "PRISMA-AUDIT-GAGAL: prisma.config.ts tidak ada di root"
+            exit 1
+          fi
+          if ! grep -q "DATABASE_URL" prisma.config.ts; then
+            echo "PRISMA-AUDIT-GAGAL: prisma.config.ts harus referensi DATABASE_URL"
+            exit 1
+          fi
+          echo "bersih: prisma.config.ts ada & referensi DATABASE_URL"
+          if grep -q '^\s*url\s*=' prisma/schema.prisma; then
+            echo "PRISMA-AUDIT-GAGAL: prisma/schema.prisma tidak boleh punya field url"
+            exit 1
+          fi
+          echo "bersih: schema.prisma tanpa url"
+          if ! grep -q "prisma+postgres" src/lib/env.ts; then
+            echo "PRISMA-AUDIT-GAGAL: src/lib/env.ts harus tolak skema prisma+postgres://"
+            exit 1
+          fi
+          echo "bersih: validateEnv tolak prisma+postgres://"
+          if ! grep -q "serverExternalPackages" next.config.ts || ! grep -q "@prisma/client" next.config.ts || ! grep -q '"pg"' next.config.ts; then
+            echo "PRISMA-AUDIT-GAGAL: next.config.ts harus punya serverExternalPackages: [\"@prisma/client\",\"pg\"]"
+            exit 1
+          fi
+          echo "bersih: next.config.ts serverExternalPackages ok"
+      - run: npm run test:unit
+
+  integration:
+    name: Integration tests (Postgres asli)
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: fhreiz_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # Menunjuk ke Postgres service di atas — migrasi & truncate hanya
+      # menyentuh database test ini.
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/fhreiz_test
+      DIRECT_URL: postgres://postgres:postgres@localhost:5432/fhreiz_test
+      # Rate-limit integration (shipping-guest, idempotency) butuh salt:
+      # tanpanya limiter di-skip → test 429 merah. Salt CI dummy (bukan
+      # secret) — hanya penentu determinisme bucket uji.
+      RATE_LIMIT_IP_SALT: ci-salt-uji-baseline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Migration + integration test
+        run: npm run test:integration
+
+  build:
+    name: Production build
+    runs-on: ubuntu-24.04
+    services:
+      # `next build` mem-prerender halaman yang menyentuh query DB (query
+      # prisma di level-top page component jalan saat build, termasuk admin —
+      # layout yang baca cookies tidAK menahan prerender). Jadi build butuh
+      # database sungguhan, bukan dummy URL.
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: fhreiz_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/fhreiz_test
+      # Wajib: `prisma migrate deploy` (langkah build) baca DIRECT_URL dari
+      # prisma.config.ts — harus menunjuk DB asli di job ini, bukan dummy.
+      DIRECT_URL: postgres://postgres:postgres@localhost:5432/fhreiz_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Apply migrations ke DB build
+        run: npx prisma migrate deploy
+      - run: npm run build
+
+  # TASK-001 (Req 7.1, 7.4) — baseline freeze + fail-closed verification gate.
+  # TASK-065 (Req 10.1–10.4) — job ini memenuhi spec infra quality gate
+  # strict: checkout fetch-depth:0 (drift check vs baselineCommit), Postgres
+  # service, RATE_LIMIT_IP_SALT set, artifact upload if: always(). Orkestrasi
+  # lint + tsc + vitest (timeout 60s/suite via vitest.config.ts) + playwright
+  # (timeout 60s/test, workers:1, retries:1 CI via playwright.config.ts)
+  # tersedia sebagai `bash scripts/baseline-gate.sh strict`; gerbang grep
+  # (Zod v4, side-effect, secrets) berjalan di job `quality` di atas.
+  # Mirror penuh gate lokal: `scripts/baseline-gate.sh all` = check (frozen
+  # zone telah bergeser dari baselineCommit → RED) + npm run test (isolated
+  # TEST_DATABASE_URL ≠ DATABASE_URL/DIRECT_URL, guard+enforce dibuktikan di
+  # log) + npm run build (mock rule Komerce/Midtrans dibuktikan di log).
+  # Gapura gagal teran paling atas: langkah mana pun non-zero / artifact
+  # hilang → job RED → Task 2+ terblokir sampai gate hijau lagi.
+  baseline_gate:
+    name: Baseline gate (freeze · test · build)
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: fhreiz_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # TEST_DATABASE_URL (Postgres service) MENYENGAJA ≠ DATABASE_URL/
+      # DIRECT_URL dummy — pre-flight inequality di dasar script gate adalah
+      # prasyarat hard: tanpa beda → gate RED.
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/fhreiz_test
+      DATABASE_URL: postgres://ci:ci@localhost:5432/ci_generate
+      DIRECT_URL: postgres://ci:ci@localhost:5432/ci_generate
+      # Build pakai DB asli (prerender query prisma), yang sama-sama service
+      # container di job ini — beda variabel dari TEST agar preflight tetap
+      # sah.
+      BUILD_DATABASE_URL: postgres://postgres:postgres@localhost:5432/fhreiz_test
+      BUILD_DIRECT_URL: postgres://postgres:postgres@localhost:5432/fhreiz_test
+      # Rate-limit integration (shipping-guest, idempotency) butuh salt —
+      # tanpa salt limiter di-skip dan test merah. Salt CI bukan secret:
+      # hanya untuk determinisme bucket pengujian, berbeda dari env produksi.
+      RATE_LIMIT_IP_SALT: ci-salt-uji-baseline
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # check() membandingkan HEAD vs baselineCommit (git diff base..HEAD)
+          # untuk mendeteksi drift frozen zone — butuh riwayat penuh.
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Baseline gate (fail-closed)
+        run: bash scripts/baseline-gate.sh all
+      - name: Upload baseline gate artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: baseline-gate
+          path: |
+            artifacts/baseline.json
+            artifacts/baseline-diff-stat.txt
+            artifacts/test.log
+            artifacts/build.log
+          retention-days: 7
+          if-no-files-found: error
+
+  e2e:
+    name: E2E tests (Playwright)
+    runs-on: ubuntu-24.04
+    services:
+      # Server dev (dibesarkan webServer Playwright) memakai database test
+      # ini — global-setup E2E menjalankan migrate + seed + set harga.
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: fhreiz_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # Diarahkan ke Postgres service di atas (guard fhreiz_test di
+      # global-setup tetap berlaku).
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/fhreiz_test
+      AUTH_SECRET: ci-dummy-secret-bukan-production
+      DIRECT_URL: postgres://postgres:postgres@localhost:5432/fhreiz_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      - name: Run E2E tests
+        run: npm run test:e2e
+      # Gerbang verifikasi 21.1: artifact Playwright di-upload SELALU (bukan
+      # cuma saat gagal) — report + trace hasil run adalah bukti sah yang
+      # dilampirkan tiap tiket sebagai file log, bukan klaim deskriptif.
+      # Tanpa artifact = `unverified` (fail-closed).
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-test-results
+          path: test-results/
+          retention-days: 7
+          # test-results/ hanya berisi trace/screenshot saat ada yang gagal
+          # (trace: retain-on-failure) — run hijau boleh kosong tanpa
+          # menggagalkan job.
+          if-no-files-found: warn

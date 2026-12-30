@@ -1,0 +1,61 @@
+url: http://localhost:3100/login?callbackUrl=/profile
+name: profile-address-create
+tags: [address-book, task-176]
+---
+- launchApp: "http://localhost:3100/login?callbackUrl=/profile"
+- assertVisible: "Masuk ke akun kamu"
+- inputText: {"selector":"#login-email","text":"task176-address-ui@example.test"}
+- inputText: {"selector":"#login-password","text":"Task176Test!2026"}
+- tapOn: "Masuk dengan Email"
+- assertVisible: "Belum ada alamat tersimpan."
+- tapOn: "Tambah alamat"
+- tapOn: "Simpan alamat"
+- assertVisible: "Label alamat wajib diisi."
+- inputText: {"selector":"#address-label","text":"   "}
+- tapOn: "Simpan alamat"
+- assertVisible: "Label alamat wajib diisi."
+- inputText: {"selector":"#address-label","text":"  Rumah  "}
+- inputText: {"selector":"#address-recipientName","text":"  Pembeli Uji  "}
+- inputText: {"selector":"#address-recipientPhone","text":"abcdefgh"}
+- inputText: {"selector":"#address-detailAddress","text":"  Jl. Cihampelas No. 8, RT 01 RW 02  "}
+- inputText: {"selector":"#address-provinceName","text":" Jawa Barat "}
+- inputText: {"selector":"#address-cityName","text":" Bandung "}
+- inputText: {"selector":"#address-districtName","text":" Coblong "}
+- inputText: {"selector":"#address-postalCode","text":" 40132 "}
+- tapOn: "Simpan alamat"
+- assertVisible: "Nomor HP harus diawali"
+- inputText: {"selector":"#address-recipientPhone","text":" 081234567890 "}
+- tapOn: "Simpan alamat"
+- assertVisible: "Alamat berhasil disimpan."
+- assertVisible: "Utama"
+- assertVisible: "Rumah"
+- takeScreenshot: "task176-first-address.png"
+- openLink: "http://localhost:3100/profile"
+- assertVisible: "Rumah"
+- assertVisible: "Utama"
+- tapOn: "Tambah alamat"
+- inputText: {"selector":"#address-label","text":"Kantor"}
+- inputText: {"selector":"#address-recipientName","text":"Pembeli Kantor"}
+- inputText: {"selector":"#address-recipientPhone","text":"081234567891"}
+- inputText: {"selector":"#address-detailAddress","text":"Jl. Asia Afrika No. 5, Lantai 2"}
+- inputText: {"selector":"#address-provinceName","text":"Jawa Barat"}
+- inputText: {"selector":"#address-cityName","text":"Bandung"}
+- inputText: {"selector":"#address-districtName","text":"Sumur Bandung"}
+- inputText: {"selector":"#address-postalCode","text":"40111"}
+- tapOn: "Simpan alamat"
+- assertVisible: "Alamat berhasil disimpan."
+- assertVisible: "Kantor"
+- tapOn: "Tambah alamat"
+- inputText: {"selector":"#address-label","text":"Keluarga"}
+- inputText: {"selector":"#address-recipientName","text":"Pembeli Keluarga"}
+- inputText: {"selector":"#address-recipientPhone","text":"081234567892"}
+- inputText: {"selector":"#address-detailAddress","text":"Jl. Sukajadi No. 9, RT 03 RW 04"}
+- inputText: {"selector":"#address-provinceName","text":"Jawa Barat"}
+- inputText: {"selector":"#address-cityName","text":"Bandung"}
+- inputText: {"selector":"#address-districtName","text":"Sukajadi"}
+- inputText: {"selector":"#address-postalCode","text":"40162"}
+- tapOn: "Simpan alamat"
+- assertVisible: "Alamat berhasil disimpan."
+- assertVisible: "Keluarga"
+- assertVisible: "Batas tiga alamat tercapai."
+- takeScreenshot: "task176-three-addresses.png"

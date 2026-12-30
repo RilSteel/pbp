@@ -1,0 +1,68 @@
+{
+  "runId": "4a539dc1-c4a3-42f4-8a33-4512812c2a9d",
+  "workspace": "2df3d13a-bf44-4eb2-a4d6-dab1fd398112",
+  "trigger": "agent",
+  "workerId": "10858bab-d2e5-4669-988f-2a2cc39c8eed",
+  "status": "failed",
+  "jobs": [
+    {
+      "flowPath": "e2e/task200-desktop-viewport-probe.yaml",
+      "flowName": "task200-desktop-viewport-probe",
+      "status": "failed",
+      "steps": [
+        {
+          "index": 0,
+          "label": "launchApp",
+          "sourceLine": 5,
+          "status": "success",
+          "workedMs": 1043
+        },
+        {
+          "index": 1,
+          "label": "repeat",
+          "sourceLine": 6,
+          "status": "failed",
+          "workedMs": 0,
+          "error": {
+            "kind": "js-error",
+            "message": "unknown key \"Control+-\"",
+            "sourceLine": 6,
+            "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/4a539dc1-c4a3-42f4-8a33-4512812c2a9d/task200-desktop-viewport-probe/step-1-fail.png",
+            "consoleTail": [
+              "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+              "log: [HMR] connected",
+              "verbose: [DOM] Input elements should have autocomplete attributes (suggested: \"current-password\"): (More info: https://goo.gl/9p2vKq) %o"
+            ],
+            "domExcerpt": "<body class=\"antialiased\"><div hidden=\"\"><!--$--><!--/$--></div><script nonce=\"\">((e, i, s, u, m, a, l, h)=>{\n    let d = document.documentElement, w = [\n        \"light\",\n        \"dark\"\n    ];\n    function p(n) {\n        (Array.isArray(e) ? e : [\n            e\n        ]).forEach((y)=>{\n            let k = y === \"class\", S = k && a ? m.map((f)=>a[f] || f) : m;\n            k ? (d.classList.remove(...S), d.classList.add(a && a[n] ? a[n] : n)) : d.setAttribute(y, n);\n        }), R(n);\n    }\n    function R(n) {\n        h && w.includes(n) && (d.style.colorScheme = n);\n    }\n    function c() {\n        return window.matchMedia(\"(prefers-color-scheme: dark)\").matches ? \"dark\" : \"light\";\n    }\n    if (u) p(u);\n    else try {\n        let n = localStorage.getItem(i) || s, y = l && n === \"system\" ? c() : n;\n        p(y);\n    } catch (n) {}\n})(\"class\",\"theme\",\"system\",null,[\"light\",\"dark\"],null,true,true)</script><!--$--><nav class=\"fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 md:px-12 py-3 md:py-5 bg-background/85 backdrop-blur-md border-b border-border\"><a class=\"no-underline block\" href=\"/\"><img src=\"/fhreiz_fragrance_logo_light.webp\" alt=\"Fhreiz Fragrance\" class=\"h-9 md:h-10 w-auto object-contain dark:hidden\"><img src=\"/fhreiz_fragrance_logo_dark.webp\" alt=\"Fhreiz Fragrance\" class=\"h-9 md:h-10 w-auto object-contain hidden dark:block\"></a><ul class=\"hidden md:flex gap-10 list-none items-center\"><li class=\"relative group\">          <a aria-haspopup=\"true\" class=\"text-xs font-medium tracking-widest uppercase text-text-muted no-underline hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 transition-colors duration-200\" href=\"/parfum\">Parfum</a><div class=\"absolute left-1/2 -translate-x-1/2 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-200 z-50\"><div class=\"bg-background border border-borde…"
+          },
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/4a539dc1-c4a3-42f4-8a33-4512812c2a9d/task200-desktop-viewport-probe/step-1-fail.png"
+        },
+        {
+          "index": 2,
+          "label": "assertVisible css=\"nav ul.hidden.md\\:flex\"",
+          "sourceLine": 10,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 3,
+          "label": "takeScreenshot \"task200-desktop-viewport-probe.png\"",
+          "sourceLine": 11,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 4,
+          "label": "pressKey \"Control+0\"",
+          "sourceLine": 12,
+          "status": "skipped",
+          "workedMs": 0
+        }
+      ],
+      "startedMs": 1791477783796,
+      "endedMs": 1791477784978
+    }
+  ],
+  "startedMs": 1791477783796,
+  "endedMs": 1791477784978
+}

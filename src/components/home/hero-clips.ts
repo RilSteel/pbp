@@ -1,0 +1,1 @@
+export const HERO_CLIPS = ["clip-1", "clip-2", "clip-3", "clip-4", "clip-5"];

@@ -1,0 +1,343 @@
+{
+  "runId": "e5b84262-ab65-4225-9f3f-969ec8979734",
+  "workspace": "2df3d13a-bf44-4eb2-a4d6-dab1fd398112",
+  "trigger": "agent",
+  "workerId": "2beca9ce-b5f5-4fb1-977a-3c77c24e7cf0",
+  "status": "failed",
+  "jobs": [
+    {
+      "flowPath": "e2e/profile-address-default.yaml",
+      "flowName": "profile-address-default",
+      "status": "failed",
+      "steps": [
+        {
+          "index": 0,
+          "label": "launchApp",
+          "sourceLine": 6,
+          "status": "success",
+          "workedMs": 450
+        },
+        {
+          "index": 1,
+          "label": "assertVisible \"Masuk ke akun kamu\"",
+          "sourceLine": 7,
+          "status": "success",
+          "workedMs": 2
+        },
+        {
+          "index": 2,
+          "label": "inputText \"task177-address-ui@example.test\"",
+          "sourceLine": 8,
+          "status": "success",
+          "workedMs": 0
+        },
+        {
+          "index": 3,
+          "label": "inputText \"Task177Test!2026\"",
+          "sourceLine": 9,
+          "status": "success",
+          "workedMs": 0
+        },
+        {
+          "index": 4,
+          "label": "tapOn \"Masuk dengan Email\"",
+          "sourceLine": 10,
+          "status": "success",
+          "workedMs": 8
+        },
+        {
+          "index": 5,
+          "label": "assertVisible \"Batas tiga alamat tercapai.\"",
+          "sourceLine": 11,
+          "status": "failed",
+          "workedMs": 17002,
+          "error": {
+            "kind": "not-found",
+            "message": "no element matched within 17000ms",
+            "sourceLine": 11,
+            "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/e5b84262-ab65-4225-9f3f-969ec8979734/profile-address-default/step-5-fail.png",
+            "consoleTail": [
+              "verbose: [DOM] Input elements should have autocomplete attributes (suggested: \"current-password\"): (More info: https://goo.gl/9p2vKq) %o",
+              "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+              "error: WebSocket connection to 'ws://127.0.0.1:3100/_next/hmr?id=rhHMPheZXH3I1jfmXflUx' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+              "error: WebSocket connection to 'ws://127.0.0.1:3100/_next/hmr?id=rhHMPheZXH3I1jfmXflUx' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+              "error: WebSocket connection to 'ws://127.0.0.1:3100/_next/hmr?id=rhHMPheZXH3I1jfmXflUx' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+              "error: WebSocket connection to 'ws://127.0.0.1:3100/_next/hmr?id=rhHMPheZXH3I1jfmXflUx' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+              "warning: The resource http://127.0.0.1:3100/fhreiz_fragrance_icon_dark.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "warning: The resource http://127.0.0.1:3100/fhreiz_fragrance_icon_light.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "error: WebSocket connection to 'ws://127.0.0.1:3100/_next/hmr?id=rhHMPheZXH3I1jfmXflUx' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+              "error: WebSocket connection to 'ws://127.0.0.1:3100/_next/hmr?id=rhHMPheZXH3I1jfmXflUx' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+              "error: WebSocket connection to 'ws://127.0.0.1:3100/_next/hmr?id=rhHMPheZXH3I1jfmXflUx' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+              "error: WebSocket connection to 'ws://127.0.0.1:3100/_next/hmr?id=rhHMPheZXH3I1jfmXflUx' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+            ],
+            "domExcerpt": "<body class=\"antialiased\"><div hidden=\"\"><!--$--><!--/$--></div><script nonce=\"\">((e, i, s, u, m, a, l, h)=>{\n    let d = document.documentElement, w = [\n        \"light\",\n        \"dark\"\n    ];\n    function p(n) {\n        (Array.isArray(e) ? e : [\n            e\n        ]).forEach((y)=>{\n            let k = y === \"class\", S = k && a ? m.map((f)=>a[f] || f) : m;\n            k ? (d.classList.remove(...S), d.classList.add(a && a[n] ? a[n] : n)) : d.setAttribute(y, n);\n        }), R(n);\n    }\n    function R(n) {\n        h && w.includes(n) && (d.style.colorScheme = n);\n    }\n    function c() {\n        return window.matchMedia(\"(prefers-color-scheme: dark)\").matches ? \"dark\" : \"light\";\n    }\n    if (u) p(u);\n    else try {\n        let n = localStorage.getItem(i) || s, y = l && n === \"system\" ? c() : n;\n        p(y);\n    } catch (n) {}\n})(\"class\",\"theme\",\"system\",null,[\"light\",\"dark\"],null,true,true)</script><!--$--><div class=\"min-h-screen flex items-center justify-center bg-surface px-6\"><div class=\"max-w-sm w-full\"><a class=\"no-underline block text-center mb-10\" href=\"/\"><img src=\"/fhreiz_fragrance_logo_light.webp\" alt=\"Fhreiz Fragrance\" class=\"h-12 w-auto object-contain mx-auto dark:hidden\"><img src=\"/fhreiz_fragrance_logo_dark.webp\" alt=\"Fhreiz Fragrance\" class=\"h-12 w-auto object-contain mx-auto hidden dark:block\"></a><div class=\"bg-background border border-border rounded-2xl px-8 py-10\"><h1 class=\"font-cormorant text-2xl font-light text-heading mb-2 text-center\">Masuk ke akun kamu</h1><p class=\"text-sm text-text-muted mb-8 text-center\">Buat nulis review, kasih vote, dan simpan koleksi favorit kamu.</p><form class=\"space-y-4\"><div><label for=\"login-email\" class=\"block text-xs uppercase tracking-wider text-text-muted mb-1\">Email</label><input id=\"login-email\" required=\"\" type=\"email\" class=\"w-full border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary\" value=\"\"></div><div><label for=\"login-password\" class=\"block text-xs uppercase track…"
+          },
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/e5b84262-ab65-4225-9f3f-969ec8979734/profile-address-default/step-5-fail.png"
+        },
+        {
+          "index": 6,
+          "label": "assertVisible \"Penerima Rumah\"",
+          "sourceLine": 12,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 7,
+          "label": "assertVisible \"Utama\"",
+          "sourceLine": 13,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 8,
+          "label": "assertVisible \"Kantor\"",
+          "sourceLine": 14,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 9,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 15,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 10,
+          "label": "assertVisible \"Penerima Rumah · 081234567890\"",
+          "sourceLine": 16,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 11,
+          "label": "assertVisible \"Jl. Asia Afrika No. 5 Lantai 2\"",
+          "sourceLine": 17,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 12,
+          "label": "tapOn css=\"button[aria-label*='Kantor, penerima Penerima Kantor']\"",
+          "sourceLine": 18,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 13,
+          "label": "assertVisible \"Kantor sekarang menjadi alamat utama.\"",
+          "sourceLine": 19,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 14,
+          "label": "assertVisible \"Kantor\"",
+          "sourceLine": 20,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 15,
+          "label": "assertVisible \"Utama\"",
+          "sourceLine": 21,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 16,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 22,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 17,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 23,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 18,
+          "label": "takeScreenshot \"task178-kantor-utama.png\"",
+          "sourceLine": 24,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 19,
+          "label": "pressKey \"Tab\"",
+          "sourceLine": 25,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 20,
+          "label": "pressKey \"Tab\"",
+          "sourceLine": 26,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 21,
+          "label": "pressKey \"Tab\"",
+          "sourceLine": 27,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 22,
+          "label": "assertVisible css=\"button[aria-label*='penerima Penerima Rumah']:focus\"",
+          "sourceLine": 28,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 23,
+          "label": "pressKey \"Enter\"",
+          "sourceLine": 29,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 24,
+          "label": "assertVisible \"sekarang menjadi alamat utama.\"",
+          "sourceLine": 30,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 25,
+          "label": "assertVisible \"Penerima Rumah\"",
+          "sourceLine": 31,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 26,
+          "label": "tapOn css=\"button[aria-label*='Kantor, penerima Penerima Kantor']\"",
+          "sourceLine": 32,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 27,
+          "label": "assertVisible \"Kantor sekarang menjadi alamat utama.\"",
+          "sourceLine": 33,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 28,
+          "label": "openLink \"http://127.0.0.1:3100/profile\"",
+          "sourceLine": 34,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 29,
+          "label": "assertVisible \"Kantor\"",
+          "sourceLine": 35,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 30,
+          "label": "assertVisible \"Utama\"",
+          "sourceLine": 36,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 31,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 37,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 32,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 38,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 33,
+          "label": "assertVisible \"Penerima Rumah · 081234567890\"",
+          "sourceLine": 39,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 34,
+          "label": "assertVisible \"Jl. Asia Afrika No. 5 Lantai 2\"",
+          "sourceLine": 40,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 35,
+          "label": "takeScreenshot \"task178-kantor-setelah-reload.png\"",
+          "sourceLine": 41,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 36,
+          "label": "tapOn css=\"button[aria-label*='penerima Penerima Rumah']\"",
+          "sourceLine": 42,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 37,
+          "label": "assertVisible \"sekarang menjadi alamat utama.\"",
+          "sourceLine": 43,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 38,
+          "label": "assertVisible \"Penerima Rumah\"",
+          "sourceLine": 44,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 39,
+          "label": "assertVisible \"Utama\"",
+          "sourceLine": 45,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 40,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 46,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 41,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 47,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 42,
+          "label": "takeScreenshot \"task178-rumah-dipulihkan.png\"",
+          "sourceLine": 48,
+          "status": "skipped",
+          "workedMs": 0
+        }
+      ],
+      "startedMs": 1791045479562,
+      "endedMs": 1791045497097
+    }
+  ],
+  "startedMs": 1791045479562,
+  "endedMs": 1791045497097
+}

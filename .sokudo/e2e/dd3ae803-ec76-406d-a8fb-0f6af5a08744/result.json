@@ -1,0 +1,601 @@
+{
+  "runId": "dd3ae803-ec76-406d-a8fb-0f6af5a08744",
+  "workspace": "2df3d13a-bf44-4eb2-a4d6-dab1fd398112",
+  "trigger": "agent",
+  "workerId": "45a6ab9d-ad8c-47b3-a824-a11ed75c75cc",
+  "status": "failed",
+  "jobs": [
+    {
+      "flowPath": "e2e/task516-candidate-9b3482a-desktop.yaml",
+      "flowName": "task516-candidate-9b3482a-desktop",
+      "status": "failed",
+      "steps": [
+        {
+          "index": 0,
+          "label": "launchApp",
+          "sourceLine": 5,
+          "status": "success",
+          "workedMs": 1596
+        },
+        {
+          "index": 1,
+          "label": "assertVisible css=\"nav ul.hidden.md\\:flex\"",
+          "sourceLine": 6,
+          "status": "failed",
+          "workedMs": 17002,
+          "error": {
+            "kind": "not-found",
+            "message": "no element matched within 17000ms",
+            "sourceLine": 6,
+            "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/dd3ae803-ec76-406d-a8fb-0f6af5a08744/task516-candidate-9b3482a-desktop/step-1-fail.png",
+            "consoleTail": [
+              "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+              "log: [HMR] connected",
+              "log: [Fast Refresh] rebuilding",
+              "log: [Fast Refresh] rebuilding",
+              "log: [Fast Refresh] done in 500ms",
+              "log: [Fast Refresh] done in 718ms",
+              "warning: The resource http://localhost:3200/_next/static/media/7b89a4fd5e90ede0-s.p.woff2?v=1793123287521 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "warning: The resource http://localhost:3200/_next/static/media/e18f83c737786aa7-s.p.woff2?v=1793123287521 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "warning: The resource http://localhost:3200/_next/static/media/13971731025ec697-s.p.woff2?v=1793123287521 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+            ],
+            "domExcerpt": "<body class=\"antialiased\"><div hidden=\"\"><!--$--><!--/$--></div><script nonce=\"\">((e, i, s, u, m, a, l, h)=>{\n    let d = document.documentElement, w = [\n        \"light\",\n        \"dark\"\n    ];\n    function p(n) {\n        (Array.isArray(e) ? e : [\n            e\n        ]).forEach((y)=>{\n            let k = y === \"class\", S = k && a ? m.map((f)=>a[f] || f) : m;\n            k ? (d.classList.remove(...S), d.classList.add(a && a[n] ? a[n] : n)) : d.setAttribute(y, n);\n        }), R(n);\n    }\n    function R(n) {\n        h && w.includes(n) && (d.style.colorScheme = n);\n    }\n    function c() {\n        return window.matchMedia(\"(prefers-color-scheme: dark)\").matches ? \"dark\" : \"light\";\n    }\n    if (u) p(u);\n    else try {\n        let n = localStorage.getItem(i) || s, y = l && n === \"system\" ? c() : n;\n        p(y);\n    } catch (n) {}\n})(\"class\",\"theme\",\"system\",null,[\"light\",\"dark\"],null,true,true)</script><!--$--><nav class=\"fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 md:px-12 py-3 md:py-5 bg-background/85 backdrop-blur-md border-b border-border\"><a class=\"no-underline block\" href=\"/\"><img src=\"/fhreiz_fragrance_logo_light.webp\" alt=\"Fragrance de la Vie\" class=\"h-9 md:h-10 w-auto object-contain dark:hidden\"><img src=\"/fhreiz_fragrance_logo_dark.webp\" alt=\"Fragrance de la Vie\" class=\"h-9 md:h-10 w-auto object-contain hidden dark:block\"></a><ul class=\"hidden md:flex gap-10 list-none items-center\"><li class=\"relative group\">          <a aria-haspopup=\"true\" class=\"text-xs font-medium tracking-widest uppercase text-text-muted no-underline hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 transition-colors duration-200\" href=\"/parfum\">Parfum</a><div class=\"absolute left-1/2 -translate-x-1/2 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-200 z-50\"><div class=\"bg-background border border…"
+          },
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/dd3ae803-ec76-406d-a8fb-0f6af5a08744/task516-candidate-9b3482a-desktop/step-1-fail.png"
+        },
+        {
+          "index": 2,
+          "label": "scrollUntilVisible css=\"main h1\"",
+          "sourceLine": 7,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 3,
+          "label": "assertVisible css=\"main [style*='opacity: 1'] h1\"",
+          "sourceLine": 8,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 4,
+          "label": "assertVisible \"9PM 100ml\"",
+          "sourceLine": 9,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 5,
+          "label": "scrollUntilVisible css=\"#pdp-hero-cta\"",
+          "sourceLine": 10,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 6,
+          "label": "assertVisible css=\"#pdp-hero-cta > button:nth-of-type(1)\"",
+          "sourceLine": 11,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 7,
+          "label": "assertVisible css=\"#pdp-hero-cta > button:nth-of-type(2)\"",
+          "sourceLine": 12,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 8,
+          "label": "assertNotVisible css=\"main a[href*='wa.me']\"",
+          "sourceLine": 13,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 9,
+          "label": "assertNotVisible \"Tanya via WhatsApp\"",
+          "sourceLine": 14,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 10,
+          "label": "waitForAnimationToEnd",
+          "sourceLine": 15,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 11,
+          "label": "takeScreenshot \"task200-desktop-cta.png\"",
+          "sourceLine": 16,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 12,
+          "label": "tapOn css=\"#pdp-hero-cta > button:nth-of-type(1)\"",
+          "sourceLine": 17,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 13,
+          "label": "assertVisible \"Silakan login terlebih dahulu\"",
+          "sourceLine": 18,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 14,
+          "label": "takeScreenshot \"task200-desktop-cart.png\"",
+          "sourceLine": 19,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 15,
+          "label": "tapOn css=\"[data-sonner-toast] button[data-close-button]\"",
+          "sourceLine": 20,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 16,
+          "label": "assertNotVisible css=\"[data-sonner-toast]\"",
+          "sourceLine": 21,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 17,
+          "label": "tapOn css=\"#pdp-hero-cta a[href='#review-composer']\"",
+          "sourceLine": 22,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 18,
+          "label": "scrollUntilVisible css=\"#review-composer\"",
+          "sourceLine": 23,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 19,
+          "label": "assertVisible css=\"main [style*='opacity: 1'] #review-composer\"",
+          "sourceLine": 24,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 20,
+          "label": "assertVisible \"Masuk dulu buat nulis review parfum ini.\"",
+          "sourceLine": 25,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 21,
+          "label": "assertNotVisible css=\"[data-testid='mobile-buy-bar']\"",
+          "sourceLine": 26,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 22,
+          "label": "waitForAnimationToEnd",
+          "sourceLine": 27,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 23,
+          "label": "takeScreenshot \"task200-desktop-review.png\"",
+          "sourceLine": 28,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 24,
+          "label": "tapOn css=\"#review-composer button\"",
+          "sourceLine": 29,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 25,
+          "label": "assertVisible css=\"#login-email\"",
+          "sourceLine": 30,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 26,
+          "label": "assertVisible \"Masuk ke akun kamu\"",
+          "sourceLine": 31,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 27,
+          "label": "takeScreenshot \"task200-desktop-review-login.png\"",
+          "sourceLine": 32,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 28,
+          "label": "openLink \"http://localhost:3200/parfum/9pm-100ml\"",
+          "sourceLine": 33,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 29,
+          "label": "scrollUntilVisible css=\"main h1\"",
+          "sourceLine": 34,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 30,
+          "label": "assertVisible css=\"main [style*='opacity: 1'] h1\"",
+          "sourceLine": 35,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 31,
+          "label": "scrollUntilVisible css=\"#pdp-hero-cta\"",
+          "sourceLine": 36,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 32,
+          "label": "tapOn css=\"#pdp-hero-cta > button:nth-of-type(2)\"",
+          "sourceLine": 37,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 33,
+          "label": "assertVisible css=\"#login-email\"",
+          "sourceLine": 38,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 34,
+          "label": "assertVisible \"Masuk ke akun kamu\"",
+          "sourceLine": 39,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 35,
+          "label": "takeScreenshot \"task200-desktop-collection-login.png\"",
+          "sourceLine": 40,
+          "status": "skipped",
+          "workedMs": 0
+        }
+      ],
+      "startedMs": 1793123287391,
+      "endedMs": 1793123306064
+    },
+    {
+      "flowPath": "e2e/task516-candidate-9b3482a-mobile.yaml",
+      "flowName": "task516-candidate-9b3482a-mobile",
+      "status": "failed",
+      "steps": [
+        {
+          "index": 0,
+          "label": "launchApp",
+          "sourceLine": 5,
+          "status": "success",
+          "workedMs": 1565
+        },
+        {
+          "index": 1,
+          "label": "assertNotVisible css=\"nav ul.hidden.md\\:flex\"",
+          "sourceLine": 6,
+          "status": "success",
+          "workedMs": 50
+        },
+        {
+          "index": 2,
+          "label": "scrollUntilVisible css=\"main h1\"",
+          "sourceLine": 7,
+          "status": "success",
+          "workedMs": 23
+        },
+        {
+          "index": 3,
+          "label": "assertVisible \"9PM 100ml\"",
+          "sourceLine": 8,
+          "status": "success",
+          "workedMs": 1229
+        },
+        {
+          "index": 4,
+          "label": "scrollUntilVisible css=\"#pdp-hero-cta\"",
+          "sourceLine": 9,
+          "status": "success",
+          "workedMs": 0
+        },
+        {
+          "index": 5,
+          "label": "assertVisible \"+ Keranjang\"",
+          "sourceLine": 10,
+          "status": "success",
+          "workedMs": 4
+        },
+        {
+          "index": 6,
+          "label": "assertVisible css=\"#pdp-hero-cta > button:nth-of-type(2)\"",
+          "sourceLine": 11,
+          "status": "success",
+          "workedMs": 3
+        },
+        {
+          "index": 7,
+          "label": "assertNotVisible css=\"main a[href*='wa.me']\"",
+          "sourceLine": 12,
+          "status": "success",
+          "workedMs": 1
+        },
+        {
+          "index": 8,
+          "label": "assertNotVisible \"Tanya via WhatsApp\"",
+          "sourceLine": 13,
+          "status": "success",
+          "workedMs": 1
+        },
+        {
+          "index": 9,
+          "label": "waitForAnimationToEnd",
+          "sourceLine": 14,
+          "status": "success",
+          "workedMs": 919
+        },
+        {
+          "index": 10,
+          "label": "takeScreenshot \"task200-mobile-cta.png\"",
+          "sourceLine": 15,
+          "status": "success",
+          "workedMs": 30,
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/dd3ae803-ec76-406d-a8fb-0f6af5a08744/task516-candidate-9b3482a-mobile/task200-mobile-cta-png.png"
+        },
+        {
+          "index": 11,
+          "label": "tapOn css=\"#pdp-hero-cta > button:nth-of-type(1)\"",
+          "sourceLine": 16,
+          "status": "success",
+          "workedMs": 51
+        },
+        {
+          "index": 12,
+          "label": "assertVisible \"Silakan login terlebih dahulu\"",
+          "sourceLine": 17,
+          "status": "success",
+          "workedMs": 202
+        },
+        {
+          "index": 13,
+          "label": "takeScreenshot \"task200-mobile-cart.png\"",
+          "sourceLine": 18,
+          "status": "success",
+          "workedMs": 63,
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/dd3ae803-ec76-406d-a8fb-0f6af5a08744/task516-candidate-9b3482a-mobile/task200-mobile-cart-png.png"
+        },
+        {
+          "index": 14,
+          "label": "tapOn css=\"[data-sonner-toast] button[data-close-button]\"",
+          "sourceLine": 19,
+          "status": "success",
+          "workedMs": 59
+        },
+        {
+          "index": 15,
+          "label": "assertNotVisible css=\"[data-sonner-toast]\"",
+          "sourceLine": 20,
+          "status": "success",
+          "workedMs": 206
+        },
+        {
+          "index": 16,
+          "label": "tapOn css=\"#pdp-hero-cta a[href='#review-composer']\"",
+          "sourceLine": 21,
+          "status": "success",
+          "workedMs": 17
+        },
+        {
+          "index": 17,
+          "label": "scrollUntilVisible css=\"#review-composer\"",
+          "sourceLine": 22,
+          "status": "success",
+          "workedMs": 4
+        },
+        {
+          "index": 18,
+          "label": "assertVisible \"Masuk dulu buat nulis review parfum ini.\"",
+          "sourceLine": 23,
+          "status": "success",
+          "workedMs": 1017
+        },
+        {
+          "index": 19,
+          "label": "assertVisible \"+ Keranjang\"",
+          "sourceLine": 24,
+          "status": "success",
+          "workedMs": 3
+        },
+        {
+          "index": 20,
+          "label": "waitForAnimationToEnd",
+          "sourceLine": 25,
+          "status": "success",
+          "workedMs": 509
+        },
+        {
+          "index": 21,
+          "label": "takeScreenshot \"task200-mobile-review-buybar.png\"",
+          "sourceLine": 26,
+          "status": "success",
+          "workedMs": 37,
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/dd3ae803-ec76-406d-a8fb-0f6af5a08744/task516-candidate-9b3482a-mobile/task200-mobile-review-buybar-png.png"
+        },
+        {
+          "index": 22,
+          "label": "tapOn \"+ Keranjang\"",
+          "sourceLine": 27,
+          "status": "success",
+          "workedMs": 64
+        },
+        {
+          "index": 23,
+          "label": "assertVisible \"Silakan login terlebih dahulu\"",
+          "sourceLine": 28,
+          "status": "success",
+          "workedMs": 9
+        },
+        {
+          "index": 24,
+          "label": "takeScreenshot \"task200-mobile-buybar-cart.png\"",
+          "sourceLine": 29,
+          "status": "success",
+          "workedMs": 59,
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/dd3ae803-ec76-406d-a8fb-0f6af5a08744/task516-candidate-9b3482a-mobile/task200-mobile-buybar-cart-png.png"
+        },
+        {
+          "index": 25,
+          "label": "tapOn css=\"[data-sonner-toast] button[data-close-button]\"",
+          "sourceLine": 30,
+          "status": "success",
+          "workedMs": 45
+        },
+        {
+          "index": 26,
+          "label": "assertNotVisible css=\"[data-sonner-toast]\"",
+          "sourceLine": 31,
+          "status": "failed",
+          "workedMs": 7001,
+          "error": {
+            "kind": "assertion-failed",
+            "message": "element still visible after 7000ms",
+            "sourceLine": 31,
+            "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/dd3ae803-ec76-406d-a8fb-0f6af5a08744/task516-candidate-9b3482a-mobile/step-26-fail.png",
+            "consoleTail": [
+              "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+              "log: [HMR] connected",
+              "warning: The resource http://localhost:3200/_next/static/media/e18f83c737786aa7-s.p.woff2?v=1793123306183 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "warning: The resource http://localhost:3200/_next/static/media/7b89a4fd5e90ede0-s.p.woff2?v=1793123306183 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "warning: The resource http://localhost:3200/_next/static/media/13971731025ec697-s.p.woff2?v=1793123306183 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+            ],
+            "domExcerpt": "<body class=\"antialiased\"><div hidden=\"\"><!--$--><!--/$--></div><script nonce=\"\">((e, i, s, u, m, a, l, h)=>{\n    let d = document.documentElement, w = [\n        \"light\",\n        \"dark\"\n    ];\n    function p(n) {\n        (Array.isArray(e) ? e : [\n            e\n        ]).forEach((y)=>{\n            let k = y === \"class\", S = k && a ? m.map((f)=>a[f] || f) : m;\n            k ? (d.classList.remove(...S), d.classList.add(a && a[n] ? a[n] : n)) : d.setAttribute(y, n);\n        }), R(n);\n    }\n    function R(n) {\n        h && w.includes(n) && (d.style.colorScheme = n);\n    }\n    function c() {\n        return window.matchMedia(\"(prefers-color-scheme: dark)\").matches ? \"dark\" : \"light\";\n    }\n    if (u) p(u);\n    else try {\n        let n = localStorage.getItem(i) || s, y = l && n === \"system\" ? c() : n;\n        p(y);\n    } catch (n) {}\n})(\"class\",\"theme\",\"system\",null,[\"light\",\"dark\"],null,true,true)</script><!--$--><nav class=\"fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 md:px-12 py-3 md:py-5 bg-background/85 backdrop-blur-md border-b border-border\"><a class=\"no-underline block\" href=\"/\"><img src=\"/fhreiz_fragrance_logo_light.webp\" alt=\"Fragrance de la Vie\" class=\"h-9 md:h-10 w-auto object-contain dark:hidden\"><img src=\"/fhreiz_fragrance_logo_dark.webp\" alt=\"Fragrance de la Vie\" class=\"h-9 md:h-10 w-auto object-contain hidden dark:block\"></a><ul class=\"hidden md:flex gap-10 list-none items-center\"><li class=\"relative group\">          <a aria-haspopup=\"true\" class=\"text-xs font-medium tracking-widest uppercase text-text-muted no-underline hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 transition-colors duration-200\" href=\"/parfum\">Parfum</a><div class=\"absolute left-1/2 -translate-x-1/2 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-200 z-50\"><div class=\"bg-background border border…"
+          },
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/dd3ae803-ec76-406d-a8fb-0f6af5a08744/task516-candidate-9b3482a-mobile/step-26-fail.png"
+        },
+        {
+          "index": 27,
+          "label": "tapOn \"Masuk dengan Google\"",
+          "sourceLine": 32,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 28,
+          "label": "assertVisible css=\"#login-email\"",
+          "sourceLine": 33,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 29,
+          "label": "assertVisible \"Masuk ke akun kamu\"",
+          "sourceLine": 34,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 30,
+          "label": "takeScreenshot \"task200-mobile-review-login.png\"",
+          "sourceLine": 35,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 31,
+          "label": "openLink \"http://localhost:3200/parfum/9pm-100ml\"",
+          "sourceLine": 36,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 32,
+          "label": "scrollUntilVisible css=\"main h1\"",
+          "sourceLine": 37,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 33,
+          "label": "assertVisible \"9PM 100ml\"",
+          "sourceLine": 38,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 34,
+          "label": "scrollUntilVisible css=\"#pdp-hero-cta\"",
+          "sourceLine": 39,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 35,
+          "label": "assertVisible css=\"#pdp-hero-cta > button:nth-of-type(2)\"",
+          "sourceLine": 40,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 36,
+          "label": "tapOn css=\"#pdp-hero-cta > button:nth-of-type(2)\"",
+          "sourceLine": 41,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 37,
+          "label": "assertVisible css=\"#login-email\"",
+          "sourceLine": 42,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 38,
+          "label": "assertVisible \"Masuk ke akun kamu\"",
+          "sourceLine": 43,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 39,
+          "label": "takeScreenshot \"task200-mobile-collection-login.png\"",
+          "sourceLine": 44,
+          "status": "skipped",
+          "workedMs": 0
+        }
+      ],
+      "startedMs": 1793123306064,
+      "endedMs": 1793123319320
+    }
+  ],
+  "startedMs": 1793123287390,
+  "endedMs": 1793123319321,
+  "tabOnEnd": "keep",
+  "pageCommitted": true
+}

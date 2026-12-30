@@ -1,0 +1,795 @@
+TASK-202 evidence — 2026-10-09 (Asia/Jakarta)
+BASE_SHA=f1ec8ee41627b73450747e0ececa8df9f6fed6cd
+MAIN_CHECKOUT=/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox
+Only safe command text and stdout/stderr are recorded. Env values, key hashes, and headers are excluded.
+
+[1] COMMAND
+git rev-parse HEAD && git status --short && git log -5 --oneline
+OUTPUT (original)
+f1ec8ee41627b73450747e0ececa8df9f6fed6cd
+f1ec8ee docs: record desktop verification failure and audit evidence
+d5c54c6 docs: record TASK-200 verification checkpoint
+80c09bc fix: remove WhatsApp questions from perfume detail
+2f50d95 chore: hapus afnan-import-data.json
+8ab2c75 test(e2e): fillAddress ikuti form checkout baru (tujuan lewat #dest-search)
+EXIT_CODE=0
+
+[2] COMMAND
+git -C /home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox rev-parse HEAD && git -C /home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox status --short
+OUTPUT (original)
+f1ec8ee41627b73450747e0ececa8df9f6fed6cd
+ M docs/api-chatbot-contract.md
+ M src/app/layout.tsx
+ M src/app/opengraph-image.tsx
+?? docs/rag-corpus/
+?? tasks/audit-task-188-2026-10-08.md
+?? tasks/audit-task-190-2026-10-08.md
+?? tasks/checkpoint-task-192-2026-10-08.md
+?? tasks/diff-task-191-2026-10-08.patch
+?? tasks/evidence-2026-10-08.txt
+?? tasks/evidence-board-reconciliation-2026-10-08.txt
+?? tasks/evidence-contract-correction-2026-10-08.txt
+?? tasks/evidence-task-179-preflight-2026-10-08.txt
+?? tasks/evidence-task-179-root-cause-2026-10-08.txt
+?? tasks/evidence-task-188-2026-10-08.txt
+?? tasks/evidence-task-190-2026-10-08.txt
+?? tasks/evidence-task-191-2026-10-08.txt
+?? tasks/evidence-task-192-2026-10-08.txt
+?? tasks/evidence-task-193-2026-10-08.txt
+?? tasks/evidence-task-194-2026-10-08.txt
+?? tasks/evidence-task-195-2026-10-08.txt
+?? tasks/evidence-task-196-2026-10-08.txt
+?? tasks/evidence-task-197-2026-10-08.txt
+?? tasks/evidence-task-198-2026-10-08.txt
+?? tasks/evidence-task-199-2026-10-08.txt
+?? tasks/evidence-task-200-2026-10-08.txt
+?? tasks/evidence-task-201-2026-10-08.txt
+?? tasks/evidence-web-focus-2026-10-08.txt
+?? tasks/plan.md
+?? tasks/review-task-191-2026-10-08.md
+?? tasks/review-task-193-2026-10-08.md
+?? tasks/review-task-195-2026-10-08.md
+?? tasks/review-task-196-2026-10-08.md
+?? tasks/review-task-197-2026-10-08.md
+?? tasks/review-task-198-2026-10-08.md
+?? tasks/review-task-199-2026-10-08.md
+EXIT_CODE=0
+
+[3] COMMAND
+rg -n -C 5 'MIDTRANS|midtrans|snap.js' /home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/src/app/layout.tsx /home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/src/app/opengraph-image.tsx /home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/next.config.ts
+OUTPUT (original)
+(empty output)
+EXIT_CODE=1
+
+[4] COMMAND
+nl -ba /home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/src/lib/env.ts | sed -n '110,128p'
+OUTPUT (original, JSON-encoded)
+"   110\texport function getRajaOngkirOriginId(): string | undefined {\n   111\t  return process.env.RAJAONGKIR_ORIGIN_ID;\n   112\t}\n   113\t\n   114\texport function getMidtransServerKey(): string | undefined {\n   115\t  return process.env.MIDTRANS_SERVER_KEY;\n   116\t}\n   117\t\n   118\texport function getMidtransClientKey(): string | undefined {\n   119\t  return process.env.MIDTRANS_CLIENT_KEY;\n   120\t}\n   121\t\n   122\t// Mode sandbox Midtrans DIBACA PER-PANGGIL (bukan konstanta top-level) —\n   123\t// lihat src/lib/midtrans-service.ts: test bisa ganti env antar kasus tanpa\n   124\t// reload modul, dan import tidak meng-cache keputusan environment.\n   125\texport function isMidtransSandbox(): boolean {\n   126\t  return process.env.NEXT_PUBLIC_MIDTRANS_IS_SANDBOX === \"true\";\n   127\t}\n   128\t\n"
+EXIT_CODE=0
+
+[5] COMMAND
+nl -ba /home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/src/lib/midtrans-service.ts | sed -n '1,98p'
+OUTPUT (original, JSON-encoded)
+"     1\timport crypto from \"crypto\";\n     2\timport { createLogger } from \"@/lib/logger\";\n     3\timport {\n     4\t  getAppUrl,\n     5\t  getMidtransClientKey,\n     6\t  getMidtransServerKey,\n     7\t  isMidtransSandbox,\n     8\t} from \"@/lib/env\";\n     9\t\n    10\tconst logger = createLogger(\"midtrans-service\");\n    11\t\n    12\t// Base URL + mode sandbox di-resolve LAZY per-panggil (bukan konstanta\n    13\t// top-level): import module tidak boleh meng-cache keputusan environment\n    14\t// (TASK-041) — test bisa ganti NEXT_PUBLIC_MIDTRANS_IS_SANDBOX antar kasus\n    15\t// tanpa reload modul, dan server yang env-nya di-inject belakangan tetap\n    16\t// dapat nilai benar.\n    17\t\n    18\texport type MidtransCreateResponse = {\n    19\t  token: string;\n    20\t  redirect_url: string;\n    21\t};\n    22\t\n    23\texport type MidtransStatusResponse = {\n    24\t  transaction_status: string;\n    25\t  order_id: string;\n    26\t  gross_amount: string;\n    27\t  payment_type: string | null;\n    28\t  transaction_time: string;\n    29\t  transaction_id: string;\n    30\t  status_code: string;\n    31\t  fraud_status: string;\n    32\t};\n    33\t\n    34\t// Galat konfigurasi — secret hilang. Route webhook WAJIB memetakan ini ke\n    35\t// 500 fail-closed (bukan ke jalur dummy-compare 200): server yang belum\n    36\t// dikonfigurasi tidak boleh \"menerima\" notifikasi diam-diam.\n    37\texport class MidtransConfigError extends Error {\n    38\t  constructor() {\n    39\t    super(\"MIDTRANS_SERVER_KEY belum di-set.\");\n    40\t    this.name = \"MidtransConfigError\";\n    41\t  }\n    42\t}\n    43\t\n    44\tfunction getServerKey(): string {\n    45\t  const key = getMidtransServerKey();\n    46\t  if (!key) {\n    47\t    // Peringatan konfigurasi HANYA di sini (lazy, saat benar-benar dipakai)\n    48\t    // — dulu di top-level module sehingga tiap import selalu menulis log\n    49\t    // meski Midtrans tidak dipakai (TASK-041).\n    50\t    logger.warn(\"MIDTRANS_SERVER_KEY belum di-set — Midtrans service tidak aktif.\");\n    51\t    throw new MidtransConfigError();\n    52\t  }\n    53\t  return key;\n    54\t}\n    55\t\n    56\t// Cek kesiapan Midtrans TANPA throw/log/cache dan TANPA efek samping\n    57\t// top-level (kontrak module-hygiene): true bila MIDTRANS_SERVER_KEY tidak\n    58\t// kosong setelah trim. Dipakai guard 503 ramah di route sebelum order\n    59\t// dibuat — tanpa akun/key tidak ada order yatim maupun potong stok.\n    60\texport function isMidtransConfigured(): boolean {\n    61\t  const key = getMidtransServerKey();\n    62\t  return typeof key === \"string\" && key.trim().length > 0;\n    63\t}\n    64\t\n    65\texport function getBaseUrl(): string {\n    66\t  return isMidtransSandbox()\n    67\t    ? \"https://api.sandbox.midtrans.com\"\n    68\t    : \"https://api.midtrans.com\";\n    69\t}\n    70\t\n    71\texport function getSnapBaseUrl(): string {\n    72\t  return isMidtransSandbox()\n    73\t    ? \"https://app.sandbox.midtrans.com\"\n    74\t    : \"https://app.midtrans.com\";\n    75\t}\n    76\t\n    77\texport function getClientKey(): string | undefined {\n    78\t  return getMidtransClientKey();\n    79\t}\n    80\t\n    81\texport function isSandbox(): boolean {\n    82\t  return isMidtransSandbox();\n    83\t}\n    84\t\n    85\t// URL bayar Snap direkonstruksi deterministik dari token.\n    86\t// ASUMSI: https://app{.sandbox}.midtrans.com/snap/v4/redirection/{token} —\n    87\t// perlu konfirmasi smoke test (belum diverifikasi terhadap docs terbaru).\n    88\t// Dipakai jalur reuse token: DB hanya simpan snapToken+expiry (tanpa\n    89\t// redirect_url), jadi response reuse tidak perlu panggil Snap lagi. Resolve\n    90\t// sandbox LAZY per-panggil (bukan konstanta top-level) — lihat catatan di atas.\n    91\texport function getSnapRedirectUrl(token: string): string {\n    92\t  const host = isMidtransSandbox()\n    93\t    ? \"app.sandbox.midtrans.com\"\n    94\t    : \"app.midtrans.com\";\n    95\t  return `https://${host}/snap/v4/redirection/${token}`;\n    96\t}\n    97\t\n    98\t// Helper murni untuk membangun `item_details` Snap dari order DB.\n"
+EXIT_CODE=0
+
+[6] COMMAND
+node - <<'NODE'
+const fs = require('node:fs');
+const path = require('node:path');
+const main = '/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox';
+for (const file of ['src/lib/env.ts', 'src/lib/midtrans-service.ts', 'src/lib/logger.ts', 'tsconfig.json']) {
+  console.log(JSON.stringify({file, mainMatchesWorktree: fs.readFileSync(path.join(main, file)).equals(fs.readFileSync(file))}));
+}
+console.log(JSON.stringify({nodeVersion: process.version, nextVersion: require(main + '/node_modules/next/package.json').version, nextEnvVersion: require(main + '/node_modules/@next/env/package.json').version}));
+NODE
+OUTPUT (original)
+{"file":"src/lib/env.ts","mainMatchesWorktree":true}
+{"file":"src/lib/midtrans-service.ts","mainMatchesWorktree":true}
+{"file":"src/lib/logger.ts","mainMatchesWorktree":true}
+{"file":"tsconfig.json","mainMatchesWorktree":true}
+{"nodeVersion":"v20.20.2","nextVersion":"16.3.5","nextEnvVersion":"16.3.5"}
+EXIT_CODE=0
+
+[7] COMMAND
+node - <<'NODE'
+const fs = require('node:fs');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+const main = '/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox';
+const keys = ['MIDTRANS_SERVER_KEY', 'MIDTRANS_CLIENT_KEY', 'NEXT_PUBLIC_MIDTRANS_CLIENT_KEY', 'NEXT_PUBLIC_MIDTRANS_IS_SANDBOX', 'MIDTRANS_IS_PRODUCTION'];
+const inherited = { ...process.env };
+process.env.NODE_ENV = 'development';
+const { loadEnvConfig } = require(main + '/node_modules/@next/env');
+let loaderError = false;
+const loaded = loadEnvConfig(main, true, { info() {}, error() { loaderError = true; } });
+const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+console.log(JSON.stringify({timestamp: new Date().toISOString(), NODE_ENV_is_development: process.env.NODE_ENV === 'development', loaderError}));
+for (const file of loaded.loadedEnvFiles) {
+  const stat = fs.lstatSync(path.join(main, file.path));
+  let ignored = false;
+  try { execFileSync('git', ['check-ignore', '--quiet', '--', file.path], {cwd: main, stdio: 'pipe'}); ignored = true; } catch {}
+  console.log(JSON.stringify({file: file.path, regularFile: stat.isFile(), symlink: stat.isSymbolicLink(), ignored}));
+}
+for (const key of keys) {
+  const source = own(inherited, key) ? 'process.env (inherited shell)' : loaded.loadedEnvFiles.find(file => own(file.env, key))?.path ?? 'absent';
+  console.log(JSON.stringify({
+    variable: key,
+    inheritedPresence: own(inherited, key),
+    effectivePresence: typeof process.env[key] === 'string' && process.env[key].trim().length > 0,
+    source,
+    ...(key === 'NEXT_PUBLIC_MIDTRANS_IS_SANDBOX' ? {effectiveSandbox: process.env[key] === 'true'} : {}),
+    ...(/CLIENT_KEY|SERVER_KEY/.test(key) ? {sandboxPrefixHintOnly: process.env[key]?.startsWith('SB-') ?? false} : {})
+  }));
+  for (const file of loaded.loadedEnvFiles) {
+    const count = file.contents.split(/\r?\n/).filter(line => new RegExp('^\\s*(?:export\\s+)?' + key + '\\s*=').test(line)).length;
+    console.log(JSON.stringify({file: file.path, variable: key, assigned: count > 0, duplicateAssignment: count > 1}));
+  }
+}
+console.log(JSON.stringify({
+  canonicalClientConflict: Boolean(process.env.MIDTRANS_CLIENT_KEY?.trim()) && Boolean(process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY?.trim()) && process.env.MIDTRANS_CLIENT_KEY !== process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY,
+  keyAccountValidityChecked: false,
+  networkRequestsPerformed: false
+}));
+if (loaderError) process.exitCode = 1;
+NODE
+OUTPUT (original)
+{"timestamp":"2026-10-09T04:57:19.530Z","NODE_ENV_is_development":true,"loaderError":false}
+{"file":".env","regularFile":true,"symlink":false,"ignored":true}
+{"variable":"MIDTRANS_SERVER_KEY","inheritedPresence":false,"effectivePresence":true,"source":".env","sandboxPrefixHintOnly":false}
+{"file":".env","variable":"MIDTRANS_SERVER_KEY","assigned":true,"duplicateAssignment":false}
+{"variable":"MIDTRANS_CLIENT_KEY","inheritedPresence":false,"effectivePresence":false,"source":"absent","sandboxPrefixHintOnly":false}
+{"file":".env","variable":"MIDTRANS_CLIENT_KEY","assigned":false,"duplicateAssignment":false}
+{"variable":"NEXT_PUBLIC_MIDTRANS_CLIENT_KEY","inheritedPresence":false,"effectivePresence":true,"source":".env","sandboxPrefixHintOnly":false}
+{"file":".env","variable":"NEXT_PUBLIC_MIDTRANS_CLIENT_KEY","assigned":true,"duplicateAssignment":false}
+{"variable":"NEXT_PUBLIC_MIDTRANS_IS_SANDBOX","inheritedPresence":false,"effectivePresence":false,"source":"absent","effectiveSandbox":false}
+{"file":".env","variable":"NEXT_PUBLIC_MIDTRANS_IS_SANDBOX","assigned":false,"duplicateAssignment":false}
+{"variable":"MIDTRANS_IS_PRODUCTION","inheritedPresence":false,"effectivePresence":true,"source":".env"}
+{"file":".env","variable":"MIDTRANS_IS_PRODUCTION","assigned":true,"duplicateAssignment":false}
+{"canonicalClientConflict":false,"keyAccountValidityChecked":false,"networkRequestsPerformed":false}
+EXIT_CODE=0
+
+[8] COMMAND
+rg -n 'app(\.sandbox)?\.midtrans\.com|snap\.js|window\.snap|<Script|next/script' /home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/src /home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/public /home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/next.config.ts
+OUTPUT (original)
+/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/src/proxy.ts:15:// script widget dirender sebagai <script src> di HTML awal (next/script),
+/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/src/lib/midtrans-service.ts:73:    ? "https://app.sandbox.midtrans.com"
+/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/src/lib/midtrans-service.ts:74:    : "https://app.midtrans.com";
+/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/src/lib/midtrans-service.ts:93:    ? "app.sandbox.midtrans.com"
+/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/src/lib/midtrans-service.ts:94:    : "app.midtrans.com";
+EXIT_CODE=0
+
+[9] COMMAND
+sed -n '300,326p' '/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/src/app/(storefront)/checkout/page.tsx' && sed -n '237,260p' '/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/src/app/(storefront)/orders/[id]/page.tsx' && sed -n '296,315p' /home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/src/components/cashier/CheckoutForm.tsx
+OUTPUT (original)
+        // selamanya (TASK-005): user yang betulkan typo lalu submit ulang
+        // wajib dapat upaya segar, bukan 409 abadi sampai reload halaman.
+        if (res.status === 409) {
+          idempotencyKeyRef.current = crypto.randomUUID();
+        }
+        throw new Error(data?.error ?? "Gagal membuat pesanan.");
+      }
+      if (paymentMethod === "midtrans") {
+        const payRes = await fetch("/api/payment/midtrans/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ orderId: data.id }),
+        });
+        const payData = await payRes.json();
+        if (!payRes.ok) {
+          // Order sudah dibuat — arahkan ke detail biar user bisa retry bayar dari sana.
+          router.push(`/orders/${data.id}`);
+          return;
+        }
+        window.location.href = payData.redirectUrl;
+        return;
+      }
+      router.push(`/orders/${data.id}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal membuat pesanan.");
+    } finally {
+      setSubmitting(false);
+      const res = await fetch("/api/payment/midtrans/checkout", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": payKeyRef.current,
+        },
+        body: JSON.stringify({ orderId: order.id }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data?.error ?? "Gagal membuat pembayaran.");
+      }
+      window.location.href = data.redirectUrl;
+    } catch (err) {
+      setPayError(err instanceof Error ? err.message : "Gagal membuat pembayaran.");
+    } finally {
+      setPayLoading(false);
+    }
+  }
+
+  if (status === "loading" || loading) {
+    return (
+      <>
+        <main className="pt-20 min-h-screen">
+  if (paymentPending && snapRedirectUrl) {
+    return (
+      <div className="space-y-6 max-w-3xl">
+        <div className="bg-background border border-border rounded-2xl p-6">
+          <div className="flex items-center gap-2 font-cormorant text-xl text-heading mb-4">
+            <span className="animate-pulse">⏳</span> Menunggu Pembayaran
+          </div>
+          <p className="text-sm text-text-muted mb-4">
+            Anda akan diarahkan ke halaman pembayaran Midtrans.
+            {/* Batas bayar ikut server: POS non-cash 2 JAM
+                (order-service.ts:459-460). Dulu tertulis "2 menit" — salah
+                satuan, order tidak batal secepat itu. */}
+            Mohon selesaikan pembayaran dalam 2 jam.
+          </p>
+          <a
+            href={snapRedirectUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block"
+          >
+EXIT_CODE=0
+
+CHECKPOINT 1 INTERNAL REVIEW
+Checkpoint 1 APPROVE for configuration and helper probe only. Source getters match audit; prefix false proves neither production nor invalidity, key/account validity remains unchecked. Browser Snap script absent: mark N/A, existing flow uses redirectUrl. Recheck regular/ignored/duplicates/conflicts immediately before write. Prove append-only raw preservation, unrelated effective env identical, canonical==legacy; isMidtransConfigured checks server presence only. No source change or logger/provider calls.
+
+[10] COMMAND
+node - <<'NODE'
+const fs = require('node:fs');
+const path = require('node:path');
+const { execFileSync, spawnSync } = require('node:child_process');
+const main = '/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox';
+let stage = 'preflight';
+let didWrite = false;
+const assert = (ok, message) => { if (!ok) throw new Error(message); };
+const equalFields = (a, b, excluded) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(key => !excluded.includes(key)).every(key => a[key] === b[key]);
+try {
+  process.env.NODE_ENV = 'development';
+  const inherited = { ...process.env };
+  const { loadEnvConfig } = require(main + '/node_modules/@next/env');
+  let loaderError = false;
+  const loaded = loadEnvConfig(main, true, {info() {}, error() { loaderError = true; }});
+  assert(!loaderError && loaded.loadedEnvFiles.length === 1 && loaded.loadedEnvFiles[0].path === '.env', 'loaded_files_changed');
+  const targets = ['MIDTRANS_CLIENT_KEY', 'NEXT_PUBLIC_MIDTRANS_IS_SANDBOX'];
+  for (const key of [...targets, 'NEXT_PUBLIC_MIDTRANS_CLIENT_KEY', 'MIDTRANS_SERVER_KEY']) assert(!Object.hasOwn(inherited, key), 'inherited_override_changed');
+  assert(!Object.hasOwn(process.env, targets[0]) && !Object.hasOwn(process.env, targets[1]), 'canonical_configuration_changed');
+  assert(Boolean(process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY?.trim()) && Boolean(process.env.MIDTRANS_SERVER_KEY?.trim()), 'missing_existing_key');
+  const baselineEnv = { ...process.env };
+  const file = path.join(main, '.env');
+  const stat = fs.lstatSync(file);
+  assert(stat.isFile() && !stat.isSymbolicLink(), 'not_regular_file');
+  execFileSync('git', ['check-ignore', '--quiet', '--', '.env'], {cwd: main, stdio: 'pipe'});
+  let tracked = false;
+  try { execFileSync('git', ['ls-files', '--error-unmatch', '--', '.env'], {cwd: main, stdio: 'pipe'}); tracked = true; } catch {}
+  assert(!tracked, 'env_tracked');
+  const before = fs.readFileSync(file);
+  assert(before.toString('utf8') === loaded.loadedEnvFiles[0].contents, 'env_changed_since_load');
+  const lines = before.toString('utf8').split(/\r?\n/);
+  const assignment = key => new RegExp('^\\s*(?:export\\s+)?' + key + '\\s*=');
+  for (const key of targets) assert(!lines.some(line => assignment(key).test(line)), 'target_assignment_changed');
+  const legacy = lines.filter(line => assignment('NEXT_PUBLIC_MIDTRANS_CLIENT_KEY').test(line));
+  assert(legacy.length === 1, 'legacy_assignment_ambiguous');
+  const copiedAssignment = legacy[0].replace(/^(\s*)(?:export\s+)?NEXT_PUBLIC_MIDTRANS_CLIENT_KEY(?=\s*=)/, 'MIDTRANS_CLIENT_KEY');
+  const newline = before.includes(Buffer.from('\r\n')) ? '\r\n' : '\n';
+  const additions = (before.length && !before.toString('utf8').endsWith('\n') ? newline : '') + copiedAssignment + newline + 'NEXT_PUBLIC_MIDTRANS_IS_SANDBOX=true' + newline;
+  const candidate = Buffer.concat([before, Buffer.from(additions)]);
+  const { parse } = require(main + '/node_modules/dotenv');
+  const oldFields = parse(before);
+  const newFields = parse(candidate);
+  assert(newFields.MIDTRANS_CLIENT_KEY === baselineEnv.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY, 'copied_value_requires_different_encoding');
+  assert(equalFields(oldFields, newFields, targets), 'candidate_unrelated_fields_changed');
+  for (const key of targets) assert(candidate.toString('utf8').split(/\r?\n/).filter(line => assignment(key).test(line)).length === 1, 'duplicate_target_assignment');
+  const statusBefore = execFileSync('git', ['status', '--porcelain=v1', '-z'], {cwd: main});
+  const paths = [...new Set(execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], {cwd: main}).toString().split('\0').filter(Boolean))];
+  const ownerFiles = new Map(paths.map(name => [name, fs.readFileSync(path.join(main, name))]));
+  console.log(JSON.stringify({timestamp: new Date().toISOString(), checkpoint1Reviewed: true, file: '.env', ignored: true, tracked: false, regularFile: true, canonicalConflict: false, duplicateTargetAssignments: false, candidateUnrelatedParsedFieldsIdentical: true}));
+  stage = 'write';
+  const fd = fs.openSync(file, fs.constants.O_RDWR | fs.constants.O_NOFOLLOW);
+  try {
+    const currentStat = fs.fstatSync(fd);
+    assert(currentStat.isFile() && currentStat.ino === stat.ino && currentStat.dev === stat.dev && fs.readFileSync(fd).equals(before), 'file_changed_before_write');
+    const bytes = Buffer.from(additions);
+    assert(fs.writeSync(fd, bytes, 0, bytes.length, before.length) === bytes.length, 'partial_write');
+    fs.fsyncSync(fd);
+    didWrite = true;
+  } finally { fs.closeSync(fd); }
+  const after = fs.readFileSync(file);
+  const finalStat = fs.lstatSync(file);
+  const preserved = after.subarray(0, before.length).equals(before) && after.equals(candidate);
+  const ownerFilesIdentical = [...ownerFiles].every(([name, content]) => fs.readFileSync(path.join(main, name)).equals(content));
+  const ownerStatusIdentical = execFileSync('git', ['status', '--porcelain=v1', '-z'], {cwd: main}).equals(statusBefore);
+  console.log(JSON.stringify({file: '.env', appendedVariables: targets, originalBytesPreserved: preserved, unrelatedRawFieldsIdentical: equalFields(oldFields, parse(after), targets), originalServerAndLegacyClientValuesIdentical: oldFields.MIDTRANS_SERVER_KEY === parse(after).MIDTRANS_SERVER_KEY && oldFields.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY === parse(after).NEXT_PUBLIC_MIDTRANS_CLIENT_KEY, fileModeIdentical: finalStat.mode === stat.mode, mainTrackedAndPreexistingUntrackedFilesIdentical: ownerFilesIdentical, mainGitStatusIdentical: ownerStatusIdentical}));
+  assert(preserved && ownerFilesIdentical && ownerStatusIdentical && finalStat.mode === stat.mode, 'preservation_failed');
+  stage = 'fresh_process';
+  const childCode = `
+    const fs = require('node:fs');
+    const main = ${JSON.stringify(main)};
+    const before = JSON.parse(fs.readFileSync(0, 'utf8')).before;
+    const { loadEnvConfig } = require(main + '/node_modules/@next/env');
+    let loaderError = false;
+    loadEnvConfig(main, true, {info() {}, error() { loaderError = true; }});
+    const allowed = ['MIDTRANS_CLIENT_KEY', 'NEXT_PUBLIC_MIDTRANS_IS_SANDBOX'];
+    const unrelated = [...new Set([...Object.keys(before), ...Object.keys(process.env)])].filter(key => !allowed.includes(key)).every(key => before[key] === process.env[key]);
+    const result = {
+      freshProcess: true,
+      NODE_ENV_is_development: process.env.NODE_ENV === 'development',
+      loaderError,
+      MIDTRANS_SERVER_KEY_presence: Boolean(process.env.MIDTRANS_SERVER_KEY?.trim()),
+      MIDTRANS_CLIENT_KEY_presence: Boolean(process.env.MIDTRANS_CLIENT_KEY?.trim()),
+      canonicalClientMatchesExistingLegacy: process.env.MIDTRANS_CLIENT_KEY === before.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY,
+      effectiveSandbox: process.env.NEXT_PUBLIC_MIDTRANS_IS_SANDBOX === 'true',
+      unrelatedEffectiveFieldsIdentical: unrelated
+    };
+    console.log(JSON.stringify(result));
+    if (loaderError || !result.MIDTRANS_SERVER_KEY_presence || !result.MIDTRANS_CLIENT_KEY_presence || !result.canonicalClientMatchesExistingLegacy || !result.effectiveSandbox || !unrelated) process.exitCode = 1;
+  `;
+  const child = spawnSync(process.execPath, ['-e', childCode], {cwd: main, env: inherited, input: JSON.stringify({before: baselineEnv}), encoding: 'utf8', maxBuffer: 1024 * 1024});
+  assert(!child.error && !child.stderr && child.status === 0, 'fresh_verification_failed');
+  console.log(child.stdout.trim());
+  console.log(JSON.stringify({freshProcessExitCode: child.status, networkRequestsPerformed: false, secretBackupCreated: false, checkpoint2Ready: true}));
+} catch {
+  console.log(JSON.stringify({failure: true, stage, didWrite}));
+  process.exitCode = 1;
+}
+NODE
+OUTPUT (original)
+{"timestamp":"2026-10-09T05:00:34.135Z","checkpoint1Reviewed":true,"file":".env","ignored":true,"tracked":false,"regularFile":true,"canonicalConflict":false,"duplicateTargetAssignments":false,"candidateUnrelatedParsedFieldsIdentical":true}
+{"file":".env","appendedVariables":["MIDTRANS_CLIENT_KEY","NEXT_PUBLIC_MIDTRANS_IS_SANDBOX"],"originalBytesPreserved":true,"unrelatedRawFieldsIdentical":true,"originalServerAndLegacyClientValuesIdentical":true,"fileModeIdentical":true,"mainTrackedAndPreexistingUntrackedFilesIdentical":true,"mainGitStatusIdentical":true}
+{"freshProcess":true,"NODE_ENV_is_development":true,"loaderError":false,"MIDTRANS_SERVER_KEY_presence":true,"MIDTRANS_CLIENT_KEY_presence":true,"canonicalClientMatchesExistingLegacy":true,"effectiveSandbox":true,"unrelatedEffectiveFieldsIdentical":true}
+{"freshProcessExitCode":0,"networkRequestsPerformed":false,"secretBackupCreated":false,"checkpoint2Ready":true}
+EXIT_CODE=0
+
+Step 2 checkpoint reached; review and subsequent read-only probes follow.
+
+DAEMON RECOVERY — read-only state check, no repeated write
+COMMAND
+node - <<'NODE'
+const fs = require('node:fs');
+const path = require('node:path');
+const {execFileSync} = require('node:child_process');
+const main = '/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox';
+const variables = ['MIDTRANS_SERVER_KEY', 'MIDTRANS_CLIENT_KEY', 'NEXT_PUBLIC_MIDTRANS_CLIENT_KEY', 'NEXT_PUBLIC_MIDTRANS_IS_SANDBOX', 'MIDTRANS_IS_PRODUCTION'];
+const inherited = {...process.env};
+process.env.NODE_ENV = 'development';
+const {loadEnvConfig} = require(main + '/node_modules/@next/env');
+let loaderError = false;
+const loaded = loadEnvConfig(main, true, {info() {}, error() { loaderError = true; }});
+console.log(JSON.stringify({timestamp: new Date().toISOString(), resumeReadOnly: true, NODE_ENV_is_development: process.env.NODE_ENV === 'development', loaderError}));
+for (const file of loaded.loadedEnvFiles) {
+  const stat = fs.lstatSync(path.join(main, file.path));
+  let ignored = false;
+  try {execFileSync('git', ['check-ignore', '--quiet', '--', file.path], {cwd: main, stdio: 'pipe'}); ignored = true;} catch {}
+  console.log(JSON.stringify({file: file.path, regularFile: stat.isFile(), symlink: stat.isSymbolicLink(), ignored}));
+}
+for (const variable of variables) {
+  const source = Object.hasOwn(inherited, variable) ? 'process.env (inherited shell)' : loaded.loadedEnvFiles.find(file => Object.hasOwn(file.env, variable))?.path ?? 'absent';
+  const assignments = loaded.loadedEnvFiles.every(file => file.contents.split(/\r?\n/).filter(line => new RegExp('^\\s*(?:export\\s+)?' + variable + '\\s*=').test(line)).length <= 1);
+  console.log(JSON.stringify({variable, inheritedPresence: Object.hasOwn(inherited, variable), effectivePresence: Boolean(process.env[variable]?.trim()), source, noDuplicateAssignments: assignments}));
+}
+const result = {
+  effectiveSandbox: process.env.NEXT_PUBLIC_MIDTRANS_IS_SANDBOX === 'true',
+  canonicalClientMatchesLegacy: Boolean(process.env.MIDTRANS_CLIENT_KEY?.trim()) && process.env.MIDTRANS_CLIENT_KEY === process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY,
+  MIDTRANS_SERVER_KEY_presence: Boolean(process.env.MIDTRANS_SERVER_KEY?.trim()),
+  MIDTRANS_CLIENT_KEY_presence: Boolean(process.env.MIDTRANS_CLIENT_KEY?.trim()),
+  envWritePerformed: false,
+  networkRequestsPerformed: false
+};
+console.log(JSON.stringify(result));
+if (loaderError || !result.effectiveSandbox || !result.canonicalClientMatchesLegacy || !result.MIDTRANS_SERVER_KEY_presence || !result.MIDTRANS_CLIENT_KEY_presence) process.exitCode = 1;
+NODE
+OUTPUT (original)
+{"timestamp":"2026-10-09T05:02:14.242Z","resumeReadOnly":true,"NODE_ENV_is_development":true,"loaderError":false}
+{"file":".env","regularFile":true,"symlink":false,"ignored":true}
+{"variable":"MIDTRANS_SERVER_KEY","inheritedPresence":false,"effectivePresence":true,"source":".env","noDuplicateAssignments":true}
+{"variable":"MIDTRANS_CLIENT_KEY","inheritedPresence":false,"effectivePresence":true,"source":".env","noDuplicateAssignments":true}
+{"variable":"NEXT_PUBLIC_MIDTRANS_CLIENT_KEY","inheritedPresence":false,"effectivePresence":true,"source":".env","noDuplicateAssignments":true}
+{"variable":"NEXT_PUBLIC_MIDTRANS_IS_SANDBOX","inheritedPresence":false,"effectivePresence":true,"source":".env","noDuplicateAssignments":true}
+{"variable":"MIDTRANS_IS_PRODUCTION","inheritedPresence":false,"effectivePresence":true,"source":".env","noDuplicateAssignments":true}
+{"effectiveSandbox":true,"canonicalClientMatchesLegacy":true,"MIDTRANS_SERVER_KEY_presence":true,"MIDTRANS_CLIENT_KEY_presence":true,"envWritePerformed":false,"networkRequestsPerformed":false}
+EXIT_CODE=0
+
+CHECKPOINT 2 INTERNAL REVIEW
+APPROVE to proceed with five authorized application getters only. No Required blockers; key/account validity and browser script remain unchecked/N/A as described. Preserved original bytes and fresh-process checks in [10] accepted; read-only recovery accepted. No repeated configuration write.
+
+[11] COMMAND
+node - <<'NODE'
+const main = '/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox';
+let stage = 'load_env';
+let networkAttempts = 0;
+let suppressedImportLogs = 0;
+const originalConsole = {...console};
+const blockNetwork = () => { networkAttempts++; throw new Error('network_disabled_for_local_probe'); };
+globalThis.fetch = blockNetwork;
+for (const name of ['node:http', 'node:https']) {
+  const api = require(name);
+  api.request = blockNetwork;
+  api.get = blockNetwork;
+}
+const net = require('node:net');
+net.connect = blockNetwork;
+net.createConnection = blockNetwork;
+require('node:tls').connect = blockNetwork;
+try {
+  process.env.NODE_ENV = 'development';
+  process.env.TSX_DISABLE_CACHE = '1';
+  process.env.TSX_TSCONFIG_PATH = main + '/tsconfig.json';
+  process.chdir(main);
+  const {loadEnvConfig} = require(main + '/node_modules/@next/env');
+  let loaderError = false;
+  const loaded = loadEnvConfig(main, true, {info() {}, error() { loaderError = true; }});
+  if (loaderError) throw new Error('loader_failed');
+  stage = 'import_actual_helper';
+  for (const method of ['log', 'info', 'warn', 'error', 'debug']) console[method] = () => { suppressedImportLogs++; };
+  const {register} = require(main + '/node_modules/tsx/cjs/api');
+  const unregister = register();
+  const service = require(main + '/src/lib/midtrans-service.ts');
+  Object.assign(console, originalConsole);
+  stage = 'call_authorized_getters';
+  const baseUrl = service.getBaseUrl();
+  const snapBaseUrl = service.getSnapBaseUrl();
+  const result = {
+    timestamp: new Date().toISOString(),
+    mainCheckout: main,
+    envFiles: loaded.loadedEnvFiles.map(file => file.path),
+    NODE_ENV_is_development: process.env.NODE_ENV === 'development',
+    getBaseUrl: baseUrl,
+    getBaseUrlHost: new URL(baseUrl).hostname,
+    getSnapBaseUrl: snapBaseUrl,
+    getSnapBaseUrlHost: new URL(snapBaseUrl).hostname,
+    isSandbox: service.isSandbox(),
+    isMidtransConfigured: service.isMidtransConfigured(),
+    getClientKeyPresence: Boolean(service.getClientKey()?.trim()),
+    MIDTRANS_SERVER_KEY_presence: Boolean(process.env.MIDTRANS_SERVER_KEY?.trim()),
+    networkAttempts,
+    suppressedImportLogs,
+    providerAuthenticationChecked: false,
+    serverOrBrowserStarted: false,
+    transactionCreated: false
+  };
+  console.log(JSON.stringify(result));
+  unregister();
+  const passed = result.getBaseUrlHost === 'api.sandbox.midtrans.com' && result.getSnapBaseUrlHost === 'app.sandbox.midtrans.com' && result.isSandbox && result.isMidtransConfigured && result.getClientKeyPresence && result.MIDTRANS_SERVER_KEY_presence && networkAttempts === 0 && suppressedImportLogs === 0;
+  console.log(JSON.stringify({localHelperConfigurationProbePassed: passed}));
+  if (!passed) process.exitCode = 1;
+} catch {
+  Object.assign(console, originalConsole);
+  console.log(JSON.stringify({failure: true, stage, networkAttempts, suppressedImportLogs}));
+  process.exitCode = 1;
+}
+NODE
+OUTPUT (original)
+{"failure":true,"stage":"import_actual_helper","networkAttempts":0,"suppressedImportLogs":0}
+EXIT_CODE=1
+
+RUNNER DIAGNOSIS (no application getter executed during failed import)
+COMMAND
+node - <<'NODE'
+const {createRequire} = require('node:module');
+const main = '/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox';
+const requireFromMain = createRequire(main + '/package.json');
+let failureCode;
+try { require(main + '/node_modules/tsx/cjs/api'); }
+catch (error) { failureCode = error.code; }
+console.log(JSON.stringify({initialRunnerImportModuleNotFound: failureCode === 'MODULE_NOT_FOUND', resolvedInstalledTsxApi: requireFromMain.resolve('tsx/cjs/api')}));
+NODE
+OUTPUT (original)
+{"initialRunnerImportModuleNotFound":true,"resolvedInstalledTsxApi":"/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/tsx/dist/cjs/api/index.cjs"}
+EXIT_CODE=0
+
+[12] CORRECTED HELPER PROBE — package export resolved from main checkout
+COMMAND
+node - <<'NODE'
+const main = '/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox';
+let stage = 'load_env';
+let networkAttempts = 0;
+let suppressedImportLogs = 0;
+const originalConsole = {...console};
+const blockNetwork = () => { networkAttempts++; throw new Error('network_disabled_for_local_probe'); };
+globalThis.fetch = blockNetwork;
+for (const name of ['node:http', 'node:https']) {
+  const api = require(name);
+  api.request = blockNetwork;
+  api.get = blockNetwork;
+}
+const net = require('node:net');
+net.connect = blockNetwork;
+net.createConnection = blockNetwork;
+require('node:tls').connect = blockNetwork;
+try {
+  process.env.NODE_ENV = 'development';
+  process.env.TSX_DISABLE_CACHE = '1';
+  process.env.TSX_TSCONFIG_PATH = main + '/tsconfig.json';
+  process.chdir(main);
+  const {loadEnvConfig} = require(main + '/node_modules/@next/env');
+  let loaderError = false;
+  const loaded = loadEnvConfig(main, true, {info() {}, error() { loaderError = true; }});
+  if (loaderError) throw new Error('loader_failed');
+  stage = 'import_actual_helper';
+  for (const method of ['log', 'info', 'warn', 'error', 'debug']) console[method] = () => { suppressedImportLogs++; };
+  const {createRequire} = require('node:module');
+  const requireFromMain = createRequire(main + '/package.json');
+  const {register} = requireFromMain('tsx/cjs/api');
+  const unregister = register();
+  const service = require(main + '/src/lib/midtrans-service.ts');
+  Object.assign(console, originalConsole);
+  stage = 'call_authorized_getters';
+  const baseUrl = service.getBaseUrl();
+  const snapBaseUrl = service.getSnapBaseUrl();
+  const result = {
+    timestamp: new Date().toISOString(),
+    mainCheckout: main,
+    envFiles: loaded.loadedEnvFiles.map(file => file.path),
+    NODE_ENV_is_development: process.env.NODE_ENV === 'development',
+    getBaseUrl: baseUrl,
+    getBaseUrlHost: new URL(baseUrl).hostname,
+    getSnapBaseUrl: snapBaseUrl,
+    getSnapBaseUrlHost: new URL(snapBaseUrl).hostname,
+    isSandbox: service.isSandbox(),
+    isMidtransConfigured: service.isMidtransConfigured(),
+    getClientKeyPresence: Boolean(service.getClientKey()?.trim()),
+    MIDTRANS_SERVER_KEY_presence: Boolean(process.env.MIDTRANS_SERVER_KEY?.trim()),
+    networkAttempts,
+    suppressedImportLogs,
+    providerAuthenticationChecked: false,
+    serverOrBrowserStarted: false,
+    transactionCreated: false
+  };
+  console.log(JSON.stringify(result));
+  unregister();
+  const passed = result.getBaseUrlHost === 'api.sandbox.midtrans.com' && result.getSnapBaseUrlHost === 'app.sandbox.midtrans.com' && result.isSandbox && result.isMidtransConfigured && result.getClientKeyPresence && result.MIDTRANS_SERVER_KEY_presence && networkAttempts === 0 && suppressedImportLogs === 0;
+  console.log(JSON.stringify({localHelperConfigurationProbePassed: passed}));
+  if (!passed) process.exitCode = 1;
+} catch {
+  Object.assign(console, originalConsole);
+  console.log(JSON.stringify({failure: true, stage, networkAttempts, suppressedImportLogs}));
+  process.exitCode = 1;
+}
+NODE
+OUTPUT (original)
+{"timestamp":"2026-10-09T05:03:39.686Z","mainCheckout":"/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox","envFiles":[".env"],"NODE_ENV_is_development":true,"getBaseUrl":"https://api.sandbox.midtrans.com","getBaseUrlHost":"api.sandbox.midtrans.com","getSnapBaseUrl":"https://app.sandbox.midtrans.com","getSnapBaseUrlHost":"app.sandbox.midtrans.com","isSandbox":true,"isMidtransConfigured":true,"getClientKeyPresence":true,"MIDTRANS_SERVER_KEY_presence":true,"networkAttempts":1,"suppressedImportLogs":0,"providerAuthenticationChecked":false,"serverOrBrowserStarted":false,"transactionCreated":false}
+{"localHelperConfigurationProbePassed":false}
+EXIT_CODE=1
+
+RUNNER SOCKET DIAGNOSIS (all calls blocked, no external request sent)
+COMMAND
+node - <<'NODE'
+const main = '/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox';
+let stage = 'load_env';
+let networkAttempts = 0;
+let suppressedImportLogs = 0;
+const blockedCalls = [];
+const originalConsole = {...console};
+const blockNetwork = (api) => (...args) => {
+  networkAttempts++;
+  const socketPath = typeof args[0] === 'string' ? args[0] : args[0]?.path;
+  blockedCalls.push({
+    api,
+    stage,
+    localSocketPathHint: typeof socketPath === 'string' && socketPath.startsWith('/'),
+    stack: new Error('blocked_local_probe').stack.split('\n').slice(2, 8)
+  });
+  throw new Error('network_disabled_for_local_probe');
+};
+globalThis.fetch = blockNetwork('fetch');
+for (const name of ['node:http', 'node:https']) {
+  const api = require(name);
+  api.request = blockNetwork(name + '.request');
+  api.get = blockNetwork(name + '.get');
+}
+const net = require('node:net');
+net.connect = blockNetwork('net.connect');
+net.createConnection = blockNetwork('net.createConnection');
+require('node:tls').connect = blockNetwork('tls.connect');
+try {
+  process.env.NODE_ENV = 'development';
+  process.env.TSX_DISABLE_CACHE = '1';
+  process.env.TSX_TSCONFIG_PATH = main + '/tsconfig.json';
+  process.chdir(main);
+  const {loadEnvConfig} = require(main + '/node_modules/@next/env');
+  let loaderError = false;
+  const loaded = loadEnvConfig(main, true, {info() {}, error() { loaderError = true; }});
+  if (loaderError) throw new Error('loader_failed');
+  stage = 'import_actual_helper';
+  for (const method of ['log', 'info', 'warn', 'error', 'debug']) console[method] = () => { suppressedImportLogs++; };
+  const {createRequire} = require('node:module');
+  const requireFromMain = createRequire(main + '/package.json');
+  const {register} = requireFromMain('tsx/cjs/api');
+  const unregister = register();
+  const service = require(main + '/src/lib/midtrans-service.ts');
+  Object.assign(console, originalConsole);
+  stage = 'call_authorized_getters';
+  const baseUrl = service.getBaseUrl();
+  const snapBaseUrl = service.getSnapBaseUrl();
+  const result = {
+    timestamp: new Date().toISOString(),
+    mainCheckout: main,
+    envFiles: loaded.loadedEnvFiles.map(file => file.path),
+    NODE_ENV_is_development: process.env.NODE_ENV === 'development',
+    getBaseUrl: baseUrl,
+    getBaseUrlHost: new URL(baseUrl).hostname,
+    getSnapBaseUrl: snapBaseUrl,
+    getSnapBaseUrlHost: new URL(snapBaseUrl).hostname,
+    isSandbox: service.isSandbox(),
+    isMidtransConfigured: service.isMidtransConfigured(),
+    getClientKeyPresence: Boolean(service.getClientKey()?.trim()),
+    MIDTRANS_SERVER_KEY_presence: Boolean(process.env.MIDTRANS_SERVER_KEY?.trim()),
+    networkAttempts,
+    blockedCalls,
+    suppressedImportLogs,
+    providerAuthenticationChecked: false,
+    serverOrBrowserStarted: false,
+    transactionCreated: false
+  };
+  console.log(JSON.stringify(result));
+  unregister();
+  const passed = result.getBaseUrlHost === 'api.sandbox.midtrans.com' && result.getSnapBaseUrlHost === 'app.sandbox.midtrans.com' && result.isSandbox && result.isMidtransConfigured && result.getClientKeyPresence && result.MIDTRANS_SERVER_KEY_presence && networkAttempts === 0 && suppressedImportLogs === 0;
+  console.log(JSON.stringify({localHelperConfigurationProbePassed: passed}));
+  if (!passed) process.exitCode = 1;
+} catch {
+  Object.assign(console, originalConsole);
+  console.log(JSON.stringify({failure: true, stage, networkAttempts, suppressedImportLogs}));
+  process.exitCode = 1;
+}
+NODE
+OUTPUT (original)
+{"timestamp":"2026-10-09T05:04:13.784Z","mainCheckout":"/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox","envFiles":[".env"],"NODE_ENV_is_development":true,"getBaseUrl":"https://api.sandbox.midtrans.com","getBaseUrlHost":"api.sandbox.midtrans.com","getSnapBaseUrl":"https://app.sandbox.midtrans.com","getSnapBaseUrlHost":"app.sandbox.midtrans.com","isSandbox":true,"isMidtransConfigured":true,"getClientKeyPresence":true,"MIDTRANS_SERVER_KEY_presence":true,"networkAttempts":1,"blockedCalls":[{"api":"net.createConnection","stage":"import_actual_helper","localSocketPathHint":true,"stack":["    at /home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/tsx/dist/client-D3mGB526.cjs:1:240","    at new Promise (<anonymous>)","    at connectToServer (/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/tsx/dist/client-D3mGB526.cjs:1:184)","    at Object.<anonymous> (/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/tsx/dist/client-D3mGB526.cjs:1:497)","    at Module._compile (node:internal/modules/cjs/loader:1521:14)","    at Module._extensions..js (node:internal/modules/cjs/loader:1623:10)"]}],"suppressedImportLogs":0,"providerAuthenticationChecked":false,"serverOrBrowserStarted":false,"transactionCreated":false}
+{"localHelperConfigurationProbePassed":false}
+EXIT_CODE=1
+
+TSX RUNNER IPC SOURCE (installed package)
+COMMAND
+cat /home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/tsx/dist/client-D3mGB526.cjs /home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/tsx/dist/get-pipe-path-D4YM6rQt.cjs
+OUTPUT (original)
+"use strict";var u=Object.defineProperty;var t=(e,n)=>u(e,"name",{value:n,configurable:!0});var g=require("node:net"),p=require("./get-pipe-path-D4YM6rQt.cjs");let r=[];const P=t(()=>new Promise(e=>{const n=p.getPipePath(process.ppid),o=g.createConnection(n,()=>{e(t(a=>{const c=Buffer.from(JSON.stringify(a)),i=Buffer.alloc(4);i.writeInt32BE(c.length,0),o.write(Buffer.concat([i,c]))},"sendToParent"))});o.on("error",()=>{e()}),o.unref()}),"connectToServer"),s={send:t(e=>{r.push(e)},"send")},f=P();f.then(e=>{if(e)for(const n of r)e(n);r=[],s.send=e},()=>{r=[],s.send=void 0}),exports.connectingToServer=f,exports.parent=s;
+"use strict";var u=Object.defineProperty;var t=(r,e)=>u(r,"name",{value:e,configurable:!0});var d=require("module"),n=require("node:path"),o=require("./temporary-directory-B83uKxJF.cjs"),s=typeof document<"u"?document.currentScript:null,p=require;const i=process.platform==="win32",c=t(r=>{const e=n.join(o.tmpdir,`${r}.pipe`);return i?`\\\\?\\pipe\\${e}`:e},"getPipePath");exports.getPipePath=c,exports.isWindows=i,exports.require=p;
+EXIT_CODE=0
+
+[13] FINAL CONFIGURATION HELPER PROBE — both external network and IPC remain blocked
+COMMAND
+node - <<'NODE'
+const main = '/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox';
+let stage = 'load_env';
+let externalNetworkAttempts = 0;
+let blockedRunnerIpcAttempts = 0;
+const expectedRunnerIpcPath = require(main + '/node_modules/tsx/dist/get-pipe-path-D4YM6rQt.cjs').getPipePath(process.ppid);
+let suppressedImportLogs = 0;
+const blockedCalls = [];
+const originalConsole = {...console};
+const blockNetwork = (api) => (...args) => {
+  const socketPath = typeof args[0] === 'string' ? args[0] : args[0]?.path;
+  const isRunnerIpc = api === 'net.createConnection' && socketPath === expectedRunnerIpcPath;
+  if (isRunnerIpc) blockedRunnerIpcAttempts++; else externalNetworkAttempts++;
+  blockedCalls.push({
+    api,
+    stage,
+    isRunnerIpc,
+    stack: new Error('blocked_local_probe').stack.split('\n').slice(2, 8)
+  });
+  throw new Error('network_disabled_for_local_probe');
+};
+globalThis.fetch = blockNetwork('fetch');
+for (const name of ['node:http', 'node:https']) {
+  const api = require(name);
+  api.request = blockNetwork(name + '.request');
+  api.get = blockNetwork(name + '.get');
+}
+const net = require('node:net');
+net.connect = blockNetwork('net.connect');
+net.createConnection = blockNetwork('net.createConnection');
+require('node:tls').connect = blockNetwork('tls.connect');
+try {
+  process.env.NODE_ENV = 'development';
+  process.env.TSX_DISABLE_CACHE = '1';
+  process.env.TSX_TSCONFIG_PATH = main + '/tsconfig.json';
+  process.chdir(main);
+  const {loadEnvConfig} = require(main + '/node_modules/@next/env');
+  let loaderError = false;
+  const loaded = loadEnvConfig(main, true, {info() {}, error() { loaderError = true; }});
+  if (loaderError) throw new Error('loader_failed');
+  stage = 'import_actual_helper';
+  for (const method of ['log', 'info', 'warn', 'error', 'debug']) console[method] = () => { suppressedImportLogs++; };
+  const {createRequire} = require('node:module');
+  const requireFromMain = createRequire(main + '/package.json');
+  const {register} = requireFromMain('tsx/cjs/api');
+  const unregister = register();
+  const service = require(main + '/src/lib/midtrans-service.ts');
+  Object.assign(console, originalConsole);
+  stage = 'call_authorized_getters';
+  const baseUrl = service.getBaseUrl();
+  const snapBaseUrl = service.getSnapBaseUrl();
+  const result = {
+    timestamp: new Date().toISOString(),
+    mainCheckout: main,
+    envFiles: loaded.loadedEnvFiles.map(file => file.path),
+    NODE_ENV_is_development: process.env.NODE_ENV === 'development',
+    getBaseUrl: baseUrl,
+    getBaseUrlHost: new URL(baseUrl).hostname,
+    getSnapBaseUrl: snapBaseUrl,
+    getSnapBaseUrlHost: new URL(snapBaseUrl).hostname,
+    isSandbox: service.isSandbox(),
+    isMidtransConfigured: service.isMidtransConfigured(),
+    getClientKeyPresence: Boolean(service.getClientKey()?.trim()),
+    MIDTRANS_SERVER_KEY_presence: Boolean(process.env.MIDTRANS_SERVER_KEY?.trim()),
+    externalNetworkAttempts,
+    blockedRunnerIpcAttempts,
+    networkCallsExecuted: false,
+    blockedCalls,
+    suppressedImportLogs,
+    providerAuthenticationChecked: false,
+    serverOrBrowserStarted: false,
+    transactionCreated: false
+  };
+  console.log(JSON.stringify(result));
+  unregister();
+  const passed = result.getBaseUrlHost === 'api.sandbox.midtrans.com' && result.getSnapBaseUrlHost === 'app.sandbox.midtrans.com' && result.isSandbox && result.isMidtransConfigured && result.getClientKeyPresence && result.MIDTRANS_SERVER_KEY_presence && externalNetworkAttempts === 0 && suppressedImportLogs === 0;
+  console.log(JSON.stringify({localHelperConfigurationProbePassed: passed}));
+  if (!passed) process.exitCode = 1;
+} catch {
+  Object.assign(console, originalConsole);
+  console.log(JSON.stringify({failure: true, stage, externalNetworkAttempts, blockedRunnerIpcAttempts, suppressedImportLogs}));
+  process.exitCode = 1;
+}
+NODE
+OUTPUT (original)
+{"timestamp":"2026-10-09T05:05:26.542Z","mainCheckout":"/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox","envFiles":[".env"],"NODE_ENV_is_development":true,"getBaseUrl":"https://api.sandbox.midtrans.com","getBaseUrlHost":"api.sandbox.midtrans.com","getSnapBaseUrl":"https://app.sandbox.midtrans.com","getSnapBaseUrlHost":"app.sandbox.midtrans.com","isSandbox":true,"isMidtransConfigured":true,"getClientKeyPresence":true,"MIDTRANS_SERVER_KEY_presence":true,"externalNetworkAttempts":0,"blockedRunnerIpcAttempts":1,"networkCallsExecuted":false,"blockedCalls":[{"api":"net.createConnection","stage":"import_actual_helper","isRunnerIpc":true,"stack":["    at /home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/tsx/dist/client-D3mGB526.cjs:1:240","    at new Promise (<anonymous>)","    at connectToServer (/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/tsx/dist/client-D3mGB526.cjs:1:184)","    at Object.<anonymous> (/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/tsx/dist/client-D3mGB526.cjs:1:497)","    at Module._compile (node:internal/modules/cjs/loader:1521:14)","    at Module._extensions..js (node:internal/modules/cjs/loader:1623:10)"]}],"suppressedImportLogs":0,"providerAuthenticationChecked":false,"serverOrBrowserStarted":false,"transactionCreated":false}
+{"localHelperConfigurationProbePassed":true}
+EXIT_CODE=0
+
+STOP FINAL: local helper configuration only. No provider authentication or payment flow verified.
+
+[14] FINAL ARTIFACT SAFETY AND GIT SCOPE CHECK
+COMMAND
+node - <<'NODE'
+const fs = require('node:fs');
+const path = require('node:path');
+const {execFileSync} = require('node:child_process');
+const main = '/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox';
+process.env.NODE_ENV = 'development';
+const {loadEnvConfig} = require(main + '/node_modules/@next/env');
+let loaderError = false;
+loadEnvConfig(main, true, {info() {}, error() { loaderError = true; }});
+const files = ['tasks/report-task-202-2026-10-09.md', 'tasks/evidence-task-202-2026-10-09.txt'];
+const evidence = fs.readFileSync(files[1], 'utf8');
+const oldMainStatus = evidence.split('[2] COMMAND\n')[1].split('OUTPUT (original)\n')[1].split('EXIT_CODE=')[0];
+const currentMainStatus = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: main}).toString() + execFileSync('git', ['status', '--short'], {cwd: main}).toString();
+const secretValues = Object.entries(process.env).filter(([name, value]) => /SECRET|PASSWORD|TOKEN|(?:^|_)KEY$|^(DATABASE_URL|DIRECT_URL)$/.test(name) && typeof value === 'string' && value.trim().length > 0).map(([, value]) => value);
+const noConfiguredCredentialValuesInArtifacts = files.every(file => {
+  const content = fs.readFileSync(file, 'utf8');
+  return secretValues.every(value => !content.includes(value));
+});
+const worktreeTrackedChangeAbsent = execFileSync('git', ['diff', 'HEAD', '--name-only']).length === 0;
+const untracked = execFileSync('git', ['ls-files', '--others', '--exclude-standard', '-z']).toString().split('\0').filter(Boolean);
+const onlyTicketArtifactsUntracked = untracked.length === files.length && untracked.every(file => files.includes(file));
+const result = {
+  timestamp: new Date().toISOString(),
+  loaderError,
+  noConfiguredCredentialValuesInArtifacts,
+  mainGitShaAndStatusMatchesOriginalPreflight: oldMainStatus === currentMainStatus,
+  worktreeTrackedChangeAbsent,
+  onlyTicketArtifactsUntracked
+};
+console.log(JSON.stringify(result));
+if (loaderError || !noConfiguredCredentialValuesInArtifacts || !result.mainGitShaAndStatusMatchesOriginalPreflight || !worktreeTrackedChangeAbsent || !onlyTicketArtifactsUntracked) process.exitCode = 1;
+NODE
+OUTPUT (original)
+{"timestamp":"2026-10-09T05:07:10.105Z","loaderError":false,"noConfiguredCredentialValuesInArtifacts":true,"mainGitShaAndStatusMatchesOriginalPreflight":true,"worktreeTrackedChangeAbsent":true,"onlyTicketArtifactsUntracked":true}
+EXIT_CODE=0
+
+FINAL INTERNAL REVIEW
+Read-only reviewer: APPROVE evidence ready for owner review; no Required blocker.
+Actual helper output [13] exit 0, IPC classification with socket still blocked, artifact safety [14], and main-vs-worktree distinction accepted.
+Approval is limited to local helper configuration evidence. No merge, provider authentication, or transaction authorized.
+
+ARTIFACT WHITESPACE CHECK (before lossless transcript encoding)
+COMMAND
+git diff --cached --check
+OUTPUT (original, JSON-encoded for exact whitespace preservation)
+"tasks/evidence-task-202-2026-10-09.txt:70: trailing whitespace.\n+   113\t\ntasks/evidence-task-202-2026-10-09.txt:74: trailing whitespace.\n+   117\t\ntasks/evidence-task-202-2026-10-09.txt:78: trailing whitespace.\n+   121\t\ntasks/evidence-task-202-2026-10-09.txt:85: trailing whitespace.\n+   128\t\ntasks/evidence-task-202-2026-10-09.txt:99: trailing whitespace.\n+     9\t\ntasks/evidence-task-202-2026-10-09.txt:101: trailing whitespace.\n+    11\t\ntasks/evidence-task-202-2026-10-09.txt:107: trailing whitespace.\n+    17\t\ntasks/evidence-task-202-2026-10-09.txt:112: trailing whitespace.\n+    22\t\ntasks/evidence-task-202-2026-10-09.txt:123: trailing whitespace.\n+    33\t\ntasks/evidence-task-202-2026-10-09.txt:133: trailing whitespace.\n+    43\t\ntasks/evidence-task-202-2026-10-09.txt:145: trailing whitespace.\n+    55\t\ntasks/evidence-task-202-2026-10-09.txt:154: trailing whitespace.\n+    64\t\ntasks/evidence-task-202-2026-10-09.txt:160: trailing whitespace.\n+    70\t\ntasks/evidence-task-202-2026-10-09.txt:166: trailing whitespace.\n+    76\t\ntasks/evidence-task-202-2026-10-09.txt:170: trailing whitespace.\n+    80\t\ntasks/evidence-task-202-2026-10-09.txt:174: trailing whitespace.\n+    84\t\ntasks/evidence-task-202-2026-10-09.txt:187: trailing whitespace.\n+    97\t\ntasks/evidence-task-202-2026-10-09.txt:902: new blank line at EOF.\n"
+EXIT_CODE=2
+
+Source excerpts from nl retain their original stdout as JSON strings; decode JSON to recover tabs/newlines exactly.

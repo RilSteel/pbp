@@ -1,0 +1,238 @@
+{
+  "runId": "cd3cf56c-8dc8-4216-bda2-dadbc10b31f0",
+  "workspace": "2df3d13a-bf44-4eb2-a4d6-dab1fd398112",
+  "trigger": "agent",
+  "status": "failed",
+  "jobs": [
+    {
+      "flowPath": "e2e/profile-address-ready.yaml",
+      "flowName": "profile-address-ready",
+      "status": "failed",
+      "steps": [
+        {
+          "index": 0,
+          "label": "launchApp",
+          "sourceLine": 6,
+          "status": "success",
+          "workedMs": 298
+        },
+        {
+          "index": 1,
+          "label": "tapOn css=\"#submitButton\"",
+          "sourceLine": 7,
+          "status": "success",
+          "workedMs": 12
+        },
+        {
+          "index": 2,
+          "label": "openLink \"http://localhost:3100/login?callbackUrl=/profile\"",
+          "sourceLine": 8,
+          "status": "success",
+          "workedMs": 4924
+        },
+        {
+          "index": 3,
+          "label": "assertVisible \"Masuk ke akun kamu\"",
+          "sourceLine": 9,
+          "status": "success",
+          "workedMs": 5
+        },
+        {
+          "index": 4,
+          "label": "takeScreenshot \"task179-login-bersih.png\"",
+          "sourceLine": 10,
+          "status": "success",
+          "workedMs": 43,
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/cd3cf56c-8dc8-4216-bda2-dadbc10b31f0/profile-address-ready/task179-login-bersih-png.png"
+        },
+        {
+          "index": 5,
+          "label": "tapOn css=\"#login-email\"",
+          "sourceLine": 11,
+          "status": "success",
+          "workedMs": 43
+        },
+        {
+          "index": 6,
+          "label": "inputText \"task179-profile-ready@example.test\"",
+          "sourceLine": 12,
+          "status": "success",
+          "workedMs": 11
+        },
+        {
+          "index": 7,
+          "label": "assertVisible css=\"#login-email:valid\"",
+          "sourceLine": 13,
+          "status": "success",
+          "workedMs": 10
+        },
+        {
+          "index": 8,
+          "label": "tapOn css=\"#login-password\"",
+          "sourceLine": 14,
+          "status": "success",
+          "workedMs": 28
+        },
+        {
+          "index": 9,
+          "label": "inputText \"Task179ProfileReady!2026\"",
+          "sourceLine": 15,
+          "status": "success",
+          "workedMs": 2
+        },
+        {
+          "index": 10,
+          "label": "assertVisible css=\"#login-password:valid\"",
+          "sourceLine": 16,
+          "status": "success",
+          "workedMs": 2
+        },
+        {
+          "index": 11,
+          "label": "tapOn \"Masuk dengan Email\"",
+          "sourceLine": 17,
+          "status": "success",
+          "workedMs": 10
+        },
+        {
+          "index": 12,
+          "label": "assertVisible \"Profil Kamu\"",
+          "sourceLine": 18,
+          "status": "failed",
+          "workedMs": 17002,
+          "error": {
+            "kind": "not-found",
+            "message": "no element matched within 17000ms",
+            "sourceLine": 18,
+            "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/cd3cf56c-8dc8-4216-bda2-dadbc10b31f0/profile-address-ready/step-12-fail.png",
+            "consoleTail": [
+              "log: [Fast Refresh] rebuilding",
+              "log: [Fast Refresh] rebuilding",
+              "log: [Fast Refresh] rebuilding",
+              "log: [Fast Refresh] rebuilding",
+              "log: [Fast Refresh] done in 2014ms",
+              "log: [Fast Refresh] done in 2014ms",
+              "log: [Fast Refresh] rebuilding",
+              "log: [Fast Refresh] rebuilding",
+              "log: [Fast Refresh] done in 378ms",
+              "log: [Fast Refresh] done in 378ms",
+              "warning: The resource http://localhost:3100/fhreiz_fragrance_icon_light.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "warning: The resource http://localhost:3100/_next/static/media/e18f83c737786aa7-s.p.woff2?v=1791527569030 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "warning: The resource http://localhost:3100/fhreiz_fragrance_icon_dark.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "warning: The resource http://localhost:3100/_next/static/media/7b89a4fd5e90ede0-s.p.woff2?v=1791527569030 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "warning: The resource http://localhost:3100/_next/static/media/13971731025ec697-s.p.woff2?v=1791527569030 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "warning: The resource http://localhost:3100/fhreiz_fragrance_icon_light.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "warning: The resource http://localhost:3100/_next/static/media/7b89a4fd5e90ede0-s.p.woff2?v=1791527757211 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "warning: The resource http://localhost:3100/_next/static/media/13971731025ec697-s.p.woff2?v=1791527757211 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "warning: The resource http://localhost:3100/fhreiz_fragrance_icon_dark.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "warning: The resource http://localhost:3100/_next/static/media/e18f83c737786aa7-s.p.woff2?v=1791527757211 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "log: [Fast Refresh] done in 1439ms",
+              "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+              "log: [HMR] connected",
+              "exception: Uncaught",
+              "error: %o\n\n%s Error: A Cloudinary Cloud name is required, please make sure NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME is set and configured in your environment.\n    at w (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next-cloudinary/dist/index.mjs:22:1194)\n    at Ve (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next-cloudinary/dist/index.mjs:22:6995)\n    at Object.react_stack_bottom_frame (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:28361:20)\n    at renderWithHooks (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:7988:22)\n    at updateFunctionComponent (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10513:19)\n    at beginWork (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:12149:18)\n    at runWithFiberInDEV (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:1028:30)\n    at performUnitOfWork (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19066:22)\n    at workLoopSync (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18894:41)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18875:11)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:17977:35)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:20555:7)\n    at MessagePort.performWorkUntilDeadline (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/scheduler/cjs/scheduler.development.js:45:48) The above error occurred in the <Ve> component. It was handled by the <ErrorBoundaryHandler> error boundary.",
+              "error: Error: A Cloudinary Cloud name is required, please make sure NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME is set and configured in your environment.\n    at w (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next-cloudinary/dist/index.mjs:22:1194)\n    at Ve (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next-cloudinary/dist/index.mjs:22:6995)\n    at Object.react_stack_bottom_frame (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:28361:20)\n    at renderWithHooks (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:7988:22)\n    at updateFunctionComponent (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10513:19)\n    at beginWork (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:12149:18)\n    at runWithFiberInDEV (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:1028:30)\n    at performUnitOfWork (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19066:22)\n    at workLoopSync (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18894:41)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18875:11)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:17977:35)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:20555:7)\n    at MessagePort.performWorkUntilDeadline (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/scheduler/cjs/scheduler.development.js:45:48)",
+              "error: Error: A Cloudinary Cloud name is required, please make sure NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME is set and configured in your environment.\n    at w (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next-cloudinary/dist/index.mjs:22:1194)\n    at Ve (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next-cloudinary/dist/index.mjs:22:6995)\n    at Object.react_stack_bottom_frame (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:28361:20)\n    at renderWithHooks (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:7988:22)\n    at updateFunctionComponent (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10513:19)\n    at beginWork (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:12149:18)\n    at runWithFiberInDEV (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:1028:30)\n    at performUnitOfWork (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19066:22)\n    at workLoopSync (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18894:41)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18875:11)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:17977:35)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:20555:7)\n    at MessagePort.performWorkUntilDeadline (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/scheduler/cjs/scheduler.development.js:45:48)",
+              "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+              "log: [HMR] connected",
+              "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+              "log: [HMR] connected",
+              "error: %o\n\n%s Error: A Cloudinary Cloud name is required, please make sure NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME is set and configured in your environment.\n    at w (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next-cloudinary/dist/index.mjs:22:1194)\n    at Ve (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next-cloudinary/dist/index.mjs:22:6995)\n    at Object.react_stack_bottom_frame (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:28361:20)\n    at renderWithHooks (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:7988:22)\n    at updateFunctionComponent (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10513:19)\n    at beginWork (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:12149:18)\n    at runWithFiberInDEV (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:1028:30)\n    at performUnitOfWork (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19066:22)\n    at workLoopSync (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18894:41)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18875:11)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:17977:35)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:20555:7)\n    at MessagePort.performWorkUntilDeadline (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/scheduler/cjs/scheduler.development.js:45:48) The above error occurred in the <Ve> component. It was handled by the <ErrorBoundaryHandler> error boundary.",
+              "error: Error: A Cloudinary Cloud name is required, please make sure NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME is set and configured in your environment.\n    at w (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next-cloudinary/dist/index.mjs:22:1194)\n    at Ve (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next-cloudinary/dist/index.mjs:22:6995)\n    at Object.react_stack_bottom_frame (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:28361:20)\n    at renderWithHooks (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:7988:22)\n    at updateFunctionComponent (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10513:19)\n    at beginWork (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:12149:18)\n    at runWithFiberInDEV (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:1028:30)\n    at performUnitOfWork (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19066:22)\n    at workLoopSync (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18894:41)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18875:11)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:17977:35)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:20555:7)\n    at MessagePort.performWorkUntilDeadline (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/scheduler/cjs/scheduler.development.js:45:48)",
+              "error: Error: A Cloudinary Cloud name is required, please make sure NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME is set and configured in your environment.\n    at w (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next-cloudinary/dist/index.mjs:22:1194)\n    at Ve (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next-cloudinary/dist/index.mjs:22:6995)\n    at Object.react_stack_bottom_frame (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:28361:20)\n    at renderWithHooks (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:7988:22)\n    at updateFunctionComponent (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10513:19)\n    at beginWork (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:12149:18)\n    at runWithFiberInDEV (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:1028:30)\n    at performUnitOfWork (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19066:22)\n    at workLoopSync (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18894:41)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18875:11)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:17977:35)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:20555:7)\n    at MessagePort.performWorkUntilDeadline (webpack-internal:///(app-pages-browser)/../../home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/node_modules/next/dist/compiled/scheduler/cjs/scheduler.development.js:45:48)",
+              "warning: The resource http://localhost:3100/_next/static/media/13971731025ec697-s.p.woff2?v=1791527766817 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "warning: The resource http://localhost:3100/_next/static/media/e18f83c737786aa7-s.p.woff2?v=1791527766817 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "warning: The resource http://localhost:3100/_next/static/media/7b89a4fd5e90ede0-s.p.woff2?v=1791527766817 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "warning: The resource http://localhost:3100/_next/static/media/e18f83c737786aa7-s.p.woff2?v=1791527771568 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "warning: The resource http://localhost:3100/_next/static/media/13971731025ec697-s.p.woff2?v=1791527771568 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "warning: The resource http://localhost:3100/_next/static/media/7b89a4fd5e90ede0-s.p.woff2?v=1791527771568 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+            ],
+            "domExcerpt": "<body class=\"antialiased\"><div hidden=\"\"><!--$--><!--/$--></div><script nonce=\"\">((e, i, s, u, m, a, l, h)=>{\n    let d = document.documentElement, w = [\n        \"light\",\n        \"dark\"\n    ];\n    function p(n) {\n        (Array.isArray(e) ? e : [\n            e\n        ]).forEach((y)=>{\n            let k = y === \"class\", S = k && a ? m.map((f)=>a[f] || f) : m;\n            k ? (d.classList.remove(...S), d.classList.add(a && a[n] ? a[n] : n)) : d.setAttribute(y, n);\n        }), R(n);\n    }\n    function R(n) {\n        h && w.includes(n) && (d.style.colorScheme = n);\n    }\n    function c() {\n        return window.matchMedia(\"(prefers-color-scheme: dark)\").matches ? \"dark\" : \"light\";\n    }\n    if (u) p(u);\n    else try {\n        let n = localStorage.getItem(i) || s, y = l && n === \"system\" ? c() : n;\n        p(y);\n    } catch (n) {}\n})(\"class\",\"theme\",\"system\",null,[\"light\",\"dark\"],null,true,true)</script><!--$--><nav class=\"fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 md:px-12 py-3 md:py-5 bg-background/85 backdrop-blur-md border-b border-border\"><a class=\"no-underline block\" href=\"/\"><img src=\"/fhreiz_fragrance_logo_light.webp\" alt=\"Fhreiz Fragrance\" class=\"h-9 md:h-10 w-auto object-contain dark:hidden\"><img src=\"/fhreiz_fragrance_logo_dark.webp\" alt=\"Fhreiz Fragrance\" class=\"h-9 md:h-10 w-auto object-contain hidden dark:block\"></a><ul class=\"hidden md:flex gap-10 list-none items-center\"><li class=\"relative group\">          <a aria-haspopup=\"true\" class=\"text-xs font-medium tracking-widest uppercase text-text-muted no-underline hover:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 transition-colors duration-200\" href=\"/parfum\">Parfum</a><div class=\"absolute left-1/2 -translate-x-1/2 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-200 z-50\"><div class=\"bg-background border border-borde…"
+          },
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/cd3cf56c-8dc8-4216-bda2-dadbc10b31f0/profile-address-ready/step-12-fail.png"
+        },
+        {
+          "index": 13,
+          "label": "assertVisible css=\"#profile-email[value='task179-profile-ready@example.test']\"",
+          "sourceLine": 19,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 14,
+          "label": "assertVisible css=\"#profile-name[value='Fixture Profil 179']\"",
+          "sourceLine": 20,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 15,
+          "label": "assertVisible \"Rumah Fixture 179\"",
+          "sourceLine": 21,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 16,
+          "label": "assertVisible \"Utama\"",
+          "sourceLine": 22,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 17,
+          "label": "assertVisible \"Penerima Rumah 179 · 081234567179\"",
+          "sourceLine": 23,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 18,
+          "label": "assertVisible \"Kantor Fixture 179\"",
+          "sourceLine": 24,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 19,
+          "label": "assertVisible \"Penerima Kantor 179 · 081234567180\"",
+          "sourceLine": 25,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 20,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol > li:nth-…\"",
+          "sourceLine": 26,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 21,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol > li:nth-…\"",
+          "sourceLine": 27,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 22,
+          "label": "assertVisible css=\"section[aria-labelledby='address-book-heading'] ol > li:nth-…\"",
+          "sourceLine": 28,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 23,
+          "label": "takeScreenshot \"task179-profil-dua-alamat.png\"",
+          "sourceLine": 29,
+          "status": "skipped",
+          "workedMs": 0
+        }
+      ],
+      "startedMs": 1791527756421,
+      "endedMs": 1791527778886
+    }
+  ],
+  "startedMs": 1791527756407,
+  "endedMs": 1791527778887
+}

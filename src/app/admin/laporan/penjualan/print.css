@@ -1,0 +1,70 @@
+@media print {
+  @page {
+    margin: 10mm;
+  }
+
+  body:has(.sales-report-print-root) *:not(.sales-report-print-root):not(.sales-report-print-root *):not(:has(.sales-report-print-root)) {
+    display: none !important;
+  }
+
+  .admin-shell-header,
+  .admin-shell-drawer {
+    display: none !important;
+  }
+
+  body:has(.sales-report-print-root),
+  body:has(.sales-report-print-root) *:has(.sales-report-print-root) {
+    background: #fff !important;
+    color: #000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .sales-report-print-root {
+    max-width: none !important;
+    width: auto !important;
+  }
+
+  .sales-report-no-print {
+    display: none !important;
+  }
+
+  .sales-report-print-area,
+  .sales-report-print-area * {
+    background: #fff !important;
+    color: #000 !important;
+    border-color: #000 !important;
+    box-shadow: none !important;
+  }
+
+  .sales-report-print-area {
+    width: 100%;
+  }
+
+  .sales-report-print-area section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .sales-report-chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: #000 !important;
+  }
+
+  .sales-report-print-area thead {
+    display: table-header-group;
+  }
+
+  .sales-report-print-area tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .sales-report-print-area table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "runId": "6c1fc300-db0b-4ed3-bc27-5672b390a920",
+  "workspace": "2df3d13a-bf44-4eb2-a4d6-dab1fd398112",
+  "trigger": "agent",
+  "status": "failed",
+  "jobs": [
+    {
+      "flowPath": "e2e/profile-address-ready.yaml",
+      "flowName": "profile-address-ready",
+      "status": "failed",
+      "steps": [
+        {
+          "index": 0,
+          "label": "launchApp",
+          "sourceLine": 6,
+          "status": "success",
+          "workedMs": 2485
+        },
+        {
+          "index": 1,
+          "label": "tapOn css=\"#submitButton\"",
+          "sourceLine": 7,
+          "status": "success",
+          "workedMs": 11
+        },
+        {
+          "index": 2,
+          "label": "openLink \"http://localhost:3100/login?callbackUrl=/profile\"",
+          "sourceLine": 8,
+          "status": "success",
+          "workedMs": 1819
+        },
+        {
+          "index": 3,
+          "label": "assertVisible \"Masuk ke akun kamu\"",
+          "sourceLine": 9,
+          "status": "success",
+          "workedMs": 7
+        },
+        {
+          "index": 4,
+          "label": "takeScreenshot \"task179-login-bersih.png\"",
+          "sourceLine": 10,
+          "status": "success",
+          "workedMs": 73,
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/6c1fc300-db0b-4ed3-bc27-5672b390a920/profile-address-ready/task179-login-bersih-png.png"
+        },
+        {
+          "index": 5,
+          "label": "inputText \"task179-profile-ready@example.test\"",
+          "sourceLine": 11,
+          "status": "success",
+          "workedMs": 7
+        },
+        {
+          "index": 6,
+          "label": "assertVisible css=\"#login-email:valid\"",
+          "sourceLine": 12,
+          "status": "failed",
+          "workedMs": 17001,
+          "error": {
+            "kind": "not-found",
+            "message": "no element matched within 17000ms",
+            "sourceLine": 12,
+            "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/6c1fc300-db0b-4ed3-bc27-5672b390a920/profile-address-ready/step-6-fail.png",
+            "consoleTail": [
+              "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+              "verbose: [DOM] Input elements should have autocomplete attributes (suggested: \"current-password\"): (More info: https://goo.gl/9p2vKq) %o",
+              "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+              "log: [HMR] connected",
+              "log: [Fast Refresh] rebuilding",
+              "log: [Fast Refresh] done in 351ms",
+              "error: WebSocket connection to 'ws://localhost:3100/_next/hmr?id=ie5CJ27mjf9yOFNHes6gk' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED",
+              "error: WebSocket connection to 'ws://localhost:3100/_next/hmr?id=ie5CJ27mjf9yOFNHes6gk' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED",
+              "warning: The resource http://localhost:3100/fhreiz_fragrance_icon_dark.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "warning: The resource http://localhost:3100/fhreiz_fragrance_icon_light.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+              "error: WebSocket connection to 'ws://localhost:3100/_next/hmr?id=ie5CJ27mjf9yOFNHes6gk' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED",
+              "error: WebSocket connection to 'ws://localhost:3100/_next/hmr?id=ie5CJ27mjf9yOFNHes6gk' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED",
+              "error: WebSocket connection to 'ws://localhost:3100/_next/hmr?id=ie5CJ27mjf9yOFNHes6gk' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED",
+              "error: WebSocket connection to 'ws://localhost:3100/_next/hmr?id=ie5CJ27mjf9yOFNHes6gk' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED"
+            ],
+            "domExcerpt": "<body class=\"antialiased\"><div hidden=\"\"><!--$--><!--/$--></div><script nonce=\"\">((e, i, s, u, m, a, l, h)=>{\n    let d = document.documentElement, w = [\n        \"light\",\n        \"dark\"\n    ];\n    function p(n) {\n        (Array.isArray(e) ? e : [\n            e\n        ]).forEach((y)=>{\n            let k = y === \"class\", S = k && a ? m.map((f)=>a[f] || f) : m;\n            k ? (d.classList.remove(...S), d.classList.add(a && a[n] ? a[n] : n)) : d.setAttribute(y, n);\n        }), R(n);\n    }\n    function R(n) {\n        h && w.includes(n) && (d.style.colorScheme = n);\n    }\n    function c() {\n        return window.matchMedia(\"(prefers-color-scheme: dark)\").matches ? \"dark\" : \"light\";\n    }\n    if (u) p(u);\n    else try {\n        let n = localStorage.getItem(i) || s, y = l && n === \"system\" ? c() : n;\n        p(y);\n    } catch (n) {}\n})(\"class\",\"theme\",\"system\",null,[\"light\",\"dark\"],null,true,true)</script><!--$--><div class=\"min-h-screen flex items-center justify-center bg-surface px-6\"><div class=\"max-w-sm w-full\"><a class=\"no-underline block text-center mb-10\" href=\"/\"><img src=\"/fhreiz_fragrance_logo_light.webp\" alt=\"Fhreiz Fragrance\" class=\"h-12 w-auto object-contain mx-auto dark:hidden\"><img src=\"/fhreiz_fragrance_logo_dark.webp\" alt=\"Fhreiz Fragrance\" class=\"h-12 w-auto object-contain mx-auto hidden dark:block\"></a><div class=\"bg-background border border-border rounded-2xl px-8 py-10\"><h1 class=\"font-cormorant text-2xl font-light text-heading mb-2 text-center\">Masuk ke akun kamu</h1><p class=\"text-sm text-text-muted mb-8 text-center\">Buat nulis review, kasih vote, dan simpan koleksi favorit kamu.</p><form class=\"space-y-4\"><div><label for=\"login-email\" class=\"block text-xs uppercase tracking-wider text-text-muted mb-1\">Email</label><input id=\"login-email\" required=\"\" type=\"email\" class=\"w-full border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary\" value=\"\"></div><div><label for=\"login-password\" class=\"block text-xs uppercase track…"
+          },
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/6c1fc300-db0b-4ed3-bc27-5672b390a920/profile-address-ready/step-6-fail.png"
+        },
+        {
+          "index": 7,
+          "label": "inputText \"Task179ProfileReady!2026\"",
+          "sourceLine": 13,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 8,
+          "label": "assertVisible css=\"#login-password:valid\"",
+          "sourceLine": 14,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 9,
+          "label": "tapOn css=\"form button\"",
+          "sourceLine": 15,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 10,
+          "label": "assertVisible \"Profil Kamu\"",
+          "sourceLine": 16,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 11,
+          "label": "assertVisible css=\"#profile-email[value='task179-profile-ready@example.test']\"",
+          "sourceLine": 17,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 12,
+          "label": "assertVisible css=\"#profile-name[value='Fixture Profil 179']\"",
+          "sourceLine": 18,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 13,
+          "label": "assertVisible \"Rumah Fixture 179\"",
+          "sourceLine": 19,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 14,
+          "label": "assertVisible \"Utama\"",
+          "sourceLine": 20,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 15,
+          "label": "assertVisible \"Penerima Rumah 179 · 081234567179\"",
+          "sourceLine": 21,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 16,
+          "label": "assertVisible \"Kantor Fixture 179\"",
+          "sourceLine": 22,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 17,
+          "label": "assertVisible \"Penerima Kantor 179 · 081234567180\"",
+          "sourceLine": 23,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 18,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol > li:nth-…\"",
+          "sourceLine": 24,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 19,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol > li:nth-…\"",
+          "sourceLine": 25,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 20,
+          "label": "assertVisible css=\"section[aria-labelledby='address-book-heading'] ol > li:nth-…\"",
+          "sourceLine": 26,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 21,
+          "label": "takeScreenshot \"task179-profil-dua-alamat.png\"",
+          "sourceLine": 27,
+          "status": "skipped",
+          "workedMs": 0
+        }
+      ],
+      "startedMs": 1791527235105,
+      "endedMs": 1791527256586
+    }
+  ],
+  "startedMs": 1791527235100,
+  "endedMs": 1791527256586
+}

@@ -1,0 +1,481 @@
+{
+  "runId": "c217bda7-13b8-423d-b7a7-3797d54acb0a",
+  "workspace": "2df3d13a-bf44-4eb2-a4d6-dab1fd398112",
+  "trigger": "agent",
+  "workerId": "3545e2b9-bc72-4ff1-8a2a-b30509b6d7b6",
+  "status": "failed",
+  "jobs": [
+    {
+      "flowPath": "e2e/profile-address-ready.yaml",
+      "flowName": "profile-address-ready",
+      "status": "failed",
+      "steps": [
+        {
+          "index": 0,
+          "label": "launchApp",
+          "sourceLine": 6,
+          "status": "failed",
+          "workedMs": 77,
+          "error": {
+            "kind": "navigation-error",
+            "message": "navigate http://localhost:3100/api/auth/signout: net::ERR_CONNECTION_REFUSED",
+            "sourceLine": 6,
+            "consoleTail": [],
+            "domExcerpt": "<body class=\"neterror\" style=\"font-family: &quot;sans&quot;, Arial, sans-serif; font-size: 75%\">\n  <div id=\"content\"><!---->\n    <div id=\"main-frame-error\" class=\"interstitial-wrapper \">\n      <div id=\"main-content\">\n        <div class=\"icon icon-generic\"></div>\n        <div id=\"main-message\">\n          <h1>\n            <span>This site can’t be reached</span>\n          </h1>\n          <!--?lit$347383721$-->\n            <p><strong>localhost</strong> refused to connect.</p>\n          \n\n          <!--?lit$347383721$-->\n            <div id=\"suggestions-list\">\n              <p><!--?lit$347383721$-->Try:</p>\n              <ul class=\"\">\n                <!--?lit$347383721$--><!---->\n                  <li>Checking the connection</li>\n                <!----><!---->\n                  <li><a href=\"#buttons\" onclick=\"toggleHelpBox()\">Checking the proxy and the firewall</a></li>\n                <!---->\n              </ul>\n            </div>\n          \n\n          <div class=\"error-code\"><!--?lit$347383721$-->ERR_CONNECTION_REFUSED</div>\n\n          <!--?lit$347383721$-->\n        </div>\n      </div>\n      <div id=\"buttons\" class=\"nav-wrapper suggested-right\">\n        <div id=\"control-buttons\">\n          <!--?lit$347383721$-->\n            <button id=\"reload-button\" class=\"blue-button text-button\" data-url=\"http://localhost:3100/api/auth/signout\">\n              <!--?lit$347383721$-->Reload\n            </button>\n          \n          <!--?lit$347383721$-->\n        </div>\n        <!--?lit$347383721$-->\n          <button id=\"details-button\" class=\"secondary-button text-button\n              small-link \">\n            <!--?lit$347383721$-->Details\n          </button>\n        \n      </div>\n      <!--?lit$347383721$-->\n        <div id=\"details\">\n          <!--?lit$347383721$--><!---->\n            <div class=\"suggestions\">\n              <div class=\"suggestion-header\">Check your Internet connection</div>\n              <div class=\"suggestion-body\">Check any cables and reboot any routers, modems…"
+          }
+        },
+        {
+          "index": 1,
+          "label": "tapOn css=\"#submitButton\"",
+          "sourceLine": 7,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 2,
+          "label": "openLink \"http://localhost:3100/login?callbackUrl=/profile\"",
+          "sourceLine": 8,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 3,
+          "label": "assertVisible \"Masuk ke akun kamu\"",
+          "sourceLine": 9,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 4,
+          "label": "takeScreenshot \"task179-login-bersih.png\"",
+          "sourceLine": 10,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 5,
+          "label": "inputText \"task179-profile-ready@example.test\"",
+          "sourceLine": 11,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 6,
+          "label": "assertVisible css=\"#login-email:valid\"",
+          "sourceLine": 12,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 7,
+          "label": "inputText \"Task179ProfileReady!2026\"",
+          "sourceLine": 13,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 8,
+          "label": "assertVisible css=\"#login-password:valid\"",
+          "sourceLine": 14,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 9,
+          "label": "tapOn css=\"form button\"",
+          "sourceLine": 15,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 10,
+          "label": "assertVisible \"Profil Kamu\"",
+          "sourceLine": 16,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 11,
+          "label": "assertVisible css=\"#profile-email[value='task179-profile-ready@example.test']\"",
+          "sourceLine": 17,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 12,
+          "label": "assertVisible css=\"#profile-name[value='Fixture Profil 179']\"",
+          "sourceLine": 18,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 13,
+          "label": "assertVisible \"Rumah Fixture 179\"",
+          "sourceLine": 19,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 14,
+          "label": "assertVisible \"Utama\"",
+          "sourceLine": 20,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 15,
+          "label": "assertVisible \"Penerima Rumah 179 · 081234567179\"",
+          "sourceLine": 21,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 16,
+          "label": "assertVisible \"Kantor Fixture 179\"",
+          "sourceLine": 22,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 17,
+          "label": "assertVisible \"Penerima Kantor 179 · 081234567180\"",
+          "sourceLine": 23,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 18,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol > li:nth-…\"",
+          "sourceLine": 24,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 19,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol > li:nth-…\"",
+          "sourceLine": 25,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 20,
+          "label": "assertVisible css=\"section[aria-labelledby='address-book-heading'] ol > li:nth-…\"",
+          "sourceLine": 26,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 21,
+          "label": "takeScreenshot \"task179-profil-dua-alamat.png\"",
+          "sourceLine": 27,
+          "status": "skipped",
+          "workedMs": 0
+        }
+      ],
+      "startedMs": 1792999453266,
+      "endedMs": 1792999453461
+    },
+    {
+      "flowPath": "e2e/task200-detail-revision-mobile.yaml",
+      "flowName": "task200-detail-revision-mobile",
+      "status": "failed",
+      "steps": [
+        {
+          "index": 0,
+          "label": "launchApp",
+          "sourceLine": 5,
+          "status": "failed",
+          "workedMs": 19,
+          "error": {
+            "kind": "navigation-error",
+            "message": "navigate http://localhost:3200/parfum/9pm-100ml: net::ERR_CONNECTION_REFUSED",
+            "sourceLine": 5,
+            "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/c217bda7-13b8-423d-b7a7-3797d54acb0a/task200-detail-revision-mobile/step-0-fail.png",
+            "consoleTail": [],
+            "domExcerpt": "<body class=\"neterror\" style=\"font-family: &quot;sans&quot;, Arial, sans-serif; font-size: 75%\">\n  <div id=\"content\"><!---->\n    <div id=\"main-frame-error\" class=\"interstitial-wrapper \">\n      <div id=\"main-content\">\n        <div class=\"icon icon-generic\"></div>\n        <div id=\"main-message\">\n          <h1>\n            <span>This site can’t be reached</span>\n          </h1>\n          <!--?lit$601168543$-->\n            <p><strong>localhost</strong> refused to connect.</p>\n          \n\n          <!--?lit$601168543$-->\n            <div id=\"suggestions-list\">\n              <p><!--?lit$601168543$-->Try:</p>\n              <ul class=\"\">\n                <!--?lit$601168543$--><!---->\n                  <li>Checking the connection</li>\n                <!----><!---->\n                  <li><a href=\"#buttons\" onclick=\"toggleHelpBox()\">Checking the proxy and the firewall</a></li>\n                <!---->\n              </ul>\n            </div>\n          \n\n          <div class=\"error-code\"><!--?lit$601168543$-->ERR_CONNECTION_REFUSED</div>\n\n          <!--?lit$601168543$-->\n        </div>\n      </div>\n      <div id=\"buttons\" class=\"nav-wrapper suggested-right\">\n        <div id=\"control-buttons\">\n          <!--?lit$601168543$-->\n            <button id=\"reload-button\" class=\"blue-button text-button\" data-url=\"http://localhost:3200/parfum/9pm-100ml\">\n              <!--?lit$601168543$-->Reload\n            </button>\n          \n          <!--?lit$601168543$-->\n        </div>\n        <!--?lit$601168543$-->\n          <button id=\"details-button\" class=\"secondary-button text-button\n              small-link \">\n            <!--?lit$601168543$-->Details\n          </button>\n        \n      </div>\n      <!--?lit$601168543$-->\n        <div id=\"details\">\n          <!--?lit$601168543$--><!---->\n            <div class=\"suggestions\">\n              <div class=\"suggestion-header\">Check your Internet connection</div>\n              <div class=\"suggestion-body\">Check any cables and reboot any routers, modems…"
+          },
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/c217bda7-13b8-423d-b7a7-3797d54acb0a/task200-detail-revision-mobile/step-0-fail.png"
+        },
+        {
+          "index": 1,
+          "label": "assertNotVisible css=\"nav ul.hidden.md\\:flex\"",
+          "sourceLine": 6,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 2,
+          "label": "scrollUntilVisible css=\"main h1\"",
+          "sourceLine": 7,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 3,
+          "label": "assertVisible \"9PM 100ml\"",
+          "sourceLine": 8,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 4,
+          "label": "scrollUntilVisible css=\"#pdp-hero-cta\"",
+          "sourceLine": 9,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 5,
+          "label": "assertVisible \"+ Keranjang\"",
+          "sourceLine": 10,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 6,
+          "label": "assertVisible css=\"#pdp-hero-cta > button:nth-of-type(2)\"",
+          "sourceLine": 11,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 7,
+          "label": "assertNotVisible css=\"main a[href*='wa.me']\"",
+          "sourceLine": 12,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 8,
+          "label": "assertNotVisible \"Tanya via WhatsApp\"",
+          "sourceLine": 13,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 9,
+          "label": "waitForAnimationToEnd",
+          "sourceLine": 14,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 10,
+          "label": "takeScreenshot \"task200-mobile-cta.png\"",
+          "sourceLine": 15,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 11,
+          "label": "tapOn css=\"#pdp-hero-cta > button:nth-of-type(1)\"",
+          "sourceLine": 16,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 12,
+          "label": "assertVisible \"Silakan login terlebih dahulu\"",
+          "sourceLine": 17,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 13,
+          "label": "takeScreenshot \"task200-mobile-cart.png\"",
+          "sourceLine": 18,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 14,
+          "label": "tapOn css=\"[data-sonner-toast] button[data-close-button]\"",
+          "sourceLine": 19,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 15,
+          "label": "assertNotVisible css=\"[data-sonner-toast]\"",
+          "sourceLine": 20,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 16,
+          "label": "tapOn css=\"#pdp-hero-cta a[href='#review-composer']\"",
+          "sourceLine": 21,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 17,
+          "label": "scrollUntilVisible css=\"#review-composer\"",
+          "sourceLine": 22,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 18,
+          "label": "assertVisible \"Masuk dulu buat nulis review parfum ini.\"",
+          "sourceLine": 23,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 19,
+          "label": "assertVisible \"+ Keranjang\"",
+          "sourceLine": 24,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 20,
+          "label": "waitForAnimationToEnd",
+          "sourceLine": 25,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 21,
+          "label": "takeScreenshot \"task200-mobile-review-buybar.png\"",
+          "sourceLine": 26,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 22,
+          "label": "tapOn \"+ Keranjang\"",
+          "sourceLine": 27,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 23,
+          "label": "assertVisible \"Silakan login terlebih dahulu\"",
+          "sourceLine": 28,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 24,
+          "label": "takeScreenshot \"task200-mobile-buybar-cart.png\"",
+          "sourceLine": 29,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 25,
+          "label": "tapOn css=\"[data-sonner-toast] button[data-close-button]\"",
+          "sourceLine": 30,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 26,
+          "label": "assertNotVisible css=\"[data-sonner-toast]\"",
+          "sourceLine": 31,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 27,
+          "label": "tapOn \"Masuk dengan Google\"",
+          "sourceLine": 32,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 28,
+          "label": "assertVisible css=\"#login-email\"",
+          "sourceLine": 33,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 29,
+          "label": "assertVisible \"Masuk ke akun kamu\"",
+          "sourceLine": 34,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 30,
+          "label": "takeScreenshot \"task200-mobile-review-login.png\"",
+          "sourceLine": 35,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 31,
+          "label": "openLink \"http://localhost:3200/parfum/9pm-100ml\"",
+          "sourceLine": 36,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 32,
+          "label": "scrollUntilVisible css=\"main h1\"",
+          "sourceLine": 37,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 33,
+          "label": "assertVisible \"9PM 100ml\"",
+          "sourceLine": 38,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 34,
+          "label": "scrollUntilVisible css=\"#pdp-hero-cta\"",
+          "sourceLine": 39,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 35,
+          "label": "assertVisible css=\"#pdp-hero-cta > button:nth-of-type(2)\"",
+          "sourceLine": 40,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 36,
+          "label": "tapOn css=\"#pdp-hero-cta > button:nth-of-type(2)\"",
+          "sourceLine": 41,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 37,
+          "label": "assertVisible css=\"#login-email\"",
+          "sourceLine": 42,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 38,
+          "label": "assertVisible \"Masuk ke akun kamu\"",
+          "sourceLine": 43,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 39,
+          "label": "takeScreenshot \"task200-mobile-collection-login.png\"",
+          "sourceLine": 44,
+          "status": "skipped",
+          "workedMs": 0
+        }
+      ],
+      "startedMs": 1792999453463,
+      "endedMs": 1792999453723
+    }
+  ],
+  "startedMs": 1792999453266,
+  "endedMs": 1792999453724,
+  "tabOnEnd": "close",
+  "pageCommitted": false
+}

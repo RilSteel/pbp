@@ -1,0 +1,28 @@
+{
+  "inline": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"diagnostics\": [],\n  \"stepCount\": 36,\n  \"valid\": true\n}"
+      }
+    ],
+    "structuredContent": {
+      "diagnostics": [],
+      "stepCount": 36,
+      "valid": true
+    }
+  },
+  "onDisk": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"diagnostics\": [],\n  \"stepCount\": 36,\n  \"valid\": true\n}"
+      }
+    ],
+    "structuredContent": {
+      "diagnostics": [],
+      "stepCount": 36,
+      "valid": true
+    }
+  }
+}

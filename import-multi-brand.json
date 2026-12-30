@@ -1,0 +1,383 @@
+[
+  {
+    "name": "Aventus",
+    "brand": "Creed",
+    "gender": "PRIA",
+    "notes": {
+      "top": ["Bergamot", "Black Currant", "Apple", "Lemon", "Pink Pepper"],
+      "middle": ["Pineapple", "Patchouli", "Moroccan Jasmine"],
+      "base": ["Birch", "Musk", "Oak Moss", "Cedarwood", "Ambroxan"]
+    },
+    "accords": ["Fruity", "Woody", "Smoky", "Citrus", "Fresh Spicy"],
+    "description": "Woody-fruity dengan black currant, bergamot dan apple, diikuti pineapple serta patchouli, lalu birch, oakmoss, musk dan ambroxan.",
+    "concentration": "Eau de Parfum (EDP)"
+  },
+  {
+    "name": "Green Irish Tweed",
+    "brand": "Creed",
+    "gender": "PRIA",
+    "notes": {
+      "top": ["Iris", "Vervain"],
+      "middle": ["Violet Leaf"],
+      "base": ["Ambergris", "Sandalwood"]
+    },
+    "accords": ["Green", "Woody", "Fresh", "Aromatic", "Powdery"],
+    "description": "Woody-floral musk dengan iris dan vervain, violet leaf, lalu ambergris dan sandalwood.",
+    "concentration": "Eau de Parfum (EDP)"
+  },
+  {
+    "name": "Silver Mountain Water",
+    "brand": "Creed",
+    "gender": "UNISEX",
+    "notes": {
+      "top": ["Bergamot", "Mandarin Orange"],
+      "middle": ["Green Tea", "Black Currant"],
+      "base": ["Musk", "Petitgrain", "Sandalwood", "Galbanum"]
+    },
+    "accords": ["Citrus", "Green", "Fruity", "Musky", "Woody", "Aromatic"],
+    "description": "Aroma aromatik yang segar dengan bergamot dan mandarin, heart green tea dan black currant, kemudian musk, petitgrain, sandalwood dan galbanum.",
+    "concentration": "Eau de Parfum (EDP)"
+  },
+  {
+    "name": "Aventus for Her",
+    "brand": "Creed",
+    "gender": "WANITA",
+    "notes": {
+      "top": ["Green Apple", "Bergamot", "Lemon", "Patchouli", "Pink Pepper", "Violet"],
+      "middle": ["Musk", "Rose", "Sandalwood", "Styrax"],
+      "base": ["Black Currant", "Peach", "Amber", "Lilac", "Ylang-Ylang"]
+    },
+    "accords": ["Fruity", "Woody", "Rose", "Fresh", "Citrus"],
+    "description": "Fruity-fresh dengan green apple, citrus dan pink pepper, disusul musk, rose dan sandalwood serta dasar black currant, peach dan amber.",
+    "concentration": "Eau de Parfum (EDP)"
+  },
+  {
+    "name": "Himalaya",
+    "brand": "Creed",
+    "gender": "PRIA",
+    "notes": {
+      "top": ["Calabrian Bergamot", "Grapefruit", "Sicilian Lemon"],
+      "middle": ["Sandalwood"],
+      "base": ["Musk", "Ambergris", "Cedar"]
+    },
+    "accords": ["Citrus", "Woody", "Powdery", "Musky", "Amber"],
+    "description": "Citrus-woody yang dibuka bergamot, grapefruit dan lemon; sandalwood di tengah, musk, ambergris dan cedar di dasar.",
+    "concentration": "Eau de Parfum (EDP)"
+  },
+  {
+    "name": "Alpha",
+    "brand": "HMNS",
+    "gender": "UNISEX",
+    "notes": {
+      "top": ["Grass", "Citruses"],
+      "middle": ["Woodsy Notes", "Green Tea"],
+      "base": ["Cedar", "Vetiver"]
+    },
+    "accords": ["Woody", "Green", "Fresh", "Citrus", "Aromatic"],
+    "description": "Aroma green-aromatik dengan grass dan citrus, nuansa green tea serta woody notes, berakhir cedar dan vetiver."
+  },
+  {
+    "name": "Orgsm",
+    "brand": "HMNS",
+    "gender": "WANITA",
+    "notes": {
+      "top": ["Apple"],
+      "middle": ["Rose", "Peony", "Jasmine"],
+      "base": ["Vanilla Bean", "Amber"]
+    },
+    "accords": ["Vanilla", "Fresh", "Rose", "Amber", "Fruity", "Floral"],
+    "description": "Fruity-floral dengan apple, rose, peony dan jasmine, dilengkapi vanilla bean dan amber."
+  },
+  {
+    "name": "The Perfection",
+    "brand": "HMNS",
+    "gender": "UNISEX",
+    "notes": {
+      "top": ["Clove", "Nutmeg", "Bergamot", "Elemi Resin"],
+      "middle": ["Lavender", "Green Pear", "Lily-of-the-Valley", "Marigold"],
+      "base": ["Leather", "Musk", "Driftwood", "Sandalwood"]
+    },
+    "accords": ["Fresh Spicy", "Warm Spicy", "Aromatic", "Woody", "Leather", "Citrus"],
+    "description": "Aromatik fougere dengan clove, nutmeg dan bergamot; lavender, green pear serta lily-of-the-valley; ditutup leather, musk, driftwood dan sandalwood."
+  },
+  {
+    "name": "Farhampton",
+    "brand": "HMNS",
+    "gender": "UNISEX",
+    "notes": {
+      "top": ["Bergamot"],
+      "middle": ["Lavender", "Orange Blossom"],
+      "base": ["Labdanum", "Cedar", "Tonka Bean"]
+    },
+    "accords": ["Amber", "Lavender", "Aromatic", "Fresh Spicy", "Herbal"],
+    "description": "Aroma aromatic-fougere dengan bergamot dan buah matang di awal, lavender serta orange blossom di tengah, lalu labdanum, cedar dan tonka bean.",
+    "concentration": "Extrait de Parfum"
+  },
+  {
+    "name": "Essence of the Sun (EOS)",
+    "brand": "HMNS",
+    "gender": "WANITA",
+    "notes": {
+      "top": ["Bergamot", "Coriander", "Pink Pepper"],
+      "middle": ["Jasmine Sambac", "Turkish Rose", "Tiare Flower", "Solar Accord"],
+      "base": ["Vanilla", "Absolute Tonka Bean", "Ambrette", "Cedarwood"]
+    },
+    "accords": ["Vanilla", "White Floral", "Aromatic", "Powdery", "Soft Spicy", "Citrus"],
+    "description": "Oriental-floral dengan bergamot, coriander dan pink pepper di awal, jasmine sambac, turkish rose dan solar accord di tengah, lalu vanilla, tonka, ambrette dan cedarwood."
+  },
+  {
+    "name": "Imagination",
+    "brand": "Louis Vuitton",
+    "gender": "PRIA",
+    "notes": {
+      "top": ["Citron", "Calabrian Bergamot", "Sicilian Orange"],
+      "middle": ["Tunisian Neroli", "Nigerian Ginger", "Ceylon Cinnamon"],
+      "base": ["Chinese Black Tea", "Ambroxan", "Guaiac Wood", "Olibanum"]
+    },
+    "accords": ["Citrus", "Fresh Spicy", "Green", "Fresh", "Aromatic"],
+    "description": "Citrus aromatik: citron, bergamot dan orange berpadu dengan neroli, jahe, cinnamon, teh hitam dan woods.",
+    "concentration": "Eau de Parfum (EDP)"
+  },
+  {
+    "name": "Ombre Nomade",
+    "brand": "Louis Vuitton",
+    "gender": "UNISEX",
+    "notes": {
+      "top": ["Oud", "Raspberry"],
+      "middle": ["Rose", "Saffron", "Geranium"],
+      "base": ["Incense", "Benzoin"]
+    },
+    "accords": ["Amber", "Warm Spicy", "Oud", "Smoky", "Rose", "Leather", "Woody", "Fruity", "Balsamic", "Sweet"],
+    "description": "Profil woody-amber gelap dengan oud dan raspberry di awal, rose, saffron serta geranium di tengah, lalu incense dan benzoin.",
+    "concentration": "Eau de Parfum (EDP)"
+  },
+  {
+    "name": "L’Immensité",
+    "brand": "Louis Vuitton",
+    "gender": "PRIA",
+    "notes": {
+      "top": ["Grapefruit", "Ginger", "Bergamot"],
+      "middle": ["Water Notes", "Rosemary", "Sage", "Geranium"],
+      "base": ["Ambroxan", "Amber", "Labdanum"]
+    },
+    "accords": ["Fresh Spicy", "Citrus", "Aromatic", "Amber", "Fresh"],
+    "description": "Aroma citrus-aromatik dengan grapefruit, bergamot dan jahe, diikuti herbal dan water notes, lalu ambroxan, amber dan labdanum.",
+    "concentration": "Eau de Parfum (EDP)"
+  },
+  {
+    "name": "Afternoon Swim",
+    "brand": "Louis Vuitton",
+    "gender": "UNISEX",
+    "notes": {
+      "top": ["Mandarin Orange", "Sicilian Orange", "Bergamot"],
+      "middle": ["Aquatic Notes"],
+      "base": ["Ambergris", "Ginger"]
+    },
+    "accords": ["Citrus", "Fresh Spicy", "Sweet", "Aromatic", "Amber"],
+    "description": "Citrus yang menonjol dari mandarin, orange dan bergamot, dengan nuansa aquatic di tengah, lalu ambergris dan ginger sebagai dasar.",
+    "concentration": "Eau de Parfum (EDP)"
+  },
+  {
+    "name": "Pacific Chill",
+    "brand": "Louis Vuitton",
+    "gender": "UNISEX",
+    "notes": {
+      "top": ["Citron", "Orange", "Lemon", "Mint", "Black Currant", "Coriander"],
+      "middle": ["Apricot", "Basil", "Carrot Seeds", "May Rose"],
+      "base": ["Fig", "Dates", "Ambrette"]
+    },
+    "accords": ["Citrus", "Fruity", "Aromatic", "Fresh Spicy", "Green"],
+    "description": "Aroma fruity-aromatik dengan citrus dan mint di pembukaan, apricot serta basil di tengah, lalu fig, dates dan ambrette.",
+    "concentration": "Eau de Parfum (EDP)"
+  },
+  {
+    "name": "Sorrento",
+    "brand": "Mykonos",
+    "gender": "UNISEX",
+    "notes": {
+      "top": ["Grapefruit", "Ginger", "Bergamot", "Mandarin", "Magnolia"],
+      "middle": ["Grapefruit", "Ginger", "Watery Notes", "Powdery Notes", "Neroli"],
+      "base": ["Grapefruit", "Cedarwood", "Musk", "Amber", "Orris Root", "Patchouli"]
+    },
+    "accords": ["Citrus", "Fresh Spicy", "Powdery", "Woody", "Fresh"],
+    "description": "Citrus-floral dengan grapefruit, ginger, bergamot dan mandarin, diikuti watery notes serta neroli, lalu cedarwood, musk, amber dan patchouli."
+  },
+  {
+    "name": "Pink Beach",
+    "brand": "Mykonos",
+    "gender": "WANITA",
+    "notes": {
+      "top": ["Bergamot", "Raspberry", "Blood Orange", "Blackcurrant", "Rhubarb", "Lemon", "Red Currant"],
+      "middle": ["Orange Blossom", "Ylang-Ylang", "Jasmine", "Almond", "Coffee"],
+      "base": ["Sandalwood", "Caramel", "Amber", "Cedarwood", "Vanilla", "Musk", "Tonka"]
+    },
+    "accords": ["Citrus", "Fruity", "Sweet", "Woody", "Powdery", "White Floral"],
+    "description": "Profil fruity-floral-gourmand yang tercantum memadukan buah citrus dan berry, floral di tengah, lalu caramel, vanilla, woods, musk dan tonka."
+  },
+  {
+    "name": "Matcha Latte",
+    "brand": "Mykonos",
+    "gender": "UNISEX",
+    "notes": {
+      "top": ["Orange", "Bergamot", "Milk", "Grapefruit"],
+      "middle": ["Jasmine", "White Flowers", "Hazelnut", "Rose", "Coconut", "Praline"],
+      "base": ["Sandalwood", "Tonka", "Vanilla", "Musk", "Cedarwood", "Amber"]
+    },
+    "accords": ["White Floral", "Woody", "Citrus", "Vanilla", "Powdery", "Sweet"],
+    "description": "Gourmand creamy dengan citrus dan milk, floral serta hazelnut-praline-coconut, lalu sandalwood, tonka, vanilla, musk, cedarwood dan amber."
+  },
+  {
+    "name": "Moroccan Vanilla",
+    "brand": "Mykonos",
+    "gender": "UNISEX",
+    "notes": {
+      "top": ["Vanilla", "Coconut", "Caramel"],
+      "middle": ["Rose", "Jasmine", "Almond Blossom"],
+      "base": ["Musk", "Sandalwood", "Amber"]
+    },
+    "accords": ["Vanilla", "Powdery", "Rose", "Musky", "Sweet", "Woody"],
+    "description": "Vanilla gourmand dengan coconut dan caramel, floral rose-jasmine, serta dasar musk, sandalwood dan amber."
+  },
+  {
+    "name": "Cafe Drops",
+    "brand": "Mykonos",
+    "gender": "UNISEX",
+    "notes": {
+      "top": ["Coffee", "Orchid", "Jasmine"],
+      "middle": ["Milk", "Tonka Bean", "Vanilla", "Caramel"],
+      "base": ["Amber", "Patchouli", "Musk"]
+    },
+    "accords": ["Vanilla", "Sweet", "Amber", "Lactonic", "Caramel", "Warm Spicy"],
+    "description": "Gourmand bertema kopi dengan orchid dan jasmine, diikuti milk, tonka, vanilla dan caramel, lalu amber, patchouli dan musk."
+  },
+  {
+    "name": "Layton",
+    "brand": "Parfums de Marly",
+    "gender": "UNISEX",
+    "notes": {
+      "top": ["Apple", "Lavender", "Bergamot", "Mandarin Orange"],
+      "middle": ["Geranium", "Violet", "Jasmine"],
+      "base": ["Vanilla", "Cardamom", "Sandalwood", "Pepper", "Guaiac Wood", "Patchouli", "Ambermax", "Coumarin"]
+    },
+    "accords": ["Warm Spicy", "Fresh Spicy", "Woody", "Vanilla", "Aromatic", "Fruity"],
+    "description": "Aroma fruity-woody hangat: apel dan lavender bertemu geranium serta violet, dengan vanilla, cardamom dan woods pada dasarnya.",
+    "concentration": "Eau de Parfum (EDP)"
+  },
+  {
+    "name": "Delina",
+    "brand": "Parfums de Marly",
+    "gender": "WANITA",
+    "notes": {
+      "top": ["Litchi", "Rhubarb", "Bergamot", "Nutmeg", "Black Currant"],
+      "middle": ["Turkish Rose", "Peony", "Musk", "Petalia", "Vanilla"],
+      "base": ["Cashmeran", "Incense", "Cedar", "Haitian Vetiver", "Caramel"]
+    },
+    "accords": ["Rose", "Fruity", "Floral", "Fresh", "Musky"],
+    "description": "Floral berpusat pada Turkish rose dan peony dengan lychee, rhubarb, vanilla, musk serta woody notes.",
+    "concentration": "Eau de Parfum (EDP)"
+  },
+  {
+    "name": "Herod",
+    "brand": "Parfums de Marly",
+    "gender": "PRIA",
+    "notes": {
+      "top": ["Cinnamon", "Pepperwood"],
+      "middle": ["Tobacco Leaf", "Incense", "Osmanthus", "Labdanum"],
+      "base": ["Vanilla", "Iso E Super", "Musk", "Cedar", "Cypriol Oil", "Vetiver", "Amber"]
+    },
+    "accords": ["Tobacco", "Vanilla", "Warm Spicy", "Amber", "Cinnamon", "Sweet"],
+    "description": "Woody-spicy dengan cinnamon dan pepperwood, tobacco leaf serta incense, berakhir pada vanilla, cedar, musk dan amber.",
+    "concentration": "Eau de Parfum (EDP)"
+  },
+  {
+    "name": "Percival",
+    "brand": "Parfums de Marly",
+    "gender": "UNISEX",
+    "notes": {
+      "top": ["Lavender", "Mandarin Orange", "Bergamot", "Geranium", "Pink Pepper"],
+      "middle": ["Hedione", "Violet", "Jasmine", "Coriander", "Cinnamon", "Cardamom"],
+      "base": ["Ambroxan", "Amberwood", "Musk", "Balsam Fir", "Clearwood", "Tonka"]
+    },
+    "accords": ["Citrus", "Aromatic", "Woody", "Fresh Spicy", "Amber"],
+    "description": "Citrus-aromatik dengan lavender, mandarin, bergamot dan pink pepper; dasar ambroxan, amberwood, musk dan tonka.",
+    "concentration": "Eau de Parfum (EDP)"
+  },
+  {
+    "name": "Carlisle",
+    "brand": "Parfums de Marly",
+    "gender": "UNISEX",
+    "notes": {
+      "top": ["Nutmeg", "Green Apple", "Saffron"],
+      "middle": ["Tonka Bean", "Rose", "Osmanthus", "Davana"],
+      "base": ["Patchouli", "Vanilla", "Opoponax"]
+    },
+    "accords": ["Vanilla", "Patchouli", "Warm Spicy", "Fresh Spicy", "Balsamic", "Fruity"],
+    "description": "Floral-fruity yang bertemu spicy notes: nutmeg, green apple dan saffron; heart tonka, rose, osmanthus; dasar patchouli, vanilla dan opoponax.",
+    "concentration": "Eau de Parfum (EDP)"
+  },
+  {
+    "name": "Y Eau de Parfum",
+    "brand": "Yves Saint Laurent",
+    "gender": "PRIA",
+    "notes": {
+      "top": ["Apple", "Ginger", "Bergamot"],
+      "middle": ["Sage", "Juniper Berries", "Geranium"],
+      "base": ["Amberwood", "Tonka Bean", "Cedar", "Vetiver", "Olibanum"]
+    },
+    "accords": ["Aromatic", "Fresh Spicy", "Woody", "Citrus", "Amber"],
+    "description": "Aroma aromatik-fougere dengan pembukaan apel, jahe dan bergamot, lalu sage dan juniper di tengah; dasar kayu amber, tonka dan vetiver.",
+    "concentration": "Eau de Parfum (EDP)"
+  },
+  {
+    "name": "Libre Eau de Parfum",
+    "brand": "Yves Saint Laurent",
+    "gender": "WANITA",
+    "notes": {
+      "top": ["Lavender", "Mandarin Orange", "Black Currant", "Petitgrain"],
+      "middle": ["Lavender", "Orange Blossom", "Jasmine"],
+      "base": ["Madagascar Vanilla", "Musk", "Cedar", "Ambergris"]
+    },
+    "accords": ["Lavender", "Vanilla", "White Floral", "Citrus", "Aromatic"],
+    "description": "Kontras lavender aromatik dengan mandarin, black currant dan petitgrain di awal, lalu lavender, orange blossom dan jasmine; drydown vanilla, musk, cedar dan ambergris.",
+    "concentration": "Eau de Parfum (EDP)"
+  },
+  {
+    "name": "Black Opium Eau de Parfum",
+    "brand": "Yves Saint Laurent",
+    "gender": "WANITA",
+    "notes": {
+      "top": ["Pear", "Pink Pepper", "Orange Blossom"],
+      "middle": ["Coffee", "Jasmine", "Bitter Almond", "Licorice"],
+      "base": ["Vanilla", "Patchouli", "Cashmere Wood", "Cedar"]
+    },
+    "accords": ["Vanilla", "Coffee", "Sweet", "White Floral", "Warm Spicy"],
+    "description": "Komposisi gourmand-floral dengan pear dan pink pepper, inti kopi dan jasmine, serta dasar vanilla dan patchouli.",
+    "concentration": "Eau de Parfum (EDP)"
+  },
+  {
+    "name": "MYSLF Eau de Parfum",
+    "brand": "Yves Saint Laurent",
+    "gender": "PRIA",
+    "notes": {
+      "top": ["Calabrian Bergamot", "Bergamot"],
+      "middle": ["Tunisian Orange Blossom"],
+      "base": ["Ambrofix", "Patchouli"]
+    },
+    "accords": ["Citrus", "White Floral", "Patchouli", "Fresh Spicy", "Woody"],
+    "description": "Aroma woody-floral modern yang dimulai dengan bergamot, menuju orange blossom, kemudian patchouli dan Ambrofix.",
+    "concentration": "Eau de Parfum (EDP)"
+  },
+  {
+    "name": "Tuxedo",
+    "brand": "Yves Saint Laurent",
+    "gender": "UNISEX",
+    "notes": {
+      "top": ["Violet Leaf", "Coriander", "Bergamot"],
+      "middle": ["Rose", "Black Pepper", "Lily-of-the-Valley"],
+      "base": ["Patchouli", "Bourbon Vanilla", "Ambergris"]
+    },
+    "accords": ["Patchouli", "Vanilla", "Amber", "Fresh Spicy", "Warm Spicy"],
+    "description": "Aroma chypre dengan violet leaf, coriander dan bergamot; heart mawar dan lada hitam; dasar patchouli, vanilla dan ambergris.",
+    "concentration": "Eau de Parfum (EDP)"
+  }
+]

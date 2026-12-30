@@ -1,0 +1,90 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/profile-password-service.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/proxy-auth-bypass.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/profile-password-session.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/profile-form-upload.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/auth-authorize.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/auth-jwt-refresh.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/profile-password-route.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 86[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/profile-image-save.test.ts [2m([22m[2m57 tests[22m[2m)[22m[32m 108[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/auth-error-logging.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/profile-password-form.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 112[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/reset-password-form.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 75[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/auth-providers.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mauthorize() classification — return null tanpa throw (Req 1.4)[2m > [22m[2mprisma.user.findUnique throw P1001 (DB unreachable) → null, bukan throw
+[22m[39m{"ts":"2026-11-28T06:40:57.182Z","level":"error","scope":"auth","message":"[auth][error]","code":"PrismaClientKnownRequestError","provider":"credentials","route":"/api/auth/callback/credentials","error":{"name":"PrismaClientKnownRequestError","code":"P1001"}}
+
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mauthorize() classification — return null tanpa throw (Req 1.4)[2m > [22m[2mprisma.user.findUnique throw P1017 (server closed connection) → null
+[22m[39m{"ts":"2026-11-28T06:40:57.184Z","level":"error","scope":"auth","message":"[auth][error]","code":"PrismaClientKnownRequestError","provider":"credentials","route":"/api/auth/callback/credentials","error":{"name":"PrismaClientKnownRequestError","code":"P1017"}}
+
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mauthorize() classification — return null tanpa throw (Req 1.4)[2m > [22m[2mrateLimitByEmail throw RateLimitStoreError (src/lib/rate-limit.ts:98-103) → null
+[22m[39m{"ts":"2026-11-28T06:40:57.185Z","level":"warn","scope":"auth","message":"rate-limit email store gagal — fail-open, login dilanjut tanpa limit","code":"rate_limit_store_failed","provider":"credentials","route":"/api/auth/callback/credentials","error":{"name":"RateLimitStoreError","status":500}}
+
+[90mstderr[2m | tests/unit/auth-ratelimit-failopen.test.ts[2m > [22m[2mauthorize() fail-open — store mati → bypass, login dilanjut (Req 3.2)[2m > [22m[2mmock rateLimitByEmail throw RateLimitStoreError + user tak ada → return null (gagal biasa, bukan throw)
+[22m[39m{"ts":"2026-11-28T06:40:57.191Z","level":"warn","scope":"auth","message":"rate-limit email store gagal — fail-open, login dilanjut tanpa limit","code":"rate_limit_store_failed","provider":"credentials","route":"/api/auth/callback/credentials","error":{"name":"RateLimitStoreError","status":500}}
+
+[90mstderr[2m | tests/unit/auth-ratelimit-failopen.test.ts[2m > [22m[2mauthorize() fail-open — store mati → bypass, login dilanjut (Req 3.2)[2m > [22m[2mmock rateLimitByEmail throw RateLimitStoreError + user tak ada → return null (gagal biasa, bukan throw)
+[22m[39m{"ts":"2026-11-28T06:40:57.192Z","level":"warn","scope":"security/auth","message":"login gagal: user tidak ditemukan / tanpa password","email":"a@test.dev"}
+
+[90mstderr[2m | tests/unit/auth-ratelimit-failopen.test.ts[2m > [22m[2mauthorize() fail-open — store mati → bypass, login dilanjut (Req 3.2)[2m > [22m[2mmock raw P1001 dari findUnique → sama: return null, bukan throw (bukti tidak conflated Req 3.1)
+[22m[39m{"ts":"2026-11-28T06:40:57.192Z","level":"warn","scope":"auth","message":"rate-limit email store gagal — fail-open, login dilanjut tanpa limit","code":"rate_limit_store_failed","provider":"credentials","route":"/api/auth/callback/credentials","error":{"name":"PrismaClientKnownRequestError","code":"P1001"}}
+
+[90mstderr[2m | tests/unit/auth-ratelimit-failopen.test.ts[2m > [22m[2mauthorize() fail-open — store mati → bypass, login dilanjut (Req 3.2)[2m > [22m[2mmock raw P1001 dari findUnique → sama: return null, bukan throw (bukti tidak conflated Req 3.1)
+[22m[39m{"ts":"2026-11-28T06:40:57.192Z","level":"warn","scope":"security/auth","message":"login gagal: user tidak ditemukan / tanpa password","email":"a@test.dev"}
+
+[90mstderr[2m | tests/unit/auth-ratelimit-failopen.test.ts[2m > [22m[2mauthorize() fail-open — store mati → bypass, login dilanjut (Req 3.2)[2m > [22m[2mfail-open BUKAN fail-closed: kredensial valid + store mati → tetap login (user object)
+[22m[39m{"ts":"2026-11-28T06:40:57.193Z","level":"warn","scope":"auth","message":"rate-limit email store gagal — fail-open, login dilanjut tanpa limit","code":"rate_limit_store_failed","provider":"credentials","route":"/api/auth/callback/credentials","error":{"name":"RateLimitStoreError","status":500}}
+
+[90mstderr[2m | tests/unit/auth-ratelimit-failopen.test.ts[2m > [22m[2mauthorize() fail-open — store mati → bypass, login dilanjut (Req 3.2)[2m > [22m[2mfail-open BUKAN fail-closed: kredensial valid + store mati → tetap login (user object)
+[22m[39m{"ts":"2026-11-28T06:40:57.195Z","level":"warn","scope":"auth","message":"rate-limit email store gagal — fail-open, login dilanjut tanpa limit","code":"rate_limit_store_failed","provider":"credentials","route":"/api/auth/callback/credentials","error":{"name":"PrismaClientKnownRequestError","code":"P1001"}}
+
+[90mstderr[2m | tests/unit/auth-ratelimit-failopen.test.ts[2m > [22m[2mauthorize() fail-open — store mati → bypass, login dilanjut (Req 3.2)[2m > [22m[2mfail-open BUKAN fail-closed: kredensial valid + store mati → tetap login (user object)
+[22m[39m{"ts":"2026-11-28T06:40:57.196Z","level":"warn","scope":"auth","message":"rate-limit email store gagal — fail-open, login dilanjut tanpa limit","code":"rate_limit_store_failed","provider":"credentials","route":"/api/auth/callback/credentials","error":{"name":"PrismaClientKnownRequestError","code":"P1017"}}
+
+[90mstderr[2m | tests/unit/auth-ratelimit-failopen.test.ts[2m > [22m[2mauthorize() fail-open — store mati → bypass, login dilanjut (Req 3.2)[2m > [22m[2merror generik dari isLimited tetap → null via catch terluar (tidak di-fail-open-kan)
+[22m[39m{"ts":"2026-11-28T06:40:57.198Z","level":"error","scope":"auth","message":"[auth][error]","code":"Error","provider":"credentials","route":"/api/auth/callback/credentials","error":{}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/auth-ratelimit-failopen.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mauthorize() classification — return null tanpa throw (Req 1.4)[2m > [22m[2mrateLimitByEmail throw RateLimitStoreError (src/lib/rate-limit.ts:98-103) → null
+[22m[39m{"ts":"2026-11-28T06:40:57.327Z","level":"error","scope":"auth","message":"[auth][error]","code":"Error","provider":"credentials","route":"/api/auth/callback/credentials","error":{"clientVersion":"7.8.0"}}
+
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mauthorize() classification — return null tanpa throw (Req 1.4)[2m > [22m[2mbcrypt.compare throw (hash malformed) → null
+[22m[39m{"ts":"2026-11-28T06:40:57.328Z","level":"error","scope":"auth","message":"[auth][error]","code":"Error","provider":"credentials","route":"/api/auth/callback/credentials","error":{}}
+
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mauthorize() classification — return null tanpa throw (Req 1.4)[2m > [22m[2mcatch broad (e: unknown) — generic Error & TypeError juga → null, bukan cuma RateLimitStoreError
+[22m[39m{"ts":"2026-11-28T06:40:57.329Z","level":"error","scope":"auth","message":"[auth][error]","code":"Error","provider":"credentials","route":"/api/auth/callback/credentials","error":{}}
+
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mauthorize() classification — return null tanpa throw (Req 1.4)[2m > [22m[2mcatch broad (e: unknown) — generic Error & TypeError juga → null, bukan cuma RateLimitStoreError
+[22m[39m{"ts":"2026-11-28T06:40:57.330Z","level":"error","scope":"auth","message":"[auth][error]","code":"TypeError","provider":"credentials","route":"/api/auth/callback/credentials","error":{}}
+
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mauthorize() classification — return null tanpa throw (Req 1.4)[2m > [22m[2mcatch broad (e: unknown) — generic Error & TypeError juga → null, bukan cuma RateLimitStoreError
+[22m[39m{"ts":"2026-11-28T06:40:57.330Z","level":"error","scope":"auth","message":"[auth][error]","code":"unknown","provider":"credentials","route":"/api/auth/callback/credentials","error":"string-thrown"}
+
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mauthorize() classification — return null tanpa throw (Req 1.4)[2m > [22m[2mcatch broad (e: unknown) — generic Error & TypeError juga → null, bukan cuma RateLimitStoreError
+[22m[39m{"ts":"2026-11-28T06:40:57.330Z","level":"error","scope":"auth","message":"[auth][error]","code":"unknown","provider":"credentials","route":"/api/auth/callback/credentials"}
+
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mjwt() guard & sessionVersion null (Req 2.1, 9.2)[2m > [22m[2mprisma.user.findUnique throw di jalur refresh → return token existing tanpa throw/retry
+[22m[39m{"ts":"2026-11-28T06:40:57.332Z","level":"error","scope":"auth","message":"[auth][error]","code":"PrismaClientKnownRequestError","provider":"jwt","route":"/api/auth/callback/credentials","error":{"name":"PrismaClientKnownRequestError","code":"P1001"}}
+
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mjwt() guard & sessionVersion null (Req 2.1, 9.2)[2m > [22m[2msessionVersion DB null (anomali pasca-backfill) → dinormalisasi 0, sesi tetap valid
+[22m[39m{"ts":"2026-11-28T06:40:57.334Z","level":"warn","scope":"auth","message":"sessionVersion DB null pasca-backfill — diperlakukan 0","userId":"u-1"}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/auth-callbacks.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 157[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/auth-session-strategy.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m      Tests [22m [1m[32m204 passed[39m[22m[90m (204)[39m
+[2m   Start at [22m 13:40:56
+[2m   Duration [22m 1.31s[2m (transform 1.56s, setup 0ms, import 6.12s, tests 737ms, environment 2ms)[22m
+

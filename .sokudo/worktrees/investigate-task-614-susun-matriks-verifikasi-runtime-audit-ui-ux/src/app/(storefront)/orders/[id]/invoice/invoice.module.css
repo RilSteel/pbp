@@ -1,0 +1,75 @@
+.page {
+  overflow-wrap: anywhere;
+}
+
+.items {
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.items th,
+.items td {
+  padding: 0.75rem 0.25rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: right;
+  vertical-align: top;
+}
+
+.items th:first-child,
+.items td:first-child {
+  width: 34%;
+  text-align: left;
+}
+
+.items th:nth-child(2) {
+  width: 14%;
+}
+
+@media print {
+  /* Hanya invoice dan leluhurnya yang dicetak; shell toko tidak menyisakan ruang. */
+  :global(body):has(.page) :global(*):not(.page):not(:has(.page)):not(.page *) {
+    display: none !important;
+  }
+
+  :global(body):has(.page),
+  :global(body):has(.page) :global(*):has(.page) {
+    background: white !important;
+    color: black !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .page {
+    max-width: none;
+    margin: 0;
+    padding: 10mm;
+    min-height: 0;
+  }
+
+  .paper,
+  .paper * {
+    background: white !important;
+    color: black !important;
+    border-color: black !important;
+    box-shadow: none !important;
+  }
+
+  .paper {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .controls {
+    display: none !important;
+  }
+
+  .items thead {
+    display: table-header-group;
+  }
+
+  .items tr {
+    break-inside: avoid;
+  }
+}

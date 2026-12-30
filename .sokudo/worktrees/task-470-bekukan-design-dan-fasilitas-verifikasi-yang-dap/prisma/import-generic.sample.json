@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Uji Lokal Senja 187R20261009",
+    "brand": "Rumah Aroma Fiktif 187R20261009",
+    "gender": "UNISEX",
+    "notes": {
+      "top": ["Bergamot", "bergamot"],
+      "middle": ["Uji Note Kabut 187R20261009"],
+      "base": ["Uji Note Kabut 187R20261009"]
+    },
+    "accords": ["Uji Accord Kayu 187R20261009", "Uji Accord Segar 187R20261009", "Uji Accord Kayu 187R20261009"],
+    "year": 2026,
+    "volume": 50,
+    "size": 50,
+    "description": "Entri fiktif untuk verifikasi importer lokal, bukan produk yang dijual.",
+    "imageUrl": "https://example.com/import-generic-187R20261009.png",
+    "concentration": "Label konsentrasi fiktif untuk pengujian",
+    "sillage": "Label sillage fiktif untuk pengujian",
+    "longevityLabel": "Label durasi fiktif untuk pengujian",
+    "noteMetadata": {
+      "Uji Note Kabut 187R20261009": {
+        "emoji": "🧴",
+        "category": "-",
+        "description": "Note fiktif untuk pengujian, tanpa klaim aroma.",
+        "color": "bg-slate-50 border-slate-100",
+        "accent": "#9AA4B4"
+      }
+    }
+  },
+  {
+    "name": "Uji Lokal Senja 187R20261009",
+    "brand": "Studio Wangi Fiktif 187R20261009",
+    "gender": "PRIA",
+    "notes": ["BERGAMOT", "Uji Note Kabut 187R20261009", "Uji Note Embun 187R20261009", "uji note embun 187R20261009"],
+    "accords": ["Uji Accord Segar 187R20261009", "Uji Accord Kayu 187R20261009"],
+    "size": 30,
+    "description": "Entri fiktif dengan nama sama untuk memeriksa fallback slug brand."
+  },
+  {
+    "name": "Uji Lokal Pagi 187R20261009",
+    "brand": "Rumah Aroma Fiktif 187R20261009",
+    "gender": "WANITA",
+    "notes": { "top": [], "middle": ["Uji Note Embun 187R20261009"], "base": [] },
+    "accords": []
+  }
+]

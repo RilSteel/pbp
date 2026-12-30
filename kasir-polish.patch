@@ -1,0 +1,355 @@
+diff --git a/src/app/admin/kasir/page.tsx b/src/app/admin/kasir/page.tsx
+index e95e063..5564d35 100644
+--- a/src/app/admin/kasir/page.tsx
++++ b/src/app/admin/kasir/page.tsx
+@@ -1,5 +1,4 @@
+ import { redirect } from "next/navigation";
+-import Link from "next/link";
+ import { auth } from "@/auth";
+ import { getCart } from "@/lib/cart-service";
+ import { getParfumListDb } from "@/lib/parfum-service";
+@@ -26,7 +25,6 @@ export default async function KasirPage({ searchParams }: Props) {
+ 
+   return (
+     <>
+-      <p className="mb-3 text-right text-sm"><Link href="/admin/kasir/transaksi" className="text-primary underline underline-offset-4 focus:outline-none focus:ring-2 focus:ring-primary">Riwayat Transaksi</Link></p>
+       <POSDashboard
+         initialCart={cart}
+         initialProducts={products.items}
+diff --git a/src/components/cashier/POSDashboard.tsx b/src/components/cashier/POSDashboard.tsx
+index 5be3215..da82e33 100644
+--- a/src/components/cashier/POSDashboard.tsx
++++ b/src/components/cashier/POSDashboard.tsx
+@@ -1,8 +1,9 @@
+ "use client";
+ 
+ import { useState } from "react";
++import Link from "next/link";
+ import { useRouter } from "next/navigation";
+-import { Plus, Minus, Trash2, ShoppingCart } from "lucide-react";
++import { Plus, Minus, Trash2, ShoppingCart, History } from "lucide-react";
+ import Image from "next/image";
+ import Button from "@/components/ui/Button";
+ import ProductSearch from "@/components/cashier/ProductSearch";
+@@ -29,6 +30,10 @@ export default function POSDashboard({
+   const [addingId, setAddingId] = useState<string | null>(null);
+   const [error, setError] = useState<string | null>(null);
+ 
++  const cartQty = Object.fromEntries(
++    cart.items.map((i) => [i.parfumId, i.quantity])
++  );
++
+   async function handleAdd(parfum: ParfumListItem, qty: number) {
+     setAddingId(parfum.id);
+     setError(null);
+@@ -75,7 +80,7 @@ export default function POSDashboard({
+   }
+ 
+   return (
+-    <div className="flex flex-col gap-6 h-[calc(100vh-12rem)] pb-20 lg:pb-0">
++    <div className="flex flex-col gap-4 h-[calc(100vh-9rem)] pb-20 lg:pb-0 lg:relative lg:left-1/2 lg:w-[min(calc(100vw-3rem),90rem)] lg:-translate-x-1/2">
+       <div className="flex items-center justify-between">
+         <h1 className="font-cormorant text-3xl text-heading">
+           Kasir{" "}
+@@ -83,23 +88,32 @@ export default function POSDashboard({
+             (admin: {currentUser.name ?? "kasir"})
+           </span>
+         </h1>
+-        <Button
+-          variant="secondary"
+-          size="sm"
+-          onClick={() => router.push("/admin/kasir/cart")}
+-        >
+-          Keranjang Detail
+-        </Button>
++        <div className="flex items-center gap-2">
++          <Link
++            href="/admin/kasir/transaksi"
++            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border px-4 text-sm text-text-main no-underline hover:border-primary hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary"
++          >
++            <History size={14} /> Riwayat Transaksi
++          </Link>
++          <Button
++            variant="secondary"
++            size="sm"
++            onClick={() => router.push("/admin/kasir/cart")}
++          >
++            Keranjang Detail
++          </Button>
++        </div>
+       </div>
+ 
+       {error && <p role="alert" className="text-sm text-danger">{error}</p>}
+ 
+-      <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6 flex-1 min-h-0">
++      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_23.75rem] gap-6 flex-1 min-h-0">
+         <ProductSearch
+           products={initialProducts}
+           onAddItem={handleAdd}
+           addingId={addingId}
+           initialQuery={initialQuery}
++          cartQty={cartQty}
+         />
+ 
+         <div className="hidden lg:flex flex-col bg-background border border-border rounded-2xl p-5 h-full">
+@@ -115,20 +129,22 @@ export default function POSDashboard({
+           </div>
+ 
+           {cart.items.length === 0 ? (
+-            <div className="flex-1 flex items-center justify-center text-center text-text-muted text-sm">
+-              Belum ada produk. Tekan <b>+</b> pada produk untuk menambah.
++            <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center text-sm text-text-muted">
++              <ShoppingCart size={28} className="opacity-40" />
++              <p>Keranjang masih kosong.</p>
++              <p className="text-xs">Klik produk di sebelah kiri untuk menambahkan.</p>
+             </div>
+           ) : (
+-            <div className="space-y-3 overflow-y-auto mb-4">
++            <div className="mb-4 min-h-0 flex-1 space-y-3 overflow-y-auto pr-1">
+               {cart.items.map((item) => (
+                 <div key={item.id} className="flex items-center gap-3">
+-                  <div className="w-10 h-10 rounded-lg bg-surface flex items-center justify-center overflow-hidden shrink-0 relative">
++                  <div className="w-11 h-11 rounded-lg bg-surface flex items-center justify-center overflow-hidden shrink-0 relative">
+                     {isSafeImageSrc(item.parfumImage) ? (
+                       <Image
+                         src={cldUrl(item.parfumImage, 80)}
+                         alt={item.parfumName}
+                         fill
+-                        sizes="40px"
++                        sizes="44px"
+                         className="object-cover"
+                       />
+                     ) : (
+@@ -143,31 +159,34 @@ export default function POSDashboard({
+                       Rp {(item.parfumPrice ?? 0).toLocaleString("id-ID")} × {item.quantity}
+                     </p>
+                   </div>
+-                  <div className="flex items-center gap-0.5">
+-                    <Button
+-                      variant="secondary"
+-                      size="sm"
+-                      onClick={() => handleQty(item.id, item.quantity - 1)}
+-                    >
+-                      <Minus size={12} />
+-                    </Button>
+-                    <span className="w-5 text-center text-xs">
+-                      {item.quantity}
+-                    </span>
+-                    <Button
+-                      variant="secondary"
+-                      size="sm"
+-                      onClick={() => handleQty(item.id, item.quantity + 1)}
+-                    >
+-                      <Plus size={12} />
+-                    </Button>
+-                    <Button
+-                      variant="secondary"
+-                      size="sm"
++                  <div className="flex items-center gap-1">
++                    <div className="flex items-center rounded-full border border-border">
++                      <button
++                        type="button"
++                        aria-label={`Kurangi ${item.parfumName}`}
++                        onClick={() => handleQty(item.id, item.quantity - 1)}
++                        className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-none bg-transparent text-text-main hover:text-primary"
++                      >
++                        <Minus size={12} />
++                      </button>
++                      <span className="w-5 text-center text-xs">{item.quantity}</span>
++                      <button
++                        type="button"
++                        aria-label={`Tambah ${item.parfumName}`}
++                        onClick={() => handleQty(item.id, item.quantity + 1)}
++                        className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-none bg-transparent text-text-main hover:text-primary"
++                      >
++                        <Plus size={12} />
++                      </button>
++                    </div>
++                    <button
++                      type="button"
++                      aria-label={`Hapus ${item.parfumName}`}
+                       onClick={() => handleRemove(item.id)}
++                      className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-none bg-transparent text-text-muted hover:text-danger"
+                     >
+-                      <Trash2 size={12} />
+-                    </Button>
++                      <Trash2 size={14} />
++                    </button>
+                   </div>
+                 </div>
+               ))}
+diff --git a/src/components/cashier/ProductSearch.tsx b/src/components/cashier/ProductSearch.tsx
+index ba6dd8e..eb44271 100644
+--- a/src/components/cashier/ProductSearch.tsx
++++ b/src/components/cashier/ProductSearch.tsx
+@@ -2,20 +2,28 @@
+ 
+ import { useMemo, useState } from "react";
+ import Image from "next/image";
+-import { Search } from "lucide-react";
+-import Button from "@/components/ui/Button";
++import { Search, X } from "lucide-react";
+ import { cldUrl } from "@/lib/cloudinary";
+ import { isSafeImageSrc } from "@/lib/format";
+ import type { ParfumListItem } from "@/lib/api-types";
+ 
++const LOW_STOCK_THRESHOLD = 5;
++
+ type Props = {
+   products: ParfumListItem[];
+   onAddItem: (parfum: ParfumListItem, quantity: number) => void;
+   addingId: string | null;
+   initialQuery?: string;
++  cartQty?: Record<string, number>;
+ };
+ 
+-export default function ProductSearch({ products, onAddItem, addingId, initialQuery }: Props) {
++export default function ProductSearch({
++  products,
++  onAddItem,
++  addingId,
++  initialQuery,
++  cartQty = {},
++}: Props) {
+   const [query, setQuery] = useState(initialQuery ?? "");
+ 
+   const filtered = useMemo(() => {
+@@ -29,7 +37,7 @@ export default function ProductSearch({ products, onAddItem, addingId, initialQu
+ 
+   return (
+     <div className="flex h-full min-h-0 flex-col">
+-      <div className="relative mb-4">
++      <div className="relative mb-3">
+         <Search
+           size={16}
+           className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted"
+@@ -38,71 +46,90 @@ export default function ProductSearch({ products, onAddItem, addingId, initialQu
+           value={query}
+           onChange={(e) => setQuery(e.target.value)}
+           placeholder="Cari parfum, brand, atau accord…"
+-          className="w-full pl-9 pr-3 py-2.5 text-sm text-heading border border-border rounded-xl bg-surface focus:outline-none focus:border-primary"
++          className="w-full rounded-xl border border-border bg-surface py-2.5 pl-9 pr-10 text-sm text-heading focus:border-primary focus:outline-none"
+         />
++        {query && (
++          <button
++            type="button"
++            onClick={() => setQuery("")}
++            aria-label="Hapus pencarian"
++            className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-none bg-transparent text-text-muted hover:text-heading"
++          >
++            <X size={14} />
++          </button>
++        )}
+       </div>
+ 
+-      {query && (
+-        <p className="mb-2 text-xs text-text-muted">{filtered.length} produk ditemukan</p>
+-      )}
++      <p className="mb-2 text-xs text-text-muted">
++        {query ? `${filtered.length} produk ditemukan` : `${products.length} produk`}
++      </p>
+ 
+       {filtered.length === 0 ? (
+-        <div className="py-12 text-center text-text-muted text-sm">
++        <div className="py-12 text-center text-sm text-text-muted">
+           Tidak ada parfum cocok.
+         </div>
+       ) : (
+-        <div className="grid min-h-0 flex-1 content-start grid-cols-2 gap-4 overflow-y-auto pr-1 sm:grid-cols-3 md:grid-cols-4">
++        <div className="grid min-h-0 flex-1 content-start grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))] gap-3 overflow-y-auto pr-1">
+           {filtered.map((p) => {
+-            const canSell = p.stock > 0 && typeof p.price === "number";
+-            const disabled = !canSell || addingId === p.id;
+-            const label = p.stock <= 0 ? "Habis" : typeof p.price !== "number" ? "Belum harga" : "+";
++            const hasPrice = typeof p.price === "number";
++            const outOfStock = p.stock <= 0;
++            const adding = addingId === p.id;
++            const disabled = outOfStock || !hasPrice || adding;
++            const inCart = cartQty[p.id] ?? 0;
+             return (
+-              <div
++              <button
+                 key={p.id}
+-                className={`
+-                  bg-background border border-border rounded-2xl p-4 flex flex-col
+-                  ${disabled ? "opacity-60" : ""}
+-                `}
++                type="button"
++                disabled={disabled}
++                onClick={() => onAddItem(p, 1)}
++                aria-label={`Tambah ${p.name} ke keranjang`}
++                className={`relative flex flex-col rounded-2xl border bg-background p-3 text-left transition ${
++                  inCart > 0 ? "border-primary" : "border-border"
++                } ${
++                  disabled
++                    ? "cursor-not-allowed opacity-60"
++                    : "cursor-pointer hover:border-primary hover:shadow-sm active:scale-[0.98]"
++                }`}
+               >
+-                <div className="relative aspect-square rounded-lg bg-surface flex items-center justify-center overflow-hidden mb-3">
++                <div className="relative mb-3 flex aspect-square items-center justify-center overflow-hidden rounded-lg bg-surface">
+                   {isSafeImageSrc(p.imageUrl) ? (
+                     <Image
+-                      src={cldUrl(p.imageUrl, 200)}
++                      src={cldUrl(p.imageUrl, 240)}
+                       alt={p.name}
+                       fill
+-                      sizes="160px"
++                      sizes="168px"
+                       className="object-cover"
+                     />
+                   ) : (
+                     <span className="text-3xl opacity-60">{p.emoji || "🧴"}</span>
+                   )}
++                  {inCart > 0 && (
++                    <span className="absolute left-2 top-2 rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-button-text">
++                      × {inCart}
++                    </span>
++                  )}
++                  {(outOfStock || adding) && (
++                    <span className="absolute inset-0 flex items-center justify-center bg-background/70 text-xs font-medium text-heading">
++                      {outOfStock ? "Habis" : "Menambah…"}
++                    </span>
++                  )}
+                 </div>
+ 
+-                <div className="flex-1 min-w-0">
+-                  <p className="font-cormorant text-sm font-medium text-heading truncate">
+-                    {p.name}
+-                  </p>
+-                  <p className="text-xs text-text-muted truncate">{p.brand}</p>
+-                  <p className="text-xs text-text-muted mt-0.5 truncate">{p.accord}</p>
+-                </div>
++                <p className="font-cormorant text-base font-medium leading-tight text-heading line-clamp-2 min-h-[2.5rem]">
++                  {p.name}
++                </p>
++                <p className="mt-1 truncate text-xs text-text-muted">{p.brand}</p>
++                <p className="truncate text-xs text-text-muted">{p.accord}</p>
+ 
+-                <div className="mt-3 flex items-center justify-between">
+-                  <span className="text-sm font-medium text-heading">
+-                    {typeof p.price === "number"
+-                      ? `Rp ${p.price.toLocaleString("id-ID")}`
+-                      : "— belum diharga —"}
++                <div className="mt-3 flex items-baseline justify-between gap-2">
++                  <span className="text-sm font-semibold text-heading">
++                    {hasPrice ? `Rp ${p.price!.toLocaleString("id-ID")}` : "Belum diharga"}
+                   </span>
+-                  <Button
+-                    size="sm"
+-                    variant="primary"
+-                    disabled={disabled}
+-                    isLoading={addingId === p.id}
+-                    onClick={() => onAddItem(p, 1)}
+-                  >
+-                    {label}
+-                  </Button>
++                  {!outOfStock && p.stock <= LOW_STOCK_THRESHOLD && (
++                    <span className="shrink-0 text-[0.7rem] text-primary">Sisa {p.stock}</span>
++                  )}
+                 </div>
+-              </div>
++              </button>
+             );
+           })}
+         </div>

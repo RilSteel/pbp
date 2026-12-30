@@ -1,0 +1,171 @@
+{
+  "runId": "b9faf88a-5696-4d66-8db7-1c267d40fa94",
+  "workspace": "2df3d13a-bf44-4eb2-a4d6-dab1fd398112",
+  "trigger": "agent",
+  "workerId": "10858bab-d2e5-4669-988f-2a2cc39c8eed",
+  "status": "passed",
+  "jobs": [
+    {
+      "flowPath": "e2e/task200-detail-revision-mobile.yaml",
+      "flowName": "task200-detail-revision-mobile",
+      "status": "passed",
+      "steps": [
+        {
+          "index": 0,
+          "label": "launchApp",
+          "sourceLine": 5,
+          "status": "success",
+          "workedMs": 1217
+        },
+        {
+          "index": 1,
+          "label": "assertTrue",
+          "sourceLine": 6,
+          "status": "success",
+          "workedMs": 0
+        },
+        {
+          "index": 2,
+          "label": "scrollUntilVisible css=\"#pdp-hero-cta\"",
+          "sourceLine": 7,
+          "status": "success",
+          "workedMs": 17
+        },
+        {
+          "index": 3,
+          "label": "assertVisible \"+ Keranjang\"",
+          "sourceLine": 8,
+          "status": "success",
+          "workedMs": 42
+        },
+        {
+          "index": 4,
+          "label": "assertVisible \"+ Tambah ke Koleksi\"",
+          "sourceLine": 9,
+          "status": "success",
+          "workedMs": 80
+        },
+        {
+          "index": 5,
+          "label": "assertNotVisible css=\"main a[href*='wa.me']\"",
+          "sourceLine": 10,
+          "status": "success",
+          "workedMs": 13
+        },
+        {
+          "index": 6,
+          "label": "assertNotVisible \"Tanya via WhatsApp\"",
+          "sourceLine": 11,
+          "status": "success",
+          "workedMs": 46
+        },
+        {
+          "index": 7,
+          "label": "assertTrue",
+          "sourceLine": 12,
+          "status": "success",
+          "workedMs": 0
+        },
+        {
+          "index": 8,
+          "label": "takeScreenshot \"task200-mobile-cta.png\"",
+          "sourceLine": 13,
+          "status": "success",
+          "workedMs": 64,
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/b9faf88a-5696-4d66-8db7-1c267d40fa94/task200-detail-revision-mobile/task200-mobile-cta-png.png"
+        },
+        {
+          "index": 9,
+          "label": "tapOn \"+ Keranjang\"",
+          "sourceLine": 14,
+          "status": "success",
+          "workedMs": 17
+        },
+        {
+          "index": 10,
+          "label": "assertVisible \"Silakan login terlebih dahulu\"",
+          "sourceLine": 15,
+          "status": "success",
+          "workedMs": 205
+        },
+        {
+          "index": 11,
+          "label": "takeScreenshot \"task200-mobile-cart.png\"",
+          "sourceLine": 16,
+          "status": "success",
+          "workedMs": 69,
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/b9faf88a-5696-4d66-8db7-1c267d40fa94/task200-detail-revision-mobile/task200-mobile-cart-png.png"
+        },
+        {
+          "index": 12,
+          "label": "tapOn css=\"#pdp-hero-cta a[href='#review-composer']\"",
+          "sourceLine": 17,
+          "status": "success",
+          "workedMs": 57
+        },
+        {
+          "index": 13,
+          "label": "scrollUntilVisible css=\"#review-composer\"",
+          "sourceLine": 18,
+          "status": "success",
+          "workedMs": 2
+        },
+        {
+          "index": 14,
+          "label": "assertVisible \"Masuk dulu buat nulis review parfum ini.\"",
+          "sourceLine": 19,
+          "status": "success",
+          "workedMs": 1
+        },
+        {
+          "index": 15,
+          "label": "assertVisible \"+ Keranjang\"",
+          "sourceLine": 20,
+          "status": "success",
+          "workedMs": 210
+        },
+        {
+          "index": 16,
+          "label": "assertTrue",
+          "sourceLine": 21,
+          "status": "success",
+          "workedMs": 0
+        },
+        {
+          "index": 17,
+          "label": "takeScreenshot \"task200-mobile-review-buybar.png\"",
+          "sourceLine": 22,
+          "status": "success",
+          "workedMs": 89,
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/b9faf88a-5696-4d66-8db7-1c267d40fa94/task200-detail-revision-mobile/task200-mobile-review-buybar-png.png"
+        },
+        {
+          "index": 18,
+          "label": "tapOn \"+ Keranjang\"",
+          "sourceLine": 23,
+          "status": "success",
+          "workedMs": 14
+        },
+        {
+          "index": 19,
+          "label": "assertVisible \"Silakan login terlebih dahulu\"",
+          "sourceLine": 24,
+          "status": "success",
+          "workedMs": 0
+        },
+        {
+          "index": 20,
+          "label": "takeScreenshot \"task200-mobile-buybar-cart.png\"",
+          "sourceLine": 25,
+          "status": "success",
+          "workedMs": 90,
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/b9faf88a-5696-4d66-8db7-1c267d40fa94/task200-detail-revision-mobile/task200-mobile-buybar-cart-png.png"
+        }
+      ],
+      "startedMs": 1791477227347,
+      "endedMs": 1791477229594
+    }
+  ],
+  "startedMs": 1791477227346,
+  "endedMs": 1791477229594
+}

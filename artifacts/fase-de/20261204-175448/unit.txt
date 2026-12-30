@@ -1,0 +1,481 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/profile-address-search-presentation.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 187[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/profile-image-save.test.ts [2m([22m[2m57 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/profile-password-form.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 91[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/button-motion.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 555[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/address-routes.test.ts [2m([22m[2m84 tests[22m[2m)[22m[33m 355[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/midtrans-config.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 790[2mms[22m[39m
+     [33m[2m✓[22m[39m false bila key kosong, spasi, atau tidak diset [33m 787[2mms[22m[39m
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mauthorize() classification — return null tanpa throw (Req 1.4)[2m > [22m[2mprisma.user.findUnique throw P1001 (DB unreachable) → null, bukan throw
+[22m[39m{"ts":"2026-12-04T10:54:50.990Z","level":"error","scope":"auth","message":"[auth][error]","code":"PrismaClientKnownRequestError","provider":"credentials","route":"/api/auth/callback/credentials","error":{"name":"PrismaClientKnownRequestError","code":"P1001"}}
+
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mauthorize() classification — return null tanpa throw (Req 1.4)[2m > [22m[2mprisma.user.findUnique throw P1017 (server closed connection) → null
+[22m[39m{"ts":"2026-12-04T10:54:50.992Z","level":"error","scope":"auth","message":"[auth][error]","code":"PrismaClientKnownRequestError","provider":"credentials","route":"/api/auth/callback/credentials","error":{"name":"PrismaClientKnownRequestError","code":"P1017"}}
+
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mauthorize() classification — return null tanpa throw (Req 1.4)[2m > [22m[2mrateLimitByEmail throw RateLimitStoreError (src/lib/rate-limit.ts:98-103) → null
+[22m[39m{"ts":"2026-12-04T10:54:50.993Z","level":"warn","scope":"auth","message":"rate-limit email store gagal — fail-open, login dilanjut tanpa limit","code":"rate_limit_store_failed","provider":"credentials","route":"/api/auth/callback/credentials","error":{"name":"RateLimitStoreError","status":500}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/module-hygiene.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 890[2mms[22m[39m
+     [33m[2m✓[22m[39m import tidak memicu fetch dan tidak menulis log [33m 711[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/parfum-notes-accords-manager.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 99[2mms[22m[39m
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mauthorize() classification — return null tanpa throw (Req 1.4)[2m > [22m[2mrateLimitByEmail throw RateLimitStoreError (src/lib/rate-limit.ts:98-103) → null
+[22m[39m{"ts":"2026-12-04T10:54:51.153Z","level":"error","scope":"auth","message":"[auth][error]","code":"Error","provider":"credentials","route":"/api/auth/callback/credentials","error":{"clientVersion":"7.8.0"}}
+
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mauthorize() classification — return null tanpa throw (Req 1.4)[2m > [22m[2mbcrypt.compare throw (hash malformed) → null
+[22m[39m{"ts":"2026-12-04T10:54:51.154Z","level":"error","scope":"auth","message":"[auth][error]","code":"Error","provider":"credentials","route":"/api/auth/callback/credentials","error":{}}
+
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mauthorize() classification — return null tanpa throw (Req 1.4)[2m > [22m[2mcatch broad (e: unknown) — generic Error & TypeError juga → null, bukan cuma RateLimitStoreError
+[22m[39m{"ts":"2026-12-04T10:54:51.154Z","level":"error","scope":"auth","message":"[auth][error]","code":"Error","provider":"credentials","route":"/api/auth/callback/credentials","error":{}}
+
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mauthorize() classification — return null tanpa throw (Req 1.4)[2m > [22m[2mcatch broad (e: unknown) — generic Error & TypeError juga → null, bukan cuma RateLimitStoreError
+[22m[39m{"ts":"2026-12-04T10:54:51.154Z","level":"error","scope":"auth","message":"[auth][error]","code":"TypeError","provider":"credentials","route":"/api/auth/callback/credentials","error":{}}
+
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mauthorize() classification — return null tanpa throw (Req 1.4)[2m > [22m[2mcatch broad (e: unknown) — generic Error & TypeError juga → null, bukan cuma RateLimitStoreError
+[22m[39m{"ts":"2026-12-04T10:54:51.154Z","level":"error","scope":"auth","message":"[auth][error]","code":"unknown","provider":"credentials","route":"/api/auth/callback/credentials","error":"string-thrown"}
+
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mauthorize() classification — return null tanpa throw (Req 1.4)[2m > [22m[2mcatch broad (e: unknown) — generic Error & TypeError juga → null, bukan cuma RateLimitStoreError
+[22m[39m{"ts":"2026-12-04T10:54:51.155Z","level":"error","scope":"auth","message":"[auth][error]","code":"unknown","provider":"credentials","route":"/api/auth/callback/credentials"}
+
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mjwt() guard & sessionVersion null (Req 2.1, 9.2)[2m > [22m[2mprisma.user.findUnique throw di jalur refresh → return token existing tanpa throw/retry
+[22m[39m{"ts":"2026-12-04T10:54:51.157Z","level":"error","scope":"auth","message":"[auth][error]","code":"PrismaClientKnownRequestError","provider":"jwt","route":"/api/auth/callback/credentials","error":{"name":"PrismaClientKnownRequestError","code":"P1001"}}
+
+[90mstderr[2m | tests/unit/auth-callbacks.test.ts[2m > [22m[2mjwt() guard & sessionVersion null (Req 2.1, 9.2)[2m > [22m[2msessionVersion DB null (anomali pasca-backfill) → dinormalisasi 0, sesi tetap valid
+[22m[39m{"ts":"2026-12-04T10:54:51.160Z","level":"warn","scope":"auth","message":"sessionVersion DB null pasca-backfill — diperlakukan 0","userId":"u-1"}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/auth-callbacks.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 176[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/checkout-address-presentation.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 177[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/delete-button.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 102[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/profile-password-route.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/task425-paket-c.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 143[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/target-url-policy.test.ts [2m([22m[2m269 tests[22m[2m)[22m[32m 128[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/payment-transaction-id.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 195[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/reset-password-form.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/webhook-gross-amount.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 250[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/task397-note-patch.test.ts [2m([22m[2m55 tests[22m[2m)[22m[32m 82[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/midtrans-token-lock.test.ts [2m([22m[2m37 tests[22m[2m)[22m[32m 86[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/task422-order-receipt-interactions.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 84[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/profile-form-upload.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 78[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/performance-voter-presentation.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 93[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/search-suggest-presentation.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 80[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/profile-upload-signing.test.ts [2m([22m[2m40 tests[22m[2m)[22m[32m 61[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/task397-review-helpful.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 58[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/invoice-page.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 92[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/hero-section-presentation.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/profile-orders.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/webhook-fraud-status.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 84[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/admin-user-role-table.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 50[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/admin-brand-accord-patch.test.ts [2m([22m[2m33 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/order-detail-polling.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 59[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/checkout-shipping-controls.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/setup-env-guard.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 2408[2mms[22m[39m
+     [33m[2m✓[22m[39m throw kalau TEST_DATABASE_URL menunjuk DB non-test [33m 725[2mms[22m[39m
+     [33m[2m✓[22m[39m throw kalau DATABASE_URL (fallback .env) menunjuk DB non-test [33m 1077[2mms[22m[39m
+     [33m[2m✓[22m[39m lolos kalau TEST_DATABASE_URL menunjuk fhreiz_test [33m 604[2mms[22m[39m
+[90mstderr[2m | tests/unit/checkout-summary-feedback.test.ts[2m > [22m[2mringkasan dan feedback checkout[2m > [22m[2mmenampilkan isi item panjang, placeholder harga, dan total sementara tanpa ongkir
+[22m[39mReact does not recognize the `isLoading` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `isloading` instead. If you accidentally passed it from a parent component, remove it from the DOM element.
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/checkout-summary-feedback.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/catalog-report-page.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/get-client-ip.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/checkout-submit-cta.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 86[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/checkout-lint-rule.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 64[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/parfum-detail-page.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 50[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/rate-limit-store.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 93[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/task422-paket-a.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/auth-providers.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/invoice-navigation.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/cart-context-mutation.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+[90mstderr[2m | tests/unit/midtrans-snap-guard.test.ts[2m > [22m[2mcreateSnapToken guard Σ item_details = gross_amount[2m > [22m[2mTIDAK COCOK: melempar error spesifik dan fetch tidak terpanggil
+[22m[39m{"ts":"2026-12-04T10:54:53.144Z","level":"error","scope":"midtrans-service","message":"createSnapToken guard: Σ item_details != gross_amount — no-mutate","orderId":"ord-2","grossAmount":1,"itemSum":215000,"itemCount":2}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/parfum-browser.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/midtrans-snap-guard.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/home-page-presentation.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/task422-collection-interactions.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/account-navigation.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/sales-report-page.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 54[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/address-book-delete.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/rate-limit-key.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/address-validation.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/shipping-schema.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/profile-section-pages.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/invoice-history.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 57[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/sales-report-service.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/shipping-server.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+[90mstderr[2m | tests/unit/parfum-card.test.ts[2m > [22m[2mParfumCard[2m > [22m[2mpreserves safe images and large layout while exporting a reduced-motion-safe skeleton with matching anatomy
+[22m[39mReceived `true` for a non-boolean attribute `fill`.
+
+If you want to write it to the DOM, pass a string instead: fill="true" or fill={value.toString()}.
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/parfum-card.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/collection-report-page.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/mobile-buy-bar.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+[90mstderr[2m | tests/unit/sales-report-csv-route.test.ts[2m > [22m[2msales report CSV route[2m > [22m[2mreturns 500 when report storage fails instead of returning a false CSV
+[22m[39m{"ts":"2026-12-04T10:54:53.877Z","level":"error","scope":"api/admin/laporan/penjualan/csv","message":"Gagal menyiapkan CSV laporan penjualan","error":{}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/report-range.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/sales-report-csv-route.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+[90mstderr[2m | tests/unit/pos-transaction-route.test.ts[2m > [22m[2mGET /api/admin/kasir/transaksi[2m > [22m[2mmengembalikan 500 saat pembacaan DB gagal
+[22m[39m{"ts":"2026-12-04T10:54:53.969Z","level":"error","scope":"api/admin/kasir/transaksi","message":"Gagal membaca riwayat transaksi kasir","error":{}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/pos-transaction-route.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/pos-cash-orders-route.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/parfum-filter-panel.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/role-change-dialog.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/contact-submit.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/hero-video.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/admin-users-routes.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/parfum-gallery.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/pos-cash-order-service.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/owner-admin-ui.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/artikel-section-presentation.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+[90mstderr[2m | tests/unit/auth-ratelimit-failopen.test.ts[2m > [22m[2mauthorize() fail-open — store mati → bypass, login dilanjut (Req 3.2)[2m > [22m[2mmock rateLimitByEmail throw RateLimitStoreError + user tak ada → return null (gagal biasa, bukan throw)
+[22m[39m{"ts":"2026-12-04T10:54:54.516Z","level":"warn","scope":"auth","message":"rate-limit email store gagal — fail-open, login dilanjut tanpa limit","code":"rate_limit_store_failed","provider":"credentials","route":"/api/auth/callback/credentials","error":{"name":"RateLimitStoreError","status":500}}
+
+[90mstderr[2m | tests/unit/auth-ratelimit-failopen.test.ts[2m > [22m[2mauthorize() fail-open — store mati → bypass, login dilanjut (Req 3.2)[2m > [22m[2mmock rateLimitByEmail throw RateLimitStoreError + user tak ada → return null (gagal biasa, bukan throw)
+[22m[39m{"ts":"2026-12-04T10:54:54.518Z","level":"warn","scope":"security/auth","message":"login gagal: user tidak ditemukan / tanpa password","email":"a@test.dev"}
+
+[90mstderr[2m | tests/unit/auth-ratelimit-failopen.test.ts[2m > [22m[2mauthorize() fail-open — store mati → bypass, login dilanjut (Req 3.2)[2m > [22m[2mmock raw P1001 dari findUnique → sama: return null, bukan throw (bukti tidak conflated Req 3.1)
+[22m[39m{"ts":"2026-12-04T10:54:54.518Z","level":"warn","scope":"auth","message":"rate-limit email store gagal — fail-open, login dilanjut tanpa limit","code":"rate_limit_store_failed","provider":"credentials","route":"/api/auth/callback/credentials","error":{"name":"PrismaClientKnownRequestError","code":"P1001"}}
+
+[90mstderr[2m | tests/unit/auth-ratelimit-failopen.test.ts[2m > [22m[2mauthorize() fail-open — store mati → bypass, login dilanjut (Req 3.2)[2m > [22m[2mmock raw P1001 dari findUnique → sama: return null, bukan throw (bukti tidak conflated Req 3.1)
+[22m[39m{"ts":"2026-12-04T10:54:54.518Z","level":"warn","scope":"security/auth","message":"login gagal: user tidak ditemukan / tanpa password","email":"a@test.dev"}
+
+[90mstderr[2m | tests/unit/auth-ratelimit-failopen.test.ts[2m > [22m[2mauthorize() fail-open — store mati → bypass, login dilanjut (Req 3.2)[2m > [22m[2mfail-open BUKAN fail-closed: kredensial valid + store mati → tetap login (user object)
+[22m[39m{"ts":"2026-12-04T10:54:54.519Z","level":"warn","scope":"auth","message":"rate-limit email store gagal — fail-open, login dilanjut tanpa limit","code":"rate_limit_store_failed","provider":"credentials","route":"/api/auth/callback/credentials","error":{"name":"RateLimitStoreError","status":500}}
+
+[90mstderr[2m | tests/unit/auth-ratelimit-failopen.test.ts[2m > [22m[2mauthorize() fail-open — store mati → bypass, login dilanjut (Req 3.2)[2m > [22m[2mfail-open BUKAN fail-closed: kredensial valid + store mati → tetap login (user object)
+[22m[39m{"ts":"2026-12-04T10:54:54.520Z","level":"warn","scope":"auth","message":"rate-limit email store gagal — fail-open, login dilanjut tanpa limit","code":"rate_limit_store_failed","provider":"credentials","route":"/api/auth/callback/credentials","error":{"name":"PrismaClientKnownRequestError","code":"P1001"}}
+
+[90mstderr[2m | tests/unit/auth-ratelimit-failopen.test.ts[2m > [22m[2mauthorize() fail-open — store mati → bypass, login dilanjut (Req 3.2)[2m > [22m[2mfail-open BUKAN fail-closed: kredensial valid + store mati → tetap login (user object)
+[22m[39m{"ts":"2026-12-04T10:54:54.520Z","level":"warn","scope":"auth","message":"rate-limit email store gagal — fail-open, login dilanjut tanpa limit","code":"rate_limit_store_failed","provider":"credentials","route":"/api/auth/callback/credentials","error":{"name":"PrismaClientKnownRequestError","code":"P1017"}}
+
+[90mstderr[2m | tests/unit/auth-ratelimit-failopen.test.ts[2m > [22m[2mauthorize() fail-open — store mati → bypass, login dilanjut (Req 3.2)[2m > [22m[2merror generik dari isLimited tetap → null via catch terluar (tidak di-fail-open-kan)
+[22m[39m{"ts":"2026-12-04T10:54:54.521Z","level":"error","scope":"auth","message":"[auth][error]","code":"Error","provider":"credentials","route":"/api/auth/callback/credentials","error":{}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/validation.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/collection-report-service.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/auth-ratelimit-failopen.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/task421-admin-review-delete.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/button-loading.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/pos-transaction-page.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/profile-password-service.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/idempotency.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+[90mstderr[2m | tests/unit/webhook-signature.test.ts[2m > [22m[2mverifySignature / tryHexTo64 — hash-then-compare 64-byte (Task 1.2)[2m > [22m[2msecret hilang → throw MidtransConfigError (route memetakan ke 500, bukan 200)
+[22m[39m{"ts":"2026-12-04T10:54:54.890Z","level":"warn","scope":"midtrans-service","message":"MIDTRANS_SERVER_KEY belum di-set — Midtrans service tidak aktif."}
+
+[90mstderr[2m | tests/unit/webhook-signature.test.ts[2m > [22m[2mPOST /api/webhook/midtrans — preservasi raw + kontrak 200 (Task 1.1)[2m > [22m[2mpayload tanpa order_id → 200 {error}, tanpa mutasi DB, tanpa verify hash
+[22m[39m{"ts":"2026-12-04T10:54:54.903Z","level":"warn","scope":"api/webhook/midtrans","message":"Webhook Midtrans payload tidak valid"}
+
+[90mstderr[2m | tests/unit/webhook-signature.test.ts[2m > [22m[2mPOST /api/webhook/midtrans — preservasi raw + kontrak 200 (Task 1.1)[2m > [22m[2mgross_amount '100000.00' → hash dipanggil dengan string rawText-derived, bukan hasil normalisasi
+[22m[39m{"ts":"2026-12-04T10:54:54.905Z","level":"warn","scope":"api/webhook/midtrans","message":"Webhook Midtrans untuk order tidak ditemukan","orderId":"ORD-UNIT-1"}
+
+[90mstderr[2m | tests/unit/webhook-signature.test.ts[2m > [22m[2mPOST /api/webhook/midtrans — preservasi raw + kontrak 200 (Task 1.1)[2m > [22m[2msignature dari gross ternormalisasi ('100000') → 200 Invalid signature, DB tidak tersentuh
+[22m[39m{"ts":"2026-12-04T10:54:54.908Z","level":"warn","scope":"api/webhook/midtrans","message":"Webhook Midtrans signature tidak valid (401)","orderId":"ORD-UNIT-1"}
+
+[90mstderr[2m | tests/unit/webhook-signature.test.ts[2m > [22m[2mPOST /api/webhook/midtrans — preservasi raw + kontrak 200 (Task 1.1)[2m > [22m[2msignature salah (zeros) → jalur dummy + 200 kategori 401, DB tidak tersentuh
+[22m[39m{"ts":"2026-12-04T10:54:54.909Z","level":"warn","scope":"api/webhook/midtrans","message":"Webhook Midtrans signature tidak valid (401)","orderId":"ORD-UNIT-1"}
+
+[90mstderr[2m | tests/unit/webhook-signature.test.ts[2m > [22m[2mPOST /api/webhook/midtrans — preservasi raw + kontrak 200 (Task 1.1)[2m > [22m[2msecret hilang → 500 (fail-closed, bukan dummy-compare 200)
+[22m[39m{"ts":"2026-12-04T10:54:54.910Z","level":"warn","scope":"midtrans-service","message":"MIDTRANS_SERVER_KEY belum di-set — Midtrans service tidak aktif."}
+{"ts":"2026-12-04T10:54:54.910Z","level":"error","scope":"api/webhook/midtrans","message":"Webhook Midtrans gagal: MIDTRANS_SERVER_KEY belum di-set","orderId":"ORD-UNIT-1"}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/artikel-card-presentation.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+[90mstderr[2m | tests/unit/pos-service.test.ts[2m > [22m[2mcalculatePosTotals — formula terkunci[2m > [22m[2mtotal client DIABAIKAN: kirim 1 perak pun total server tetap dipakai
+[22m[39m{"ts":"2026-12-04T10:54:54.951Z","level":"warn","scope":"pos-service","message":"Selisih total client vs server (total client diabaikan)","clientTotal":1,"serverTotal":100000,"selisih":-99999}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/webhook-signature.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+[90mstderr[2m | tests/unit/parfum-weight.test.ts[2m > [22m[2mrequireWeightGram[2m > [22m[2mnull/undefined → 500 generik (tanpa fallback diam)
+[22m[39m{"ts":"2026-12-04T10:54:54.990Z","level":"error","scope":"parfum-weight","message":"weightGram null pasca-migrasi","parfumId":"p1"}
+{"ts":"2026-12-04T10:54:54.991Z","level":"error","scope":"parfum-weight","message":"weightGram null pasca-migrasi","parfumId":"p1"}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/pos-service.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/proxy-auth-bypass.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/parfum-weight.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/auth-jwt-refresh.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/order-email.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/user-role-service.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/report-navigation.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/auth-authorize.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/admin-orders-online-filter.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/variant-migration-contract.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/task423-manual-payment-route.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/auth-error-logging.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/invoice-service.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/order-status.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/catalog-report-service.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/profile-orders-service.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/profile-password-session.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/set-owner.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/session-version.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/owner-admin-access.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+[90mstderr[2m | tests/unit/env.test.ts[2m > [22m[2mvalidateEnv[2m > [22m[2mmeng-throw kalau DATABASE_URL atau AUTH_SECRET kosong (semua env)
+[22m[39m[env] Environment variable WAJIB belum diisi: DATABASE_URL. Lihat .env.example. code:"env_validation_failed".
+[env] Environment variable WAJIB belum diisi: AUTH_SECRET. Lihat .env.example. code:"env_validation_failed".
+
+[90mstderr[2m | tests/unit/env.test.ts[2m > [22m[2mvalidateEnv[2m > [22m[2mmeng-throw di production kalau RESEND_API_KEY kosong
+[22m[39m[env] Environment variable WAJIB di production belum diisi: RESEND_API_KEY. Tanpa ini email tidak terkirim dan fallback log bisa membocorkan token reset password. Lihat .env.example. code:"env_validation_failed".
+
+[90mstderr[2m | tests/unit/env.test.ts[2m > [22m[2mvalidateEnv[2m > [22m[2mtidak throw di production kalau RESEND_API_KEY terisi
+[22m[39m[env] PERINGATAN (production): env berikut belum diisi dan fitur terkait tidak akan bekerja penuh: AUTH_GOOGLE_ID, AUTH_GOOGLE_SECRET, NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET, CRON_SECRET, RAJAONGKIR_ORIGIN_ID. Cek .env.example untuk detail.
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/env.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/revalidate.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/variants.test.ts [2m([22m[2m36 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/pos-mark-paid.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/pos-payment-client.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/pos-poll-limit.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/roles.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/task423-manual-payment-transition.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/address-edit-payload.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/cloudinary.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/checkout-online-payment.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/pos-payment-methods.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/cart-mobile-contract.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/checkout-address-book.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/notes-explorer-presentation.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/report-csv.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/orders-status-filter.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/pos-transaction-table.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+[90mstderr[2m | tests/unit/checkout-weight.test.ts[2m > [22m[2massertWeightGram strict pasca-migrasi (500, bukan fallback)[2m > [22m[2mnilai valid lewat apa adanya; null → Error 500-style + bukan CheckoutWeightError
+[22m[39m{"ts":"2026-12-04T10:54:56.223Z","level":"error","scope":"checkout-weight","message":"weightGram null pasca-migrasi","parfumId":"p-1"}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/checkout-weight.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/order-status-email.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/auth-session-strategy.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/webhook-idempotency.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m127 passed[39m[22m[90m (127)[39m
+[2m      Tests [22m [1m[32m1592 passed[39m[22m[90m (1592)[39m
+[2m   Start at [22m 17:54:49
+[2m   Duration [22m 6.93s[2m (transform 7.11s, setup 0ms, import 31.19s, tests 10.32s, environment 14ms)[22m
+
+JSON report written to /home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/artifacts/fase-de/20261204-175448/unit.json
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   66.97 |     61.1 |   65.02 |    69.3 |                   
+ scripts           |   34.69 |       50 |    62.5 |   33.33 |                   
+  set-owner.ts     |   34.69 |       50 |    62.5 |   33.33 | 35,38,44-89,94-96 
+ src               |     100 |     87.5 |     100 |     100 |                   
+  auth.config.ts   |     100 |      100 |     100 |     100 |                   
+  proxy.ts         |     100 |     87.5 |     100 |     100 | 8,37              
+ ...p/(storefront) |     100 |      100 |     100 |     100 |                   
+  page.tsx         |     100 |      100 |     100 |     100 |                   
+ ...ront)/checkout |   41.14 |    38.25 |   47.05 |   43.33 |                   
+  page.tsx         |   41.14 |    38.25 |   47.05 |   43.33 | ...19,231-305,417 
+ ...efront)/kontak |     100 |      100 |     100 |     100 |                   
+  actions.ts       |     100 |      100 |     100 |     100 |                   
+ ...efront)/orders |   12.76 |    10.52 |    6.25 |   13.63 |                   
+  page.tsx         |   12.76 |    10.52 |    6.25 |   13.63 | 54-243            
+ ...t)/orders/[id] |   30.16 |    37.58 |   31.57 |   33.75 |                   
+  page.tsx         |   30.16 |    37.58 |   31.57 |   33.75 | ...43-251,256,270 
+ ...s/[id]/invoice |     100 |    85.71 |     100 |     100 |                   
+  ...ce.module.css |       0 |        0 |       0 |       0 |                   
+  page.tsx         |     100 |    85.71 |     100 |     100 | 67-68,104,106     
+ .../parfum/[slug] |   61.11 |    58.33 |   66.66 |   66.66 |                   
+  page.tsx         |   61.11 |    58.33 |   66.66 |   66.66 | 26-29,229         
+ ...front)/profile |   85.71 |      100 |      50 |   85.71 |                   
+  layout.tsx       |      50 |      100 |       0 |      50 | 8                 
+  page.tsx         |     100 |      100 |     100 |     100 |                   
+ ...file/addresses |     100 |      100 |     100 |     100 |                   
+  page.tsx         |     100 |      100 |     100 |     100 |                   
+ ...rofile/details |     100 |      100 |     100 |     100 |                   
+  page.tsx         |     100 |      100 |     100 |     100 |                   
+ ...ofile/invoices |     100 |      100 |     100 |     100 |                   
+  page.tsx         |     100 |      100 |     100 |     100 |                   
+ ...profile/orders |     100 |      100 |     100 |     100 |                   
+  page.tsx         |     100 |      100 |     100 |     100 |                   
+ ...ofile/security |     100 |      100 |     100 |     100 |                   
+  page.tsx         |     100 |      100 |     100 |     100 |                   
+ ...asir/transaksi |      95 |       50 |     100 |     100 |                   
+  page.tsx         |      95 |       50 |     100 |     100 | 10-29             
+ .../admin/laporan |   85.71 |       75 |     100 |   85.71 |                   
+  page.tsx         |   85.71 |       75 |     100 |   85.71 | 28                
+ ...aporan/katalog |      92 |    86.11 |     100 |   95.34 |                   
+  ...logButton.tsx |     100 |      100 |     100 |     100 |                   
+  ...rt-service.ts |     100 |      100 |     100 |     100 |                   
+  ...rt.module.css |       0 |        0 |       0 |       0 |                   
+  error.tsx        |     100 |      100 |     100 |     100 |                   
+  loading.tsx      |     100 |      100 |     100 |     100 |                   
+  page.tsx         |   84.61 |    82.14 |     100 |      90 | 39-40             
+ ...aporan/koleksi |     100 |    89.28 |     100 |     100 |                   
+  ...rt-service.ts |     100 |    78.57 |     100 |     100 | 87-102            
+  error.tsx        |     100 |      100 |     100 |     100 |                   
+  loading.tsx      |     100 |      100 |     100 |     100 |                   
+  page.tsx         |     100 |      100 |     100 |     100 |                   
+ ...oran/penjualan |    93.1 |    22.72 |   83.33 |    92.3 |                   
+  ReportTable.tsx  |    90.9 |    16.66 |      80 |   90.47 | 138-162           
+  ...page-utils.ts |     100 |       50 |     100 |     100 | 12-13             
+ ...p/admin/orders |   71.42 |       60 |      20 |   71.42 |                   
+  page.tsx         |   71.42 |       60 |      20 |   71.42 | 76-122            
+ ...pp/admin/users |   83.33 |       75 |     100 |   83.33 |                   
+  layout.tsx       |   83.33 |       75 |     100 |   83.33 | 8                 
+ ...n/accords/[id] |   83.33 |       75 |     100 |   84.84 |                   
+  route.ts         |   83.33 |       75 |     100 |   84.84 | 52,61,70-72       
+ ...in/brands/[id] |   83.78 |       75 |     100 |   85.29 |                   
+  route.ts         |   83.78 |       75 |     100 |   85.29 | 57,66,75-77       
+ ...asir/transaksi |      96 |       92 |     100 |     100 |                   
+  route.ts         |      96 |       92 |     100 |     100 | 17,59,91-92       
+ .../penjualan/csv |   95.23 |       90 |     100 |     100 |                   
+  route.ts         |   95.23 |       90 |     100 |     100 | 23                
+ ...min/notes/[id] |   71.15 |    77.77 |      50 |   67.44 |                   
+  route.ts         |   71.15 |    77.77 |      50 |   67.44 | 66-95             
+ ...in/orders/[id] |   73.91 |    66.66 |      50 |   80.95 |                   
+  route.ts         |   73.91 |    66.66 |      50 |   80.95 | 23,31,54-58       
+ ...n/reviews/[id] |     100 |      100 |     100 |     100 |                   
+  route.ts         |     100 |      100 |     100 |     100 |                   
+ ...pi/admin/users |   87.17 |    72.72 |     100 |   93.93 |                   
+  route.ts         |   87.17 |    72.72 |     100 |   93.93 | 56,71             
+ ...min/users/[id] |   86.84 |    77.77 |     100 |   90.62 |                   
+  route.ts         |   86.84 |    77.77 |     100 |   90.62 | 29,61,75          
+ .../cart/[itemId] |      52 |       50 |      50 |      50 |                   
+  route.ts         |      52 |       50 |      50 |      50 | 24,31-45          
+ ...app/api/orders |   45.87 |    34.11 |      25 |   47.05 |                   
+  route.ts         |   45.87 |    34.11 |      25 |   47.05 | ...28-232,255-295 
+ ...payment/config |   83.33 |       75 |     100 |   83.33 |                   
+  route.ts         |   83.33 |       75 |     100 |   83.33 | 9                 
+ ...yment/midtrans |   75.75 |    72.72 |      50 |   82.75 |                   
+  route.ts         |   75.75 |    72.72 |      50 |   82.75 | 30-32,46,64       
+ ...trans/checkout |   80.39 |    70.83 |   66.66 |   86.66 |                   
+  route.ts         |   80.39 |    70.83 |   66.66 |   86.66 | 35-37,50,124,140  
+ ...pp/api/profile |     100 |      100 |     100 |     100 |                   
+  route.ts         |     100 |      100 |     100 |     100 |                   
+ ...file/addresses |     100 |    85.71 |     100 |     100 |                   
+  route.ts         |     100 |    85.71 |     100 |     100 | 23,59             
+ ...addresses/[id] |     100 |       90 |     100 |     100 |                   
+  route.ts         |     100 |       90 |     100 |     100 | 42,77             
+ ...s/[id]/default |     100 |    91.66 |     100 |     100 |                   
+  route.ts         |     100 |    91.66 |     100 |     100 | 42                
+ ...ofile/password |     100 |      100 |     100 |     100 |                   
+  route.ts         |     100 |      100 |     100 |     100 |                   
+ ...i/reviews/[id] |   46.34 |     38.7 |      50 |   47.36 |                   
+  route.ts         |   46.34 |     38.7 |      50 |   47.36 | ...5,30,53,76-103 
+ ...udinary-params |   94.73 |    92.68 |     100 |   97.14 |                   
+  route.ts         |   94.73 |    92.68 |     100 |   97.14 | 62                
+ ...bhook/midtrans |   90.69 |    84.21 |      50 |   90.47 |                   
+  route.ts         |   90.69 |    84.21 |      50 |   90.47 | 18,27,34,59       
+ ...ssword/[token] |   86.66 |    54.16 |      50 |   89.65 |                   
+  page.tsx         |   86.66 |    54.16 |      50 |   89.65 | 48,84-100         
+ ...mponents/admin |   58.59 |    47.46 |      50 |    61.9 |                   
+  AdminNav.tsx     |   51.85 |       55 |   35.71 |   57.14 | 32-37,86-121      
+  ...RoleTable.tsx |    77.5 |    46.66 |      70 |   86.11 | ...05-106,153-154 
+  DeleteButton.tsx |      80 |       50 |   83.33 |      80 | 38-39,43-44,51    
+  NoteForm.tsx     |      35 |    36.36 |   23.52 |   37.83 | ...25-180,200-225 
+  ParfumForm.tsx   |   58.82 |    45.45 |      36 |   60.41 | ...68-181,198-379 
+  ...dsManager.tsx |   75.47 |       65 |   73.91 |   79.77 | ...06,315,340-370 
+  ...eteButton.tsx |   35.71 |       60 |   11.11 |   37.03 | 41-85             
+  ...ngeDialog.tsx |   23.68 |    15.38 |   28.57 |      25 | 36-64,77-81       
+ ...ts/admin/kasir |   15.21 |      9.8 |   18.75 |   16.66 |                   
+  ...iptButton.tsx |     100 |      100 |     100 |     100 |                   
+  ...toryTable.tsx |     9.3 |      9.8 |    7.14 |   10.25 | 51-181            
+ ...omponents/home |   68.78 |    71.11 |   68.62 |   70.06 |                   
+  ...elSection.tsx |     100 |      100 |     100 |     100 |                   
+  HeroSection.tsx  |     100 |      100 |     100 |     100 |                   
+  HeroVideo.tsx    |   92.55 |    90.19 |   83.87 |      96 | 113,159,199       
+  ...sCarousel.tsx |   27.69 |    32.25 |   21.42 |    30.5 | ...,61-95,108,125 
+  ...sExplorer.tsx |     100 |      100 |     100 |     100 |                   
+  hero-clips.ts    |     100 |      100 |     100 |     100 |                   
+ ...ponents/layout |   73.09 |    62.56 |   54.71 |   75.82 |                   
+  BottomNav.tsx    |      75 |    68.29 |   42.85 |      75 | 17-19,87-113      
+  Footer.tsx       |     100 |      100 |     100 |     100 |                   
+  LogoutButton.tsx |   21.05 |     3.84 |   11.11 |   22.85 | 23-29,33-58,66-85 
+  Navbar.tsx       |   47.36 |    47.05 |   35.71 |      50 | 44,121-230        
+  ...chSuggest.tsx |    92.5 |    83.72 |      85 |   96.33 | 72,87,92-93       
+ ...ponents/orders |     100 |      100 |     100 |     100 |                   
+  ...iceButton.tsx |     100 |      100 |     100 |     100 |                   
+ ...ponents/parfum |   73.44 |       61 |   86.79 |   81.35 |                   
+  MobileBuyBar.tsx |   91.66 |    83.33 |     100 |     100 | 18,43             
+  ...umBrowser.tsx |      65 |    54.48 |   79.16 |   74.35 | 196-247           
+  ParfumFilter.tsx |   92.59 |    80.76 |    87.5 |    92.3 | 109,238           
+  ...lterPanel.tsx |   92.15 |    70.83 |     100 |   95.45 | 49-50             
+ .../parfum/detail |   77.84 |    67.85 |   67.08 |   81.05 |                   
+  ...ionButton.tsx |   65.11 |    43.47 |      25 |      70 | ...33-42,65,72,81 
+  ...umGallery.tsx |   93.05 |     87.5 |     100 |   95.23 | 57-59             
+  ...anceVoter.tsx |     100 |    90.32 |     100 |     100 | 59-81             
+  ...wComposer.tsx |      75 |    63.41 |   41.66 |   79.59 | ...96,128-141,147 
+  ...ewSection.tsx |   65.09 |    50.94 |   56.66 |   69.14 | ...46,264,337-341 
+ ...onents/profile |   46.52 |    50.58 |    56.7 |   49.29 |                   
+  ...PageShell.tsx |     100 |       75 |     100 |     100 | 28                
+  ...ttingsNav.tsx |     100 |       50 |     100 |     100 | 27-29             
+  AddressBook.tsx  |   21.11 |    32.97 |   31.25 |   22.16 | ...29-340,378-415 
+  AddressForm.tsx  |   63.01 |       55 |    67.5 |   66.66 | ...27-270,297-311 
+  ...swordForm.tsx |     100 |    91.66 |     100 |     100 | 26,75-76          
+  ...ceHistory.tsx |     100 |      100 |     100 |     100 |                   
+  ProfileForm.tsx  |   63.82 |    65.11 |   36.36 |      70 | 95-108,142        
+  ...ileOrders.tsx |     100 |      100 |     100 |     100 |                   
+  ...eSettings.tsx |     100 |       75 |     100 |     100 | 29-49             
+ src/components/ui |   47.82 |    64.04 |   57.89 |      50 |                   
+  ArtikelCard.tsx  |     100 |    76.19 |     100 |     100 | 37,44,48-66       
+  Button.tsx       |     100 |      100 |     100 |     100 |                   
+  ...irmDialog.tsx |   21.87 |       15 |      20 |   20.68 | 31-58,64-76       
+  Logo.tsx         |   66.66 |       50 |   66.66 |   66.66 | 24                
+  NoteChip.tsx     |     100 |    66.66 |     100 |     100 | 19                
+  ParfumCard.tsx   |     100 |       85 |     100 |     100 | 35,106-109        
+  Reveal.tsx       |   33.33 |     37.5 |      25 |   38.46 | 16-28             
+ src/context       |   38.26 |    55.67 |      50 |   39.79 |                   
+  CartContext.tsx  |   38.26 |    55.67 |      50 |   39.79 | 48,68,128,156-281 
+ src/lib           |   72.22 |    66.19 |    72.1 |   73.38 |                   
+  accord-accent.ts |     100 |      100 |     100 |     100 |                   
+  ...-callbacks.ts |   86.74 |    79.74 |   57.14 |   88.15 | ...00,178,187,201 
+  auth-error.ts    |     100 |      100 |     100 |     100 |                   
+  ...-providers.ts |     100 |      100 |     100 |     100 |                   
+  cache.ts         |   66.66 |        0 |       0 |   66.66 | 13                
+  cart-service.ts  |    8.45 |     4.65 |    9.09 |    9.37 | ...62-100,110-221 
+  ...out-weight.ts |     100 |     91.3 |     100 |     100 | 31,41             
+  cloudinary.ts    |   93.33 |    86.66 |     100 |     100 | 7,16              
+  csrf.ts          |   91.66 |      100 |     100 |      90 | 13                
+  email.ts         |   59.15 |       40 |   66.66 |   58.82 | ...41-155,249-264 
+  env.ts           |    77.5 |       75 |    64.7 |      75 | ...1,64,72,92-104 
+  format.ts        |     100 |      100 |     100 |     100 |                   
+  get-client-ip.ts |   96.77 |    93.75 |     100 |     100 | 19,43             
+  ...ncy-errors.ts |     100 |      100 |     100 |     100 |                   
+  ...cy-service.ts |    48.1 |    36.61 |   68.42 |   47.94 | 28,119-251        
+  ...ce-service.ts |     100 |      100 |     100 |     100 |                   
+  logger.ts        |      50 |    35.71 |   66.66 |      50 | 31-34,38-43,49-50 
+  ...ns-service.ts |   78.78 |       70 |   83.33 |   77.77 | ...81-197,240-246 
+  ...en-service.ts |   94.11 |    82.92 |     100 |   96.77 | 46                
+  ...ifications.ts |   57.14 |    14.28 |     100 |   66.66 | 23-24             
+  order-service.ts |   65.44 |    69.25 |      65 |   66.87 | ...4,926,987,1013 
+  order-status.ts  |     100 |      100 |     100 |     100 |                   
+  parfum-weight.ts |      95 |       80 |     100 |      95 | 54                
+  ...ent-client.ts |   86.95 |    88.57 |      70 |    92.3 | 36,63,86          
+  pos-service.ts   |   96.96 |    81.57 |     100 |   96.77 | 101,114           
+  prisma.ts        |      80 |       75 |     100 |      80 | 23-24             
+  profile-image.ts |   94.73 |    94.11 |     100 |     100 | 18                
+  ...er-service.ts |     100 |      100 |     100 |     100 |                   
+  ...rd-service.ts |     100 |      100 |     100 |     100 |                   
+  ...-limit-key.ts |    92.3 |    79.16 |     100 |    92.3 | 75-78             
+  rate-limit.ts    |   53.89 |       40 |   48.71 |   55.34 | ...93-430,437-455 
+  report-csv.ts    |     100 |      100 |     100 |     100 |                   
+  report-range.ts  |    92.3 |    78.57 |     100 |   98.33 | 138               
+  revalidate.ts    |     100 |      100 |     100 |     100 |                   
+  roles.ts         |     100 |      100 |     100 |     100 |                   
+  ...rt-service.ts |      98 |    85.71 |   91.66 |   97.91 | 22                
+  security-log.ts  |      75 |       50 |     100 |      75 | 12                
+  ...on-version.ts |     100 |      100 |     100 |     100 |                   
+  ...ng-service.ts |   60.37 |    62.16 |      75 |      62 | 29,47,55-92,143   
+  stock-service.ts |   14.28 |       10 |   16.66 |   14.28 | 10-11,36,69-187   
+  ...le-service.ts |   94.44 |    90.47 |     100 |   96.87 | 93                
+  utils.ts         |    12.5 |        0 |      50 |      20 | 12-15             
+  uuid.ts          |     100 |      100 |     100 |     100 |                   
+  validation.ts    |   87.15 |    71.92 |   57.89 |   88.57 | ...41,354,363,432 
+ ...ib/validations |   92.98 |    89.13 |     100 |   94.11 |                   
+  shipping.ts      |   89.74 |    88.46 |     100 |    90.9 | 85-87             
+  variants.ts      |     100 |       90 |     100 |     100 | 20                
+ tests/helpers     |     100 |      100 |     100 |     100 |                   
+  ...url-policy.ts |     100 |      100 |     100 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------

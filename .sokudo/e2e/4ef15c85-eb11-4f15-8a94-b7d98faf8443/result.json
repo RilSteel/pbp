@@ -1,0 +1,357 @@
+{
+  "runId": "4ef15c85-eb11-4f15-8a94-b7d98faf8443",
+  "workspace": "2df3d13a-bf44-4eb2-a4d6-dab1fd398112",
+  "trigger": "agent",
+  "workerId": "2beca9ce-b5f5-4fb1-977a-3c77c24e7cf0",
+  "status": "failed",
+  "jobs": [
+    {
+      "flowPath": "e2e/profile-address-default.yaml",
+      "flowName": "profile-address-default",
+      "status": "failed",
+      "steps": [
+        {
+          "index": 0,
+          "label": "launchApp",
+          "sourceLine": 6,
+          "status": "success",
+          "workedMs": 58
+        },
+        {
+          "index": 1,
+          "label": "assertVisible \"Are you sure you want to sign out?\"",
+          "sourceLine": 7,
+          "status": "failed",
+          "workedMs": 17001,
+          "error": {
+            "kind": "not-found",
+            "message": "no element matched within 17000ms",
+            "sourceLine": 7,
+            "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/4ef15c85-eb11-4f15-8a94-b7d98faf8443/profile-address-default/step-1-fail.png",
+            "consoleTail": [
+              "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+              "error: WebSocket connection to 'ws://127.0.0.1:3100/_next/hmr?id=DonV8ylC6rUBH4503DupV' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+              "error: WebSocket connection to 'ws://127.0.0.1:3100/_next/hmr?id=DonV8ylC6rUBH4503DupV' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+              "error: WebSocket connection to 'ws://127.0.0.1:3100/_next/hmr?id=DonV8ylC6rUBH4503DupV' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+              "error: WebSocket connection to 'ws://127.0.0.1:3100/_next/hmr?id=DonV8ylC6rUBH4503DupV' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+            ],
+            "domExcerpt": "<body class=\"__next-auth-theme-auto\"><div class=\"page\"><div class=\"signout\"><div class=\"card\"><h1>Signout</h1><p>Are you sure you want to sign out?</p><form action=\"http://localhost:3100/api/auth/signout\" method=\"POST\"><input type=\"hidden\" name=\"csrfToken\" value=\"c318b52952bd6ca36e630e07a3ea32ae11bd606a85090f5c4f90cde76a993d1a\"><button id=\"submitButton\" type=\"submit\">Sign out</button></form></div></div></div></body>"
+          },
+          "screenshotPath": "/home/fhreiz/projects/Ngodang-ngoding/Belajar/Fragrance_store/fragrance-sandbox/.sokudo/e2e/4ef15c85-eb11-4f15-8a94-b7d98faf8443/profile-address-default/step-1-fail.png"
+        },
+        {
+          "index": 2,
+          "label": "tapOn \"Sign out\"",
+          "sourceLine": 8,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 3,
+          "label": "openLink \"http://localhost:3100/login?callbackUrl=/profile\"",
+          "sourceLine": 9,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 4,
+          "label": "assertVisible \"Masuk ke akun kamu\"",
+          "sourceLine": 10,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 5,
+          "label": "inputText \"task177-address-ui@example.test\"",
+          "sourceLine": 11,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 6,
+          "label": "inputText \"Task177Test!2026\"",
+          "sourceLine": 12,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 7,
+          "label": "tapOn \"Masuk dengan Email\"",
+          "sourceLine": 13,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 8,
+          "label": "assertVisible \"Batas tiga alamat tercapai.\"",
+          "sourceLine": 14,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 9,
+          "label": "assertVisible \"Penerima Rumah\"",
+          "sourceLine": 15,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 10,
+          "label": "assertVisible \"Utama\"",
+          "sourceLine": 16,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 11,
+          "label": "assertVisible \"Kantor\"",
+          "sourceLine": 17,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 12,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 18,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 13,
+          "label": "assertVisible \"Penerima Rumah · 081234567890\"",
+          "sourceLine": 19,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 14,
+          "label": "assertVisible \"Jl. Asia Afrika No. 5 Lantai 2\"",
+          "sourceLine": 20,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 15,
+          "label": "tapOn css=\"button[aria-label*='Kantor, penerima Penerima Kantor']\"",
+          "sourceLine": 21,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 16,
+          "label": "assertVisible \"Kantor sekarang menjadi alamat utama.\"",
+          "sourceLine": 22,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 17,
+          "label": "assertVisible \"Kantor\"",
+          "sourceLine": 23,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 18,
+          "label": "assertVisible \"Utama\"",
+          "sourceLine": 24,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 19,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 25,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 20,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 26,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 21,
+          "label": "takeScreenshot \"task178-kantor-utama.png\"",
+          "sourceLine": 27,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 22,
+          "label": "pressKey \"Tab\"",
+          "sourceLine": 28,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 23,
+          "label": "pressKey \"Tab\"",
+          "sourceLine": 29,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 24,
+          "label": "pressKey \"Tab\"",
+          "sourceLine": 30,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 25,
+          "label": "assertVisible css=\"button[aria-label*='penerima Penerima Rumah']:focus\"",
+          "sourceLine": 31,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 26,
+          "label": "pressKey \"Enter\"",
+          "sourceLine": 32,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 27,
+          "label": "assertVisible \"sekarang menjadi alamat utama.\"",
+          "sourceLine": 33,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 28,
+          "label": "assertVisible \"Penerima Rumah\"",
+          "sourceLine": 34,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 29,
+          "label": "tapOn css=\"button[aria-label*='Kantor, penerima Penerima Kantor']\"",
+          "sourceLine": 35,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 30,
+          "label": "assertVisible \"Kantor sekarang menjadi alamat utama.\"",
+          "sourceLine": 36,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 31,
+          "label": "openLink \"http://localhost:3100/profile\"",
+          "sourceLine": 37,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 32,
+          "label": "assertVisible \"Kantor\"",
+          "sourceLine": 38,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 33,
+          "label": "assertVisible \"Utama\"",
+          "sourceLine": 39,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 34,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 40,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 35,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 41,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 36,
+          "label": "assertVisible \"Penerima Rumah · 081234567890\"",
+          "sourceLine": 42,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 37,
+          "label": "assertVisible \"Jl. Asia Afrika No. 5 Lantai 2\"",
+          "sourceLine": 43,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 38,
+          "label": "takeScreenshot \"task178-kantor-setelah-reload.png\"",
+          "sourceLine": 44,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 39,
+          "label": "tapOn css=\"button[aria-label*='penerima Penerima Rumah']\"",
+          "sourceLine": 45,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 40,
+          "label": "assertVisible \"sekarang menjadi alamat utama.\"",
+          "sourceLine": 46,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 41,
+          "label": "assertVisible \"Penerima Rumah\"",
+          "sourceLine": 47,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 42,
+          "label": "assertVisible \"Utama\"",
+          "sourceLine": 48,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 43,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 49,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 44,
+          "label": "assertNotVisible css=\"section[aria-labelledby='address-book-heading'] ol li:nth-ch…\"",
+          "sourceLine": 50,
+          "status": "skipped",
+          "workedMs": 0
+        },
+        {
+          "index": 45,
+          "label": "takeScreenshot \"task178-rumah-dipulihkan.png\"",
+          "sourceLine": 51,
+          "status": "skipped",
+          "workedMs": 0
+        }
+      ],
+      "startedMs": 1791045600985,
+      "endedMs": 1791045618090
+    }
+  ],
+  "startedMs": 1791045600984,
+  "endedMs": 1791045618091
+}

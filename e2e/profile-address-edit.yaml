@@ -1,0 +1,44 @@
+url: http://localhost:3100/login?callbackUrl=/profile
+name: profile-address-edit
+tags: [address-book, task-177]
+clearState: true
+---
+- launchApp: "http://localhost:3100/login?callbackUrl=/profile"
+- assertVisible: "Masuk ke akun kamu"
+- inputText: {"selector":"#login-email","text":"task177-address-ui@example.test"}
+- inputText: {"selector":"#login-password","text":"Task177Test!2026"}
+- tapOn: "Masuk dengan Email"
+- assertVisible: "Batas tiga alamat tercapai."
+- tapOn: "Edit alamat Rumah"
+- assertVisible: "Edit alamat: Rumah"
+- assertVisible: "Belum ada perubahan untuk disimpan."
+- takeScreenshot: "task177-edit-prefill.png"
+- inputText: {"selector":"#address-label","text":"  Rumah Utama  "}
+- inputText: {"selector":"#address-detailAddress","text":"  Jl. Sukajadi No. 12 RT 01 RW 02  "}
+- tapOn: "Simpan perubahan"
+- assertVisible: "Perubahan alamat berhasil disimpan."
+- openLink: "http://localhost:3100/profile"
+- assertVisible: "Rumah Utama"
+- assertVisible: "Jl. Sukajadi No. 12 RT 01 RW 02"
+- assertVisible: "Utama"
+- assertVisible: "Batas tiga alamat tercapai."
+- takeScreenshot: "task177-edit-nonlocation.png"
+- tapOn: "Edit alamat Rumah Utama"
+- assertVisible: "Belum ada perubahan untuk disimpan."
+- inputText: {"selector":"#address-districtName","text":"Cicendo"}
+- inputText: {"selector":"#address-postalCode","text":"40171"}
+- tapOn: "Simpan perubahan"
+- assertVisible: "Perubahan alamat berhasil disimpan."
+- assertVisible: "Tujuan ongkir dilengkapi saat checkout."
+- openLink: "http://localhost:3100/profile"
+- assertVisible: "Cicendo, Bandung, Jawa Barat 40171"
+- assertVisible: "Batas tiga alamat tercapai."
+- takeScreenshot: "task177-edit-location.png"
+- tapOn: "Edit alamat Rumah Utama"
+- inputText: {"selector":"#address-recipientPhone","text":"abcdefgh"}
+- tapOn: "Simpan perubahan"
+- assertVisible: "Nomor HP harus diawali"
+- tapOn: "Batal"
+- openLink: "http://localhost:3100/profile"
+- assertVisible: "Penerima Rumah · 081234567890"
+- assertVisible: "Cicendo, Bandung, Jawa Barat 40171"

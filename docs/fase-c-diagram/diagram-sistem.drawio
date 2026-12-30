@@ -1,0 +1,1290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-11-01T00:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="page-01" name="00 Indeks dan Keterlacakan">
+    <mxGraphModel dx="1422" dy="798" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="00 Indeks dan Keterlacakan: Fase C Master" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#263238;fontColor=#ffffff;fontStyle=1;fontSize=18;strokeColor=#263238;" parent="1" vertex="1">
+          <mxGeometry x="20" y="18" width="1129" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="pre" value="&lt;b&gt;Prakondisi&lt;/b&gt;&lt;br&gt;Inventaris use case dan source evidence sudah tersedia." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="20" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Postkondisi&lt;/b&gt;&lt;br&gt;Setiap ID muncul tepat sekali pada inventaris; target halaman menjadi entry point pembacaan." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="400" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="evidence" value="&lt;b&gt;Bukti&lt;/b&gt;&lt;br&gt;Status ditetapkan dari source repository, bukan klaim runtime." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e7eef0;fontColor=#263238;strokeColor=#607d8b;fontStyle=1;fontSize=10;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="780" y="72" width="369" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="&lt;b&gt;Kebijakan status&lt;/b&gt;&lt;br&gt;VERIFIED FROM SOURCE: route, component, service, model, atau boundary ditemukan pada source.&lt;br&gt;INFERRED FROM SOURCE: alur diringkas dari beberapa bukti source, tanpa verifikasi runtime/provider.&lt;br&gt;UNCHECKED: bukti kanonik belum ditemukan atau memerlukan provider/data eksternal." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="20" y="140" width="1129" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-0" value="&lt;b&gt;S3-1-A&lt;/b&gt; Registrasi Akun&lt;br&gt;Target: A01 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/register/route.ts; src/lib/validation.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="202" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-1" value="&lt;b&gt;S3-1-F&lt;/b&gt; Login&lt;br&gt;Target: A01 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/auth/[...nextauth]/route.ts; src/auth.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="202" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-2" value="&lt;b&gt;S3-1-G&lt;/b&gt; Logout&lt;br&gt;Target: A01 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/components/layout/Navbar.tsx; src/auth.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="227" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-3" value="&lt;b&gt;S3-6-C&lt;/b&gt; Reset Password&lt;br&gt;Target: A01 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/auth/forgot-password/route.ts; reset-password/route.ts; src/lib/email.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="227" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-4" value="&lt;b&gt;S3-6-A&lt;/b&gt; Mengubah Password&lt;br&gt;Target: A01 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/profile/password/route.ts; src/lib/profile-password-service.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="252" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-5" value="&lt;b&gt;S3-6-B&lt;/b&gt; Memperbarui Profil Akun&lt;br&gt;Target: A01 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/profile/route.ts; src/components/profile/ProfileForm.tsx&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="252" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-6" value="&lt;b&gt;S1-3-A&lt;/b&gt; Melihat Daftar Akun&lt;br&gt;Target: A02 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/admin/users/page.tsx; src/app/api/admin/users/route.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="277" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-7" value="&lt;b&gt;S1-3-B&lt;/b&gt; Mengubah Peran Akun&lt;br&gt;Target: A02 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/admin/users/[id]/route.ts; src/lib/user-role-service.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="277" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-8" value="&lt;b&gt;S2-2-A&lt;/b&gt; Menambah Data Katalog&lt;br&gt;Target: A03 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/admin/parfum/route.ts; brands; notes; accords&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="302" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-9" value="&lt;b&gt;S2-2-B&lt;/b&gt; Mengubah Data Katalog&lt;br&gt;Target: A03 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/admin/parfum/[id]/route.ts; ParfumForm.tsx&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="302" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-10" value="&lt;b&gt;S2-2-C&lt;/b&gt; Menghapus Data Katalog&lt;br&gt;Target: A03 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/admin/parfum/[id]/route.ts; delete guard&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="327" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-11" value="&lt;b&gt;S2-3-B&lt;/b&gt; Mengelola Gambar Produk&lt;br&gt;Target: A03 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/sign-cloudinary-params/route.ts; src/lib/cloudinary.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="327" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-12" value="&lt;b&gt;S2-2-E&lt;/b&gt; Menyesuaikan Stok Parfum&lt;br&gt;Target: A08 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/admin/parfum/[id]/adjust/route.ts; src/lib/stock-service.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="352" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-13" value="&lt;b&gt;S2-2-F&lt;/b&gt; Melihat Riwayat Perubahan Stok&lt;br&gt;Target: A08 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;movements/route.ts; StockHistoryTable.tsx; StockMovement&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="352" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-14" value="&lt;b&gt;S2-2-G&lt;/b&gt; Mengelola Data Pemasok&lt;br&gt;Target: A08 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/admin/suppliers; SupplierAdmin.tsx; Supplier&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="377" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-15" value="&lt;b&gt;S2-2-H&lt;/b&gt; Mengelola Purchase Order dan Penerimaan Barang&lt;br&gt;Target: A08 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/admin/purchase-orders; receive/route.ts; GoodsReceipt&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="377" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-16" value="&lt;b&gt;S2-3-A&lt;/b&gt; Mengelola Artikel&lt;br&gt;Target: A09 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/admin/artikel; src/lib/artikel-service.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="402" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-17" value="&lt;b&gt;S2-4-A&lt;/b&gt; Melihat Daftar Review&lt;br&gt;Target: A09 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/admin/reviews/page.tsx; src/app/api/admin/reviews/[id]/route.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="402" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-18" value="&lt;b&gt;S2-4-B&lt;/b&gt; Menghapus Review&lt;br&gt;Target: A09 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/admin/reviews/[id]/route.ts; prisma.$transaction; recomputeParfumRating&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="427" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-19" value="&lt;b&gt;S3-2-A&lt;/b&gt; Menelusuri Katalog&lt;br&gt;Target: A03 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/(storefront)/parfum/page.tsx; src/lib/parfum-service.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="427" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-20" value="&lt;b&gt;S3-2-D&lt;/b&gt; Melihat Detail Parfum&lt;br&gt;Target: A03 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;parfum/[slug]/page.tsx; ParfumBrowser; detail components&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="452" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-21" value="&lt;b&gt;S3-9-A&lt;/b&gt; Mengelola Koleksi Pribadi&lt;br&gt;Target: A03 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/collections/route.ts; collection-service.ts; koleksi/page.tsx&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="452" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-22" value="&lt;b&gt;S3-3-A&lt;/b&gt; Mengelola Keranjang Belanja&lt;br&gt;Target: A04 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/cart; src/lib/cart-service.ts; cart/page.tsx&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="477" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-23" value="&lt;b&gt;S3-3-E&lt;/b&gt; Mengelola Alamat Pengiriman&lt;br&gt;Target: A04 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/profile/addresses; src/lib/address-service.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="477" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-24" value="&lt;b&gt;S3-3-B&lt;/b&gt; Checkout Pesanan&lt;br&gt;Target: A04 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/orders/route.ts; src/lib/order-service.ts#createOrder&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="502" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-25" value="&lt;b&gt;S3-3-D&lt;/b&gt; Melakukan Pembayaran Online&lt;br&gt;Target: A05 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/payment/midtrans; src/lib/midtrans-token-service.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="502" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-26" value="&lt;b&gt;S3-4-A&lt;/b&gt; Melacak Status Pesanan&lt;br&gt;Target: A06 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;orders/[id]/page.tsx; OrderStatusHistory; trackingNumber&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="527" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-27" value="&lt;b&gt;S3-4-E&lt;/b&gt; Mengonfirmasi Pesanan Diterima&lt;br&gt;Target: A06 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/orders/[id]/receive/route.ts; transitionOrder&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="527" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-28" value="&lt;b&gt;S3-5-A&lt;/b&gt; Mengunduh Invoice&lt;br&gt;Target: A06 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;orders/[id]/invoice/page.tsx; PrintInvoiceButton.tsx&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="552" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-29" value="&lt;b&gt;S3-8-A&lt;/b&gt; Memberi Review dan Vote Performa&lt;br&gt;Target: A09 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;reviews/route.ts; performance-votes/route.ts; ReviewComposer; PerformanceVoter&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="552" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-30" value="&lt;b&gt;S3-8-C&lt;/b&gt; Memberi Helpful Vote&lt;br&gt;Target: A09 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;reviews/[id]/helpful/route.ts; ReviewSection.tsx&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="577" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-31" value="&lt;b&gt;S3-7-A&lt;/b&gt; Menggunakan Chatbot&lt;br&gt;Target: A09 · UNCHECKED&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;Tidak ditemukan route/component chatbot kanonik di src&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff8e1;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="577" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-32" value="&lt;b&gt;S2-5-A&lt;/b&gt; Melihat Daftar Pesanan Online&lt;br&gt;Target: A06 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/admin/orders/page.tsx; src/lib/order-service.ts#listOrders&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="602" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-33" value="&lt;b&gt;S2-5-B&lt;/b&gt; Memperbarui Status Pesanan&lt;br&gt;Target: A06 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/admin/orders/[id]/route.ts; transitionOrder&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="602" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-34" value="&lt;b&gt;S2-5-C&lt;/b&gt; Mencatat Nomor Resi&lt;br&gt;Target: A06 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;Order.trackingNumber; OrderStatusSelect.tsx&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="627" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-35" value="&lt;b&gt;S2-5-D&lt;/b&gt; Mengirim Notifikasi Status Pesanan&lt;br&gt;Target: A06 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/lib/order-notifications.ts; src/lib/email.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="627" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-36" value="&lt;b&gt;S2-1-A&lt;/b&gt; Melayani Transaksi Kasir&lt;br&gt;Target: A07 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/admin/kasir; src/app/api/orders/route.ts; GET transaksi hanya riwayat&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="652" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-37" value="&lt;b&gt;S2-1-E&lt;/b&gt; Memproses Pembayaran Offline&lt;br&gt;Target: A07 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/orders/route.ts; src/lib/order-service.ts#createOrder; paymentMethod&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="652" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-38" value="&lt;b&gt;S2-1-F&lt;/b&gt; Mencetak Invoice/Struk&lt;br&gt;Target: A07 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;admin/kasir/receipt/[orderId]/page.tsx; PrintReceiptButton.tsx&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="677" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-39" value="&lt;b&gt;S1-1-A&lt;/b&gt; Melihat Rekapitulasi Penjualan&lt;br&gt;Target: A09 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;admin/laporan/penjualan/page.tsx; sales-report-service.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="677" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-40" value="&lt;b&gt;S1-1-E&lt;/b&gt; Mengunduh Laporan Penjualan&lt;br&gt;Target: A09 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/api/admin/laporan/penjualan/csv/route.ts; report-csv.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="702" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-41" value="&lt;b&gt;S1-1-F&lt;/b&gt; Melihat Statistik Koleksi&lt;br&gt;Target: A09 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;admin/laporan/koleksi/page.tsx; collection-report-service.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="702" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-42" value="&lt;b&gt;S1-2-A&lt;/b&gt; Melihat Katalog Parfum&lt;br&gt;Target: A09 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;admin/laporan/katalog/page.tsx; catalog-report-service.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="727" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="trace-43" value="&lt;b&gt;S1-2-C&lt;/b&gt; Mengunduh Laporan Katalog&lt;br&gt;Target: A09 · VERIFIED FROM SOURCE&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;admin/laporan/katalog/PrintCatalogButton.tsx; window.print()&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#b0bec5;fontSize=7;verticalAlign=middle;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="585" y="727" width="550" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="index-note" value="&lt;b&gt;Koreksi source yang diterapkan&lt;/b&gt;&lt;br&gt;A07 membuat POS melalui POST /api/orders; GET /api/admin/kasir/transaksi hanya membaca riwayat. Cash POS menjadi PAID beserta history dalam transaksi createOrder. A04 memisahkan handleIdempotency sebelum createOrder dari completeIdempotency sesudah commit. A09 menerima review tanpa pembelian dengan orderId/orderItemId null. Tidak ada PACKED; tracking tidak mengklaim lokasi kurir live; invoice dan laporan cetak memakai browser. Chatbot tetap UNCHECKED." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="20" y="755" width="1129" height="48" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-02" name="A01 Registrasi, Login, Logout, dan Profil">
+    <mxGraphModel dx="1422" dy="798" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="A01 Registrasi, Login, Logout, dan Profil" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#263238;fontColor=#ffffff;fontStyle=1;fontSize=18;strokeColor=#263238;" parent="1" vertex="1">
+          <mxGeometry x="20" y="18" width="1129" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="pre" value="&lt;b&gt;Prakondisi&lt;/b&gt;&lt;br&gt;Pembeli/Pengunjung memilih operasi autentikasi atau profil." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="20" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Postkondisi&lt;/b&gt;&lt;br&gt;Sesi, User, profil, atau reset token berubah sesuai operasi; error dikembalikan tanpa membocorkan detail internal." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="400" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="evidence" value="&lt;b&gt;Bukti&lt;/b&gt;&lt;br&gt;VERIFIED FROM SOURCE · S3-1-A, S3-1-F, S3-1-G, S3-6-A, S3-6-B, S3-6-C" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e7eef0;fontColor=#263238;strokeColor=#607d8b;fontStyle=1;fontSize=10;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="780" y="72" width="369" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-0" value="Aktor" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="150" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-1" value="Page/Component" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="230" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-2" value="API Route" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="310" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-3" value="Service" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="390" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-4" value="Prisma/PostgreSQL" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="470" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-5" value="External System" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="550" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="a01-actor" value="1. Pilih registrasi, login, logout, reset, atau profil" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="165" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a01-page" value="2. Form/event mengirim input dan sesi" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="245" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a01-route" value="3. Route Auth.js / register / profile" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="325" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a01-validate" value="Input valid dan sesi sah?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff8e1;fontColor=#263238;strokeColor=#8d6e63;fontSize=9;" parent="1" vertex="1">
+          <mxGeometry x="335" y="325" width="145" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a01-service" value="4. Hash/update profil-password atau simpan reset token" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="525" y="405" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a01-db" value="5. Persist User, PasswordResetToken, sessionVersion" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="715" y="485" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a01-external" value="6. Google OAuth atau email reset fire-and-forget (catch lokal)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="715" y="565" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a01-ok" value="7. Sesi/profil berubah atau respons reset generik { ok: true }" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f5e9;fontColor=#263238;strokeColor=#558b2f;fontStyle=1;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="905" y="245" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a01-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a01-actor" target="a01-page" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a01-e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a01-page" target="a01-route" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a01-e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a01-route" target="a01-validate" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a01-e4" value="ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a01-validate" target="a01-service" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a01-e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a01-service" target="a01-db" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a01-e6" value="OAuth / email best-effort" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a01-service" target="a01-external" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a01-e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a01-db" target="a01-ok" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a01-e8" value="tidak: 400/401" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a01-validate" target="a01-ok" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="alternate" value="&lt;b&gt;Alur alternatif / error&lt;/b&gt;&lt;br&gt;Validasi gagal: 400. Sesi tidak sah: 401. Kegagalan email reset ditangkap lokal; token tetap tersimpan dan request tetap menerima respons generik { ok: true }. Logout mengakhiri sesi tanpa write profil." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="20" y="650" width="550" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="source" value="&lt;b&gt;Sumber implementasi&lt;/b&gt;&lt;br&gt;src/app/api/register/route.ts; src/app/api/auth/[...nextauth]/route.ts; src/app/api/profile/route.ts; src/app/api/profile/password/route.ts; src/app/api/auth/forgot-password/route.ts; src/auth.ts; src/lib/profile-password-service.ts" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="580" y="650" width="569" height="75" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-03" name="A02 Hak Akses dan Administrasi Akun">
+    <mxGraphModel dx="1422" dy="798" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="A02 Hak Akses dan Administrasi Akun" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#263238;fontColor=#ffffff;fontStyle=1;fontSize=18;strokeColor=#263238;" parent="1" vertex="1">
+          <mxGeometry x="20" y="18" width="1129" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="pre" value="&lt;b&gt;Prakondisi&lt;/b&gt;&lt;br&gt;Pemilik Toko memiliki sesi valid dan membuka administrasi akun." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="20" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Postkondisi&lt;/b&gt;&lt;br&gt;Daftar akun terbaca atau role user berubah; unauthorized ditolak." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="400" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="evidence" value="&lt;b&gt;Bukti&lt;/b&gt;&lt;br&gt;VERIFIED FROM SOURCE · S1-3-A, S1-3-B" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e7eef0;fontColor=#263238;strokeColor=#607d8b;fontStyle=1;fontSize=10;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="780" y="72" width="369" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-0" value="Aktor" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="150" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-1" value="Page/Component" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="230" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-2" value="API Route" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="310" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-3" value="Service" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="390" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-4" value="Prisma/PostgreSQL" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="470" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-5" value="External System" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="550" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="a02-actor" value="1. Pemilik Toko memilih daftar atau ubah role" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="165" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a02-page" value="2. Admin users page menampilkan aksi" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="245" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a02-route" value="3. GET /api/admin/users atau PATCH /[id]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="325" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a02-guard" value="Sesi ada dan role owner?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff8e1;fontColor=#263238;strokeColor=#8d6e63;fontSize=9;" parent="1" vertex="1">
+          <mxGeometry x="335" y="325" width="145" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a02-service" value="4. list users atau update user role" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="525" y="405" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a02-db" value="5. Query/update User.role" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="715" y="485" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a02-ok" value="6. Daftar atau role baru tampil" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f5e9;fontColor=#263238;strokeColor=#558b2f;fontStyle=1;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="905" y="245" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a02-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a02-actor" target="a02-page" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a02-e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a02-page" target="a02-route" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a02-e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a02-route" target="a02-guard" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a02-e4" value="ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a02-guard" target="a02-service" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a02-e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a02-service" target="a02-db" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a02-e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a02-db" target="a02-ok" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a02-e7" value="tidak: 401 tanpa sesi / 403 bukan owner" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a02-guard" target="a02-ok" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="alternate" value="&lt;b&gt;Alur alternatif / error&lt;/b&gt;&lt;br&gt;Sesi hilang menghasilkan 401; sesi dengan role bukan owner menghasilkan 403. Role UI tidak menggantikan guard route. Perubahan akun sendiri dan penghapusan owner terakhir ditolak service." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="20" y="650" width="550" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="source" value="&lt;b&gt;Sumber implementasi&lt;/b&gt;&lt;br&gt;src/app/admin/users/page.tsx; src/app/api/admin/users/route.ts; src/app/api/admin/users/[id]/route.ts; src/lib/user-role-service.ts; src/lib/roles.ts" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="580" y="650" width="569" height="75" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-04" name="A03 Katalog, Koleksi, dan Detail Parfum">
+    <mxGraphModel dx="1422" dy="798" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="A03 Katalog, Koleksi, dan Detail Parfum" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#263238;fontColor=#ffffff;fontStyle=1;fontSize=18;strokeColor=#263238;" parent="1" vertex="1">
+          <mxGeometry x="20" y="18" width="1129" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="pre" value="&lt;b&gt;Prakondisi&lt;/b&gt;&lt;br&gt;Pembeli/Pengunjung menelusuri katalog atau user/admin memulai mutasi data." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="20" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Postkondisi&lt;/b&gt;&lt;br&gt;Katalog/detail/koleksi terbaca atau data katalog/gambar berubah dan cache katalog direvalidasi bila mutasi." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="400" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="evidence" value="&lt;b&gt;Bukti&lt;/b&gt;&lt;br&gt;VERIFIED FROM SOURCE · S2-2-A, S2-2-B, S2-2-C, S2-3-B, S3-2-A, S3-2-D, S3-9-A" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e7eef0;fontColor=#263238;strokeColor=#607d8b;fontStyle=1;fontSize=10;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="780" y="72" width="369" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-0" value="Aktor" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="150" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-1" value="Page/Component" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="230" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-2" value="API Route" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="310" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-3" value="Service" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="390" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-4" value="Prisma/PostgreSQL" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="470" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-5" value="External System" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="550" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="a03-actor" value="1. Browse, detail, koleksi, atau admin CRUD" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="165" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a03-page" value="2. Catalog/detail/admin form/CollectionButton" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="245" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a03-route" value="3. GET catalog/slug atau API admin/collections" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="325" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a03-decision" value="Baca atau mutasi?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff8e1;fontColor=#263238;strokeColor=#8d6e63;fontSize=9;" parent="1" vertex="1">
+          <mxGeometry x="335" y="325" width="145" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a03-service" value="4. parfum-service, collection-service, CRUD" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="525" y="405" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a03-db" value="5. Parfum, Variant, Note, Accord, Collection" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="715" y="485" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a03-cloud" value="6. Cloudinary sign/upload boundary" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="715" y="565" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a03-result" value="7. Detail/list/koleksi atau status mutasi" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f5e9;fontColor=#263238;strokeColor=#558b2f;fontStyle=1;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="905" y="245" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a03-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a03-actor" target="a03-page" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a03-e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a03-page" target="a03-route" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a03-e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a03-route" target="a03-decision" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a03-e4" value="baca/mutasi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a03-decision" target="a03-service" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a03-e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a03-service" target="a03-db" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a03-e6" value="gambar" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a03-service" target="a03-cloud" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a03-e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a03-db" target="a03-result" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a03-e8" value="error/404/409" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a03-decision" target="a03-result" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="alternate" value="&lt;b&gt;Alur alternatif / error&lt;/b&gt;&lt;br&gt;Parfum tidak ditemukan: 404. Validasi/guard mutasi gagal: 400/403/409. Cloudinary hanya boundary media; provider internals tidak diasumsikan." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="20" y="650" width="550" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="source" value="&lt;b&gt;Sumber implementasi&lt;/b&gt;&lt;br&gt;src/app/(storefront)/parfum/page.tsx; src/app/(storefront)/parfum/[slug]/page.tsx; src/app/api/admin/parfum/route.ts; src/app/api/admin/parfum/[id]/route.ts; src/app/api/collections/route.ts; src/lib/parfum-service.ts; src/lib/collection-service.ts; src/lib/cloudinary.ts" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="580" y="650" width="569" height="75" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-05" name="A04 Checkout Online dan Perhitungan Pengiriman">
+    <mxGraphModel dx="1422" dy="798" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="A04 Checkout Online dan Perhitungan Pengiriman" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#263238;fontColor=#ffffff;fontStyle=1;fontSize=18;strokeColor=#263238;" parent="1" vertex="1">
+          <mxGeometry x="20" y="18" width="1129" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="pre" value="&lt;b&gt;Prakondisi&lt;/b&gt;&lt;br&gt;Pembeli login, cart berisi item, dan Idempotency-Key tersedia untuk POST order." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="20" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Postkondisi&lt;/b&gt;&lt;br&gt;Order tercipta satu kali dengan ongkir server-side, snapshot alamat, total, dan stock decrement atomik; error tidak membuat order." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="400" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="evidence" value="&lt;b&gt;Bukti&lt;/b&gt;&lt;br&gt;VERIFIED FROM SOURCE · S3-3-A, S3-3-E, S3-3-B" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e7eef0;fontColor=#263238;strokeColor=#607d8b;fontStyle=1;fontSize=10;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="780" y="72" width="369" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-0" value="Aktor" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="150" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-1" value="Page/Component" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="230" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-2" value="API Route" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="310" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-3" value="Service" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="390" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-4" value="Prisma/PostgreSQL" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="470" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-5" value="External System" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="550" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="a04-s1" value="1. Pilih item, alamat, courier/service" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="165" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a04-s2" value="2. Cart page / CheckoutForm submit" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="245" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a04-s3" value="3. POST /api/cart atau POST /api/orders" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="325" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a04-s4" value="4. cart-service + verifyShippingServerSide" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="335" y="405" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a04-s5" value="5. handleIdempotency sebelum createOrder" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="525" y="325" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a04-s6" value="6. createOrder transaction: Order + Item + history" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="715" y="485" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a04-s7" value="7. decrementStock(tx) per item" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="905" y="485" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a04-s8" value="8. completeIdempotency sesudah commit; hasil order" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f5e9;fontColor=#263238;strokeColor=#558b2f;fontStyle=1;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="905" y="245" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a04-ext" value="RajaOngkir/Komerce: fresh cost/service" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="525" y="565" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a04-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a04-s1" target="a04-s2" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a04-e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a04-s2" target="a04-s3" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a04-e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a04-s3" target="a04-s4" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a04-e4" value="verifikasi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a04-s4" target="a04-ext" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a04-e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a04-ext" target="a04-s5" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a04-e6" value="key baru/replay miss" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a04-s5" target="a04-s6" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a04-e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a04-s6" target="a04-s7" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a04-e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a04-s7" target="a04-s8" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a04-e9" value="replay 200" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a04-s5" target="a04-s8" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="alternate" value="&lt;b&gt;Alur alternatif / error&lt;/b&gt;&lt;br&gt;Key sama dengan payload berbeda: 409. Key sedang diproses: 409/Retry-After. Stok/ongkir/input tidak valid: 400. Upstream ongkir gagal: 502 tanpa order. `completeIdempotency` best-effort sesudah order commit, bukan satu transaction dengan createOrder." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="20" y="650" width="550" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="source" value="&lt;b&gt;Sumber implementasi&lt;/b&gt;&lt;br&gt;src/app/(storefront)/checkout/page.tsx; src/app/api/cart/route.ts; src/app/api/orders/route.ts:139-262; src/lib/idempotency-service.ts; src/lib/shipping-service.ts; src/lib/order-service.ts:172-529; src/lib/stock-service.ts" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="580" y="650" width="569" height="75" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-06" name="A05 Pembayaran dan Webhook Midtrans">
+    <mxGraphModel dx="1422" dy="798" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="A05 Pembayaran dan Webhook Midtrans" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#263238;fontColor=#ffffff;fontStyle=1;fontSize=18;strokeColor=#263238;" parent="1" vertex="1">
+          <mxGeometry x="20" y="18" width="1129" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="pre" value="&lt;b&gt;Prakondisi&lt;/b&gt;&lt;br&gt;Order online memiliki paymentMethod Midtrans; token diminta atau Midtrans mengirim callback." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="20" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Postkondisi&lt;/b&gt;&lt;br&gt;Token tersimpan/dikembalikan atau status payment/order berubah atomik; retry duplicate no-op; transient failure menjadi 5xx." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="400" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="evidence" value="&lt;b&gt;Bukti&lt;/b&gt;&lt;br&gt;VERIFIED FROM SOURCE · S3-3-D; signature di route sebelum transaction; lock, guard, gross + shipping, idempotency, 5xx" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e7eef0;fontColor=#263238;strokeColor=#607d8b;fontStyle=1;fontSize=10;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="780" y="72" width="369" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-0" value="Aktor" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="150" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-1" value="Page/Component" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="230" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-2" value="API Route" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="310" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-3" value="Service" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="390" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-4" value="Prisma/PostgreSQL" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="470" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-5" value="External System" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="550" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="a05-buyer" value="1A. Pembeli meminta token pembayaran" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="165" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a05-page" value="2A. Checkout payment component" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="245" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a05-token-route" value="3A. POST /api/payment/midtrans/checkout" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="335" y="325" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a05-token-service" value="4A. Reuse/create Snap token" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="525" y="405" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a05-midtrans" value="5A. Midtrans token response" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="715" y="565" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a05-token-result" value="6A. Client membuka pembayaran" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f5e9;fontColor=#263238;strokeColor=#558b2f;fontStyle=1;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="905" y="245" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a05-callback" value="1B. Midtrans callback masuk" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="565" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a05-webhook" value="2B. Route: parse payload + verify signature" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="325" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a05-final" value="3B. Service transaction: lock Order FOR UPDATE" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="335" y="405" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a05-gross" value="4B. Guard missing/non-PENDING, lalu gross + shipping" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="715" y="405" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a05-tx" value="5B. Fraud/transition guard, PaymentLog/idempotency, patch/transisi atomik" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="905" y="485" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a05-webhook-result" value="6B. 200 deterministik/no-op, 404 order tidak ada, 500 transient/invariant" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f5e9;fontColor=#263238;strokeColor=#558b2f;fontStyle=1;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="715" y="165" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a05-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a05-buyer" target="a05-page" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a05-e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a05-page" target="a05-token-route" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a05-e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a05-token-route" target="a05-token-service" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a05-e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a05-token-service" target="a05-midtrans" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a05-e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a05-midtrans" target="a05-token-result" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a05-e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a05-callback" target="a05-webhook" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a05-e7" value="signature valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=8;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;" parent="1" source="a05-webhook" target="a05-final" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="315" y="380"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="a05-e8" value="locked" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=8;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;" parent="1" source="a05-final" target="a05-gross" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="500" y="465"/><mxPoint x="690" y="465"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="a05-e9" value="eligible + gross valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a05-gross" target="a05-tx" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a05-e10" value="recorded/applied 200; transient 500" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=8;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;" parent="1" source="a05-tx" target="a05-webhook-result" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1090" y="455"/><mxPoint x="1090" y="225"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="a05-e11" value="payload/signature invalid 200; config 500" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=8;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;" parent="1" source="a05-webhook" target="a05-webhook-result" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="405" y="285"/><mxPoint x="650" y="285"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="a05-e12" value="missing 404 / final gross mismatch 200 / empty order 500" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=8;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;" parent="1" source="a05-gross" target="a05-webhook-result" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="885" y="365"/><mxPoint x="885" y="225"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="alternate" value="&lt;b&gt;Alur alternatif / error&lt;/b&gt;&lt;br&gt;Signature dan konfigurasi diputuskan di route sebelum service membuka transaksi. Setelah lock, order missing atau status non-PENDING diputuskan sebelum gross. PaymentLog, transaction ID first-write, dan transisi berada dalam transaksi; webhook tidak mengurangi stok. Error transient rollback dan 500 agar provider retry." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="20" y="650" width="550" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="source" value="&lt;b&gt;Sumber implementasi&lt;/b&gt;&lt;br&gt;src/app/api/payment/midtrans/checkout/route.ts; src/app/api/webhook/midtrans/route.ts; src/lib/midtrans-service.ts; src/lib/order-service.ts#processMidtransNotification; prisma/schema.prisma models Order, PaymentLog, OrderStatusHistory" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="580" y="650" width="569" height="75" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-07" name="A06 Pemrosesan dan Pelacakan Pesanan Online">
+    <mxGraphModel dx="1422" dy="798" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="A06 Pemrosesan dan Pelacakan Pesanan Online" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#263238;fontColor=#ffffff;fontStyle=1;fontSize=18;strokeColor=#263238;" parent="1" vertex="1">
+          <mxGeometry x="20" y="18" width="1129" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="pre" value="&lt;b&gt;Prakondisi&lt;/b&gt;&lt;br&gt;Pembeli memiliki order atau Admin Toko memproses order online." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="20" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Postkondisi&lt;/b&gt;&lt;br&gt;Status order dan history konsisten, Nomor Resi tersimpan saat SHIPPED, notifikasi/invoice tersedia." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="400" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="evidence" value="&lt;b&gt;Bukti&lt;/b&gt;&lt;br&gt;VERIFIED FROM SOURCE · S3-4-A, S3-4-E, S3-5-A, S2-5-A, S2-5-B, S2-5-C, S2-5-D" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e7eef0;fontColor=#263238;strokeColor=#607d8b;fontStyle=1;fontSize=10;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="780" y="72" width="369" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-0" value="Aktor" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="150" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-1" value="Page/Component" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="230" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-2" value="API Route" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="310" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-3" value="Service" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="390" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-4" value="Prisma/PostgreSQL" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="470" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-5" value="External System" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="550" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="a06-actor" value="1. Buyer lihat order atau admin pilih aksi proses" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="165" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a06-page" value="2. Order list/detail/admin order page" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="245" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a06-route" value="3. GET/PATCH order, receive, invoice" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="335" y="325" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a06-guard" value="4. transitionOrder + status guard" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="525" y="405" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a06-db" value="5. Order + OrderStatusHistory + trackingNumber" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="715" y="485" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a06-email" value="6. Email status notification bila jalur aktif" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="715" y="565" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a06-result" value="7. Status/history/tracking/invoice print" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f5e9;fontColor=#263238;strokeColor=#558b2f;fontStyle=1;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="905" y="245" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a06-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a06-actor" target="a06-page" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a06-e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a06-page" target="a06-route" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a06-e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a06-route" target="a06-guard" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a06-e4" value="valid; SHIPPED wajib resi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a06-guard" target="a06-db" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a06-e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a06-db" target="a06-email" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a06-e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a06-db" target="a06-result" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a06-e7" value="invalid: 400/403/409" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a06-guard" target="a06-result" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="alternate" value="&lt;b&gt;Alur alternatif / error&lt;/b&gt;&lt;br&gt;Tidak ada status PACKED. Tracking hanya status aplikasi, history, courier/service, dan Nomor Resi bila tersedia, bukan lokasi kurir live. Invoice memakai browser print, bukan PDF generator dedicated." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="20" y="650" width="550" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="source" value="&lt;b&gt;Sumber implementasi&lt;/b&gt;&lt;br&gt;src/app/admin/orders/page.tsx; src/app/api/admin/orders/[id]/route.ts; src/app/api/orders/[id]/receive/route.ts; src/app/(storefront)/orders/[id]/page.tsx; src/app/(storefront)/orders/[id]/invoice/page.tsx; src/lib/order-service.ts; src/lib/order-notifications.ts" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="580" y="650" width="569" height="75" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-08" name="A07 Transaksi Offline Kasir">
+    <mxGraphModel dx="1422" dy="798" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="A07 Transaksi Offline Kasir" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#263238;fontColor=#ffffff;fontStyle=1;fontSize=18;strokeColor=#263238;" parent="1" vertex="1">
+          <mxGeometry x="20" y="18" width="1129" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="pre" value="&lt;b&gt;Prakondisi&lt;/b&gt;&lt;br&gt;Kasir/Admin Toko membuka POS dan memiliki item katalog yang valid." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="20" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Postkondisi&lt;/b&gt;&lt;br&gt;Order channel POS tercipta; cash langsung PAID beserta history, non-cash menunggu payment; struk dapat dicetak." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="400" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="evidence" value="&lt;b&gt;Bukti&lt;/b&gt;&lt;br&gt;VERIFIED FROM SOURCE · S2-1-A, S2-1-E, S2-1-F" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e7eef0;fontColor=#263238;strokeColor=#607d8b;fontStyle=1;fontSize=10;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="780" y="72" width="369" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-0" value="Aktor" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="150" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-1" value="Page/Component" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="230" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-2" value="API Route" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="310" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-3" value="Service" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="390" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-4" value="Prisma/PostgreSQL" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="470" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-5" value="External System" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="550" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="a07-actor" value="1. Kasir/Admin Toko memilih item dan metode bayar" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="165" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a07-page" value="2. Admin kasir cart/checkout" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="245" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a07-route" value="3. POST /api/orders channel POS" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="335" y="325" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a07-service" value="4. handleIdempotency lalu createOrder langsung (harga DB, total server)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="525" y="405" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a07-db" value="5. Satu transaksi: Order/items, stock decrement, history; cash langsung PAID" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="715" y="485" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a07-method" value="6. cash PAID atomik; qris/bank_transfer/midtrans PENDING_PAYMENT + expiry 2 jam" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="905" y="325" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a07-ext" value="Midtrans boundary hanya bila paymentMethod midtrans" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="905" y="565" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a07-result" value="7. Receipt page + window.print()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f5e9;fontColor=#263238;strokeColor=#558b2f;fontStyle=1;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="905" y="245" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a07-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a07-actor" target="a07-page" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a07-e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a07-page" target="a07-route" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a07-e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a07-route" target="a07-service" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a07-e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a07-service" target="a07-db" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a07-e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a07-db" target="a07-method" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a07-e6" value="midtrans" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a07-method" target="a07-ext" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a07-e7" value="cash/non-cash result" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a07-method" target="a07-result" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="alternate" value="&lt;b&gt;Alur alternatif / error&lt;/b&gt;&lt;br&gt;GET /api/admin/kasir/transaksi hanya membaca riwayat, bukan create POS. Payload, otorisasi, atau idempotency invalid menghasilkan 400/401/403/409 sesuai guard route. Cash tidak memakai transisi terpisah setelah create: createOrder menyimpan PAID dan history dalam transaksi." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="20" y="650" width="550" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="source" value="&lt;b&gt;Sumber implementasi&lt;/b&gt;&lt;br&gt;src/app/admin/kasir/cart/page.tsx; src/app/admin/kasir/checkout/page.tsx; src/app/api/orders/route.ts; src/app/api/admin/kasir/transaksi/route.ts; src/lib/idempotency-service.ts; src/lib/order-service.ts:283-529; src/app/admin/kasir/receipt/[orderId]/page.tsx" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="580" y="650" width="569" height="75" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-09" name="A08 Stok, Pemasok, PO, dan Penerimaan Barang">
+    <mxGraphModel dx="1422" dy="798" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="A08 Stok, Pemasok, PO, dan Penerimaan Barang" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#263238;fontColor=#ffffff;fontStyle=1;fontSize=18;strokeColor=#263238;" parent="1" vertex="1">
+          <mxGeometry x="20" y="18" width="1129" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="pre" value="&lt;b&gt;Prakondisi&lt;/b&gt;&lt;br&gt;Pemilik Toko/Admin Toko memiliki sesi admin dan memilih operasi inventory/procurement." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="20" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Postkondisi&lt;/b&gt;&lt;br&gt;StockMovement, Supplier, PO, atau GoodsReceipt berubah atomik sesuai guard dan status PO." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="400" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="evidence" value="&lt;b&gt;Bukti&lt;/b&gt;&lt;br&gt;VERIFIED FROM SOURCE · S2-2-E, S2-2-F, S2-2-G, S2-2-H; replay PO sama 200, PO lain 409, baru 201" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e7eef0;fontColor=#263238;strokeColor=#607d8b;fontStyle=1;fontSize=10;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="780" y="72" width="369" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-0" value="Aktor" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="150" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-1" value="Page/Component" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="230" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-2" value="API Route" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="310" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-3" value="Service" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="390" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-4" value="Prisma/PostgreSQL" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="470" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-5" value="External System" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="550" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="a08-actor" value="1. Admin pilih adjust, history, supplier, PO, receive" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="165" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a08-page" value="2. Inventory/procurement page dan form" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="245" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a08-route" value="3. Admin stock/supplier/PO/receive route" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="335" y="325" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a08-guard" value="4. Transaction: lock PO, lalu lookup requestId" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="525" y="405" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a08-tx" value="5. RequestId baru: validasi + receipt/stock/ledger/PO atomik" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="715" y="485" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a08-result" value="6. Replay PO sama 200; PO lain 409; receipt baru 201" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f5e9;fontColor=#263238;strokeColor=#558b2f;fontStyle=1;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="905" y="245" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a08-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a08-actor" target="a08-page" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a08-e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a08-page" target="a08-route" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a08-e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a08-route" target="a08-guard" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a08-e4" value="requestId baru + valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a08-guard" target="a08-tx" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a08-e5" value="commit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a08-tx" target="a08-result" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a08-e6" value="PO sama: 200 replay; PO lain: 409" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a08-guard" target="a08-result" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="alternate" value="&lt;b&gt;Alur alternatif / error&lt;/b&gt;&lt;br&gt;Receive mengunci PO lalu memeriksa requestId sebelum mutasi. PO sama mengembalikan 200 replay tanpa menambah stok; PO berbeda 409. Race P2002 memeriksa ulang aturan yang sama. Receipt baru memvalidasi status, item, dan qty lalu memperbarui receipt, stok, ledger, dan status PO secara atomik." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="20" y="650" width="550" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="source" value="&lt;b&gt;Sumber implementasi&lt;/b&gt;&lt;br&gt;src/app/api/admin/parfum/[id]/adjust/route.ts; src/app/api/admin/parfum/[id]/movements/route.ts; src/app/api/admin/suppliers; src/app/api/admin/purchase-orders; src/app/api/admin/purchase-orders/[id]/receive/route.ts; src/lib/stock-service.ts; prisma/schema.prisma" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="580" y="650" width="569" height="75" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-10" name="A09 Artikel, Review, dan Pelaporan">
+    <mxGraphModel dx="1422" dy="798" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="A09 Artikel, Review, dan Pelaporan" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#263238;fontColor=#ffffff;fontStyle=1;fontSize=18;strokeColor=#263238;" parent="1" vertex="1">
+          <mxGeometry x="20" y="18" width="1129" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="pre" value="&lt;b&gt;Prakondisi&lt;/b&gt;&lt;br&gt;Pembeli/Pengunjung atau Admin Toko memilih konten, review, vote, atau laporan." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="20" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Postkondisi&lt;/b&gt;&lt;br&gt;Konten/review/report terbaca atau berubah; rating recompute atomik saat delete review; print/CSV mengikuti implementasi." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="400" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="evidence" value="&lt;b&gt;Bukti&lt;/b&gt;&lt;br&gt;VERIFIED FROM SOURCE untuk artikel/review/report; S3-7-A Chatbot UNCHECKED" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e7eef0;fontColor=#263238;strokeColor=#607d8b;fontStyle=1;fontSize=10;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="780" y="72" width="369" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-0" value="Aktor" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="150" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-1" value="Page/Component" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="230" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-2" value="API Route" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="310" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-3" value="Service" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="390" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-4" value="Prisma/PostgreSQL" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="470" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-5" value="External System" style="swimlane;horizontal=0;startSize=110;rounded=0;whiteSpace=wrap;html=1;fillColor=#eceff1;swimlaneFillColor=#ffffff;strokeColor=#90a4ae;fontColor=#263238;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="550" width="1129" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="a09-actor" value="1. Baca/tulis artikel, review/vote, laporan" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="165" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a09-page" value="2. Artikel, ReviewSection, admin laporan" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="245" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a09-route" value="3. API artikel/review/vote/report" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="335" y="325" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a09-decision" value="Mutasi review atau laporan?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff8e1;fontColor=#263238;strokeColor=#8d6e63;fontSize=9;" parent="1" vertex="1">
+          <mxGeometry x="525" y="325" width="145" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a09-service" value="4. review-service + recompute rating atau report service" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="715" y="405" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a09-db" value="5. Review/Article/report query; delete + rating transaction" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="905" y="485" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a09-result" value="6. Review/content/report print atau CSV" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f5e9;fontColor=#263238;strokeColor=#558b2f;fontStyle=1;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="905" y="245" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a09-chat" value="Chatbot: UNCHECKED, tidak ada alur implemented" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=middle;spacing=4;" parent="1" vertex="1">
+          <mxGeometry x="145" y="565" width="155" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a09-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a09-actor" target="a09-page" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a09-e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a09-page" target="a09-route" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a09-e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a09-route" target="a09-decision" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a09-e4" value="review" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a09-decision" target="a09-service" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a09-e5" value="report" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a09-decision" target="a09-service" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a09-e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a09-service" target="a09-db" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a09-e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="a09-db" target="a09-result" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="alternate" value="&lt;b&gt;Alur alternatif / error&lt;/b&gt;&lt;br&gt;Review tanpa pembelian tetap valid dan menyimpan orderId/orderItemId null. Review duplikat: 409. Delete review dan recomputeParfumRating satu transaction. Chatbot tidak boleh menjadi target panah service karena bukti implementasinya tidak ada." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="20" y="650" width="550" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="source" value="&lt;b&gt;Sumber implementasi&lt;/b&gt;&lt;br&gt;src/app/api/admin/artikel; src/app/api/reviews; src/app/api/performance-votes; src/app/api/reviews/[id]/helpful; src/app/api/admin/reviews/[id]/route.ts; src/lib/review-service.ts; src/lib/sales-report-service.ts; src/app/admin/laporan; PrintButton.tsx" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="580" y="650" width="569" height="75" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-11" name="C01 Kelas Auth dan User">
+    <mxGraphModel dx="1422" dy="798" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="C01 Kelas Auth dan User" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#263238;fontColor=#ffffff;fontStyle=1;fontSize=18;strokeColor=#263238;" parent="1" vertex="1">
+          <mxGeometry x="20" y="18" width="1129" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="pre" value="&lt;b&gt;Prakondisi&lt;/b&gt;&lt;br&gt;Schema dan service terkait tersedia di repository." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="20" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Postkondisi&lt;/b&gt;&lt;br&gt;Relasi domain dan batas layanan diringkas tanpa mengklaim runtime provider." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="400" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="evidence" value="&lt;b&gt;Bukti&lt;/b&gt;&lt;br&gt;VERIFIED FROM SOURCE · prisma/schema.prisma User, Account, Session, PasswordResetToken; src/auth.ts" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e7eef0;fontColor=#263238;strokeColor=#607d8b;fontStyle=1;fontSize=10;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="780" y="72" width="369" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="c01-user" value="&lt;b&gt;User&lt;/b&gt;&lt;hr&gt;id, name?, email?, role, passwordHash?, sessionVersion, bio?, website?&lt;br&gt;&lt;br&gt;&lt;b&gt;Operasi&lt;/b&gt;&lt;br&gt;auth callback, profile/password update, role refresh&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:35-74; src/auth.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="25" y="155" width="270" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="c01-account" value="&lt;b&gt;Account&lt;/b&gt;&lt;hr&gt;userId, provider, providerAccountId, tokens&lt;br&gt;&lt;br&gt;OAuth account persistence&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:76-94&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="335" y="155" width="250" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="c01-session" value="&lt;b&gt;Session&lt;/b&gt;&lt;hr&gt;sessionToken, userId, expires&lt;br&gt;&lt;br&gt;schema relation; runtime memakai JWT strategy&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:96-108; src/auth.config.ts:15-27&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="625" y="155" width="250" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="c01-reset" value="&lt;b&gt;PasswordResetToken&lt;/b&gt;&lt;hr&gt;email, token, expiresAt, createdAt&lt;br&gt;&lt;br&gt;token hash disimpan sebelum email best-effort&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:116-128; forgot-password/route.ts:39-56&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="915" y="155" width="230" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="c01-cart" value="&lt;b&gt;Cart&lt;/b&gt;&lt;hr&gt;userId UNIQUE, items&lt;br&gt;&lt;br&gt;User memiliki 0..1 Cart&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:557-566&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="335" y="355" width="250" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="c01-address" value="&lt;b&gt;Address&lt;/b&gt;&lt;hr&gt;userId, recipientName, detailAddress, province/city/district, postalCode, isDefault&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:593-613&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="625" y="355" width="250" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="c01-r1" value="User 1 : N Account" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;exitX=1;exitY=1;entryX=0;entryY=0;labelBackgroundColor=#ffffff;verticalLabelPosition=top;" parent="1" source="c01-user" target="c01-account" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="305" y="335"/><mxPoint x="325" y="335"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="c01-r2" value="User 1 : N Session" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;exitX=1;exitY=1;entryX=0;entryY=0;labelBackgroundColor=#ffffff;verticalLabelPosition=top;" parent="1" source="c01-user" target="c01-session" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="305" y="345"/><mxPoint x="605" y="345"/><mxPoint x="605" y="135"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="c01-r4" value="User 1 : 0..1 Cart" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0;entryY=0;labelBackgroundColor=#ffffff;verticalLabelPosition=top;" parent="1" source="c01-user" target="c01-cart" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="160" y="340"/><mxPoint x="320" y="340"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="c01-r5" value="User 1 : N Address" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;exitX=0.9;exitY=1;entryX=0;entryY=0;labelBackgroundColor=#ffffff;verticalLabelPosition=top;" parent="1" source="c01-user" target="c01-address" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="270" y="520"/><mxPoint x="605" y="520"/><mxPoint x="605" y="345"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="class-note" value="Prisma physical tables are mapped with `@@map`, for example `users`, `accounts`, `sessions`, `password_reset_tokens`. Role checks remain in admin layout/routes and are not represented as a separate class." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="20" y="650" width="1129" height="75" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-12" name="C02 Kelas Katalog dan Review">
+    <mxGraphModel dx="1422" dy="798" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="C02 Kelas Katalog dan Review" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#263238;fontColor=#ffffff;fontStyle=1;fontSize=18;strokeColor=#263238;" parent="1" vertex="1">
+          <mxGeometry x="20" y="18" width="1129" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="pre" value="&lt;b&gt;Prakondisi&lt;/b&gt;&lt;br&gt;Schema dan service terkait tersedia di repository." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="20" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Postkondisi&lt;/b&gt;&lt;br&gt;Relasi domain dan batas layanan diringkas tanpa mengklaim runtime provider." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="400" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="evidence" value="&lt;b&gt;Bukti&lt;/b&gt;&lt;br&gt;VERIFIED FROM SOURCE · prisma/schema.prisma Brand, Parfum, ParfumVariant, Review, ParfumNote; service catalog/review" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e7eef0;fontColor=#263238;strokeColor=#607d8b;fontStyle=1;fontSize=10;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="780" y="72" width="369" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="c02-brand" value="&lt;b&gt;Brand&lt;/b&gt;&lt;hr&gt;id, name, slug&lt;br&gt;&lt;br&gt;parfums, purchaseOrderItems&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:162-170&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="25" y="155" width="250" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="c02-parfum" value="&lt;b&gt;Parfum&lt;/b&gt;&lt;hr&gt;id, name, slug, brandId, rating, price?, volume?, weightGram, stock, hasVariants&lt;br&gt;&lt;br&gt;service: katalog CRUD, detail, rating source&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:255-325; src/lib/parfum-service.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="315" y="145" width="280" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="c02-variant" value="&lt;b&gt;ParfumVariant&lt;/b&gt;&lt;hr&gt;parfumId, volumeMl, price?, stock, weightGram, isActive&lt;br&gt;&lt;br&gt;unique parfumId + volumeMl&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:330-349&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="635" y="155" width="250" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="c02-note" value="&lt;b&gt;ParfumNote&lt;/b&gt;&lt;hr&gt;parfumId, noteId, position&lt;br&gt;&lt;br&gt;join model Parfum and Note&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:203-219&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="925" y="155" width="220" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="c02-review" value="&lt;b&gt;Review&lt;/b&gt;&lt;hr&gt;parfumId, userId, rating, text, helpful, orderItemId?, orderId?&lt;br&gt;&lt;br&gt;create without purchase allowed; delete recomputes rating in transaction&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:395-440; src/lib/review-service.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="315" y="385" width="280" height="155" as="geometry"/>
+        </mxCell>
+        <mxCell id="c02-note-model" value="&lt;b&gt;Note&lt;/b&gt;&lt;hr&gt;label, slug, category, description&lt;br&gt;&lt;br&gt;parfumNotes relation&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:177-193&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="635" y="385" width="250" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="c02-r1" value="Brand 1 : N Parfum" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;exitX=1;exitY=1;entryX=0;entryY=1;verticalLabelPosition=bottom;" parent="1" source="c02-brand" target="c02-parfum" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c02-r2" value="Parfum 1 : N Variant" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;exitX=1;exitY=1;entryX=0;entryY=1;verticalLabelPosition=bottom;" parent="1" source="c02-parfum" target="c02-variant" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c02-r3" value="Parfum 1 : N Review" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="c02-parfum" target="c02-review" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c02-r4" value="Parfum 1 : N join rows" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;exitX=1;exitY=1;entryX=0;entryY=1;verticalLabelPosition=bottom;" parent="1" source="c02-parfum" target="c02-note" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c02-r5" value="Note 1 : N join rows" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;exitY=1;entryY=0;verticalLabelPosition=top;" parent="1" source="c02-note-model" target="c02-note" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="class-note" value="Tidak ada relasi domain Review ke Artikel. Review memiliki relasi opsional ke OrderItem dan Order untuk badge pembelian, tetapi service menerima review tanpa pembelian dengan kedua FK null." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="20" y="650" width="1129" height="75" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-13" name="C03 Kelas Cart, Order, Payment, dan Shipping">
+    <mxGraphModel dx="1422" dy="798" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="C03 Kelas Cart, Order, Payment, dan Shipping" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#263238;fontColor=#ffffff;fontStyle=1;fontSize=18;strokeColor=#263238;" parent="1" vertex="1">
+          <mxGeometry x="20" y="18" width="1129" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="pre" value="&lt;b&gt;Prakondisi&lt;/b&gt;&lt;br&gt;Schema dan service terkait tersedia di repository." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="20" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Postkondisi&lt;/b&gt;&lt;br&gt;Relasi domain dan batas layanan diringkas tanpa mengklaim runtime provider." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="400" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="evidence" value="&lt;b&gt;Bukti&lt;/b&gt;&lt;br&gt;VERIFIED FROM SOURCE · prisma/schema.prisma Cart, CartItem, Address, Order, OrderItem, IdempotencyKey, PaymentLog, OrderStatusHistory" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e7eef0;fontColor=#263238;strokeColor=#607d8b;fontStyle=1;fontSize=10;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="780" y="72" width="369" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="c03-cart" value="&lt;b&gt;Cart&lt;/b&gt;&lt;hr&gt;userId UNIQUE, items&lt;br&gt;&lt;br&gt;User 1 : 0..1 Cart&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:557-566&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="25" y="145" width="230" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="c03-item" value="&lt;b&gt;CartItem&lt;/b&gt;&lt;hr&gt;cartId, parfumId, variantId?, quantity, variant snapshot&lt;br&gt;&lt;br&gt;line in active cart&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:568-591&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="285" y="145" width="250" height="165" as="geometry"/>
+        </mxCell>
+        <mxCell id="c03-address" value="&lt;b&gt;Address&lt;/b&gt;&lt;hr&gt;destinationId?, province/city/district, postalCode&lt;br&gt;&lt;br&gt;shipping input snapshot source&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:593-613&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="565" y="145" width="245" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="c03-order" value="&lt;b&gt;Order&lt;/b&gt;&lt;hr&gt;userId?, channel, status, subtotal, shippingCost?, total, courier?, service?, trackingNumber?, payment fields&lt;br&gt;&lt;br&gt;createOrder owns stock decrement; mapped table `orders`&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:615-707; src/lib/order-service.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="840" y="135" width="305" height="205" as="geometry"/>
+        </mxCell>
+        <mxCell id="c03-orderitem" value="&lt;b&gt;OrderItem&lt;/b&gt;&lt;hr&gt;orderId, parfumId?, variantId?, parfumName, priceAtOrder, quantity, weight snapshot&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:709-742&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="25" y="390" width="260" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="c03-idem" value="&lt;b&gt;IdempotencyKey&lt;/b&gt;&lt;hr&gt;key, userId?, status, orderId UNIQUE?, payloadHash, expiresAt&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:768-787; src/lib/idempotency-service.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="315" y="390" width="250" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="c03-payment" value="&lt;b&gt;PaymentLog&lt;/b&gt;&lt;hr&gt;orderId, midtransTransactionId, transactionStatus&lt;br&gt;&lt;br&gt;unique order + transaction + status&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:819-830&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="595" y="390" width="250" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="c03-history" value="&lt;b&gt;OrderStatusHistory&lt;/b&gt;&lt;hr&gt;orderId, from?, to, changedBy, createdAt&lt;br&gt;&lt;br&gt;transition audit trail&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:793-805&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="875" y="390" width="270" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="c03-r1" value="Cart 1 : N CartItem" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="c03-cart" target="c03-item" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c03-r2" value="Order 1 : N OrderItem" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;verticalLabelPosition=top;" parent="1" source="c03-order" target="c03-orderitem" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="820" y="355"/><mxPoint x="300" y="355"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="c03-r3" value="Order 0..1 IdempotencyKey" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;verticalLabelPosition=top;" parent="1" source="c03-order" target="c03-idem" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="900" y="365"/><mxPoint x="580" y="365"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="c03-r4" value="Order 1 : N PaymentLog" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;verticalLabelPosition=top;" parent="1" source="c03-order" target="c03-payment" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="980" y="375"/><mxPoint x="720" y="375"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="c03-r5" value="Order 1 : N History" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;verticalLabelPosition=top;" parent="1" source="c03-order" target="c03-history" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1090" y="385"/><mxPoint x="1010" y="385"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="class-note" value="A04 membedakan IdempotencyKey checkout dari PaymentLog webhook. `handleIdempotency` terjadi sebelum createOrder, sedangkan complete terjadi sesudah commit. Webhook lock/idempotency tidak memakai tabel checkout key. `Order` memakai status enum tanpa PACKED." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="20" y="650" width="1129" height="75" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-14" name="C04 Kelas Inventory, Supplier, dan Purchase Order">
+    <mxGraphModel dx="1422" dy="798" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="C04 Kelas Inventory, Supplier, dan Purchase Order" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#263238;fontColor=#ffffff;fontStyle=1;fontSize=18;strokeColor=#263238;" parent="1" vertex="1">
+          <mxGeometry x="20" y="18" width="1129" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="pre" value="&lt;b&gt;Prakondisi&lt;/b&gt;&lt;br&gt;Schema dan service terkait tersedia di repository." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="20" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Postkondisi&lt;/b&gt;&lt;br&gt;Relasi domain dan batas layanan diringkas tanpa mengklaim runtime provider." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="400" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="evidence" value="&lt;b&gt;Bukti&lt;/b&gt;&lt;br&gt;VERIFIED FROM SOURCE · prisma/schema.prisma StockMovement, Supplier, PurchaseOrder, PurchaseOrderItem, GoodsReceipt, GoodsReceiptItem" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e7eef0;fontColor=#263238;strokeColor=#607d8b;fontStyle=1;fontSize=10;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="780" y="72" width="369" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="c04-supplier" value="&lt;b&gt;Supplier&lt;/b&gt;&lt;hr&gt;name, contactName?, phone?, email?, isActive&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:855-870&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="25" y="155" width="240" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="c04-po" value="&lt;b&gt;PurchaseOrder&lt;/b&gt;&lt;hr&gt;poNumber, supplierId, status, note?, orderedAt?, createdBy&lt;br&gt;&lt;br&gt;items, receipts&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:872-892&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="305" y="145" width="260" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="c04-poitem" value="&lt;b&gt;PurchaseOrderItem&lt;/b&gt;&lt;hr&gt;purchaseOrderId, parfumId?, variantId?, qtyOrdered, qtyReceived, unitCost&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:894-920&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="605" y="145" width="260" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="c04-receipt" value="&lt;b&gt;GoodsReceipt&lt;/b&gt;&lt;hr&gt;purchaseOrderId, requestId UNIQUE, receivedAt, createdBy&lt;br&gt;&lt;br&gt;items, stockMovements&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:922-936&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="905" y="145" width="240" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="c04-receiptitem" value="&lt;b&gt;GoodsReceiptItem&lt;/b&gt;&lt;hr&gt;goodsReceiptId, purchaseOrderItemId, qty&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:938-948&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="305" y="385" width="260" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="c04-stock" value="&lt;b&gt;StockMovement&lt;/b&gt;&lt;hr&gt;seq, parfumId?, variantId?, delta, stockAfter, type, reason, orderId?, goodsReceiptId?, createdBy?&lt;br&gt;&lt;br&gt;ledger for adjustment, sale, restore, receipt&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:950-989; src/lib/stock-service.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="605" y="375" width="260" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="c04-parfum" value="&lt;b&gt;Parfum / ParfumVariant&lt;/b&gt;&lt;hr&gt;stock and identity referenced by ledger/PO item&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;schema.prisma:255-349&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="905" y="385" width="240" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="c04-r1" value="Supplier 1 : N PO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="c04-supplier" target="c04-po" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c04-r2" value="PO 1 : N item" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="c04-po" target="c04-poitem" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c04-r3" value="PO 1 : N receipt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;verticalLabelPosition=bottom;" parent="1" source="c04-po" target="c04-receipt" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="435" y="130"/><mxPoint x="1025" y="130"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="c04-r4" value="PO item 1 : N receipt item" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;verticalLabelPosition=top;" parent="1" source="c04-poitem" target="c04-receiptitem" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="735" y="340"/><mxPoint x="585" y="340"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="c04-r5" value="Receipt 1 : N item" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;verticalLabelPosition=top;" parent="1" source="c04-receipt" target="c04-receiptitem" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="920" y="350"/><mxPoint x="585" y="350"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="c04-r6" value="Receipt 1 : N movement" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;verticalLabelPosition=top;" parent="1" source="c04-receipt" target="c04-stock" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1025" y="360"/><mxPoint x="735" y="360"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="c04-r7" value="Parfum 1 : N movement" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="c04-parfum" target="c04-stock" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="class-note" value="Penerimaan memakai `requestId` unik dan transaction lock; qtyReceived dan status PO berubah bersama receiveStock. Physical table names are lower-case plural through `@@map`, for example `purchase_orders`, `goods_receipts`, and `stock_movements`." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="20" y="650" width="1129" height="75" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-15" name="C05 Batas Layanan dan Sistem Eksternal">
+    <mxGraphModel dx="1422" dy="798" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="C05 Batas Layanan dan Sistem Eksternal" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#263238;fontColor=#ffffff;fontStyle=1;fontSize=18;strokeColor=#263238;" parent="1" vertex="1">
+          <mxGeometry x="20" y="18" width="1129" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="pre" value="&lt;b&gt;Prakondisi&lt;/b&gt;&lt;br&gt;Schema dan service terkait tersedia di repository." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="20" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Postkondisi&lt;/b&gt;&lt;br&gt;Relasi domain dan batas layanan diringkas tanpa mengklaim runtime provider." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7f8;fontColor=#263238;strokeColor=#90a4ae;fontSize=10;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="400" y="72" width="370" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="evidence" value="&lt;b&gt;Bukti&lt;/b&gt;&lt;br&gt;VERIFIED FROM SOURCE for app boundaries and provider adapters; Chatbot UNCHECKED" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e7eef0;fontColor=#263238;strokeColor=#607d8b;fontStyle=1;fontSize=10;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="780" y="72" width="369" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="c05-app" value="&lt;b&gt;Next.js App Router&lt;/b&gt;&lt;hr&gt;Pages, Server Components, API routes&lt;br&gt;&lt;br&gt;auth/CSRF/rate-limit guards at boundaries&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/app/**; src/proxy.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="25" y="165" width="250" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="c05-auth" value="&lt;b&gt;Auth.js v5&lt;/b&gt;&lt;hr&gt;Google OAuth and Credentials&lt;br&gt;&lt;br&gt;session JWT callback + role refresh&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/auth.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="315" y="150" width="245" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="c05-db" value="&lt;b&gt;Prisma 7 + PostgreSQL&lt;/b&gt;&lt;hr&gt;PrismaPg adapter runtime&lt;br&gt;&lt;br&gt;domain persistence and transactions&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/lib/prisma.ts; prisma/schema.prisma&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="600" y="150" width="245" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="c05-midtrans" value="&lt;b&gt;Midtrans&lt;/b&gt;&lt;hr&gt;Snap token and payment webhook boundary&lt;br&gt;&lt;br&gt;Provider internals not assumed&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/lib/midtrans-*.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="885" y="145" width="260" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="c05-shipping" value="&lt;b&gt;RajaOngkir/Komerce&lt;/b&gt;&lt;hr&gt;destination/service/cost verification&lt;br&gt;&lt;br&gt;label wilayah lengkap is important&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/lib/shipping-service.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="25" y="405" width="250" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="c05-cloud" value="&lt;b&gt;Cloudinary&lt;/b&gt;&lt;hr&gt;sign/upload media boundary&lt;br&gt;&lt;br&gt;provider page is external&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/lib/cloudinary.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="315" y="405" width="245" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="c05-email" value="&lt;b&gt;Email provider&lt;/b&gt;&lt;hr&gt;reset and order status notifications&lt;br&gt;&lt;br&gt;delivery runtime not claimed&lt;br&gt;&lt;font color=&quot;#546e7a&quot;&gt;src/lib/email.ts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="600" y="405" width="245" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="c05-chatbot" value="&lt;b&gt;Chatbot AI&lt;/b&gt;&lt;hr&gt;UNCHECKED&lt;br&gt;&lt;br&gt;No canonical route/component evidence; no activity edge drawn" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;fontColor=#263238;strokeColor=#455a64;fontSize=9;verticalAlign=top;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="885" y="405" width="260" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="c05-r1" value="session boundary" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;" parent="1" source="c05-app" target="c05-auth" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c05-r2" value="service/Prisma" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;exitX=1;exitY=0.85;entryX=0;entryY=0;labelBackgroundColor=#ffffff;verticalLabelPosition=top;" parent="1" source="c05-app" target="c05-db" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="290" y="360"/><mxPoint x="580" y="360"/><mxPoint x="580" y="135"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="c05-r3" value="payment adapter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;verticalLabelPosition=top;" parent="1" source="c05-app" target="c05-midtrans" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="275" y="340"/><mxPoint x="860" y="340"/><mxPoint x="860" y="210"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="c05-r4" value="shipping adapter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;verticalLabelPosition=top;" parent="1" source="c05-app" target="c05-shipping" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="150" y="370"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="c05-r5" value="media adapter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;verticalLabelPosition=top;" parent="1" source="c05-app" target="c05-cloud" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="225" y="360"/><mxPoint x="300" y="360"/><mxPoint x="300" y="390"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="c05-r6" value="notification adapter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546e7a;fontColor=#37474f;fontSize=9;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;verticalLabelPosition=top;" parent="1" source="c05-app" target="c05-email" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="270" y="350"/><mxPoint x="580" y="350"/><mxPoint x="580" y="390"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="class-note" value="Boundary diagram intentionally excludes provider internals and does not draw a chatbot activity edge. Verified source means adapter/route exists, not that a live external transaction was executed. Midtrans webhook remains transactional and idempotent inside the application boundary." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;fontColor=#37474f;strokeColor=#b0bec5;fontSize=9;verticalAlign=top;spacingTop=4;" parent="1" vertex="1">
+          <mxGeometry x="20" y="650" width="1129" height="75" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

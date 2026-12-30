@@ -1,0 +1,209 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { Package, ChevronRight, ChevronLeft } from "lucide-react";
+import { formatIndonesianDate } from "@/lib/format";
+import type { OrderListItem, OrderListMeta } from "@/lib/api-types";
+import Button from "@/components/ui/Button";
+
+const STATUS_BADGE: Record<string, string> = {
+  PENDING_PAYMENT: "bg-amber-100 text-amber-800",
+  PAID: "bg-blue-100 text-blue-800",
+  PROCESSING: "bg-indigo-100 text-indigo-800",
+  SHIPPED: "bg-purple-100 text-purple-800",
+  COMPLETED: "bg-green-100 text-green-800",
+  CANCELLED: "bg-danger/10 text-danger",
+};
+
+const STATUS_LABEL: Record<string, string> = {
+  PENDING_PAYMENT: "Menunggu Pembayaran",
+  PAID: "Dibayar",
+  PROCESSING: "Diproses",
+  SHIPPED: "Dikirim",
+  COMPLETED: "Selesai",
+  CANCELLED: "Dibatalkan",
+};
+
+const STATUS_FILTERS = ["", "PENDING_PAYMENT", "PAID", "PROCESSING", "SHIPPED", "COMPLETED", "CANCELLED"];
+
+const PAGE_SIZE = 10;
+
+export default function OrdersPage() {
+  const { status } = useSession();
+  const router = useRouter();
+  const [orders, setOrders] = useState<OrderListItem[]>([]);
+  const [meta, setMeta] = useState<OrderListMeta | null>(null);
+  const [page, setPage] = useState(1);
+  const [statusFilter, setStatusFilter] = useState("");
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (status === "unauthenticated") {
+      router.push("/login");
+      return;
+    }
+    if (status !== "authenticated") return;
+
+    const params = new URLSearchParams({
+      page: String(page),
+      limit: String(PAGE_SIZE),
+    });
+    if (statusFilter) params.set("status", statusFilter);
+
+    fetch(`/api/orders?${params.toString()}`)
+      .then((res) => res.json())
+      .then((data) => {
+        setOrders(data.data ?? []);
+        setMeta(data.meta ?? null);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
+  }, [status, router, page, statusFilter]);
+
+  function handleFilterChange(next: string) {
+    setLoading(true);
+    setStatusFilter(next);
+    setPage(1);
+  }
+
+  function goToPage(next: number) {
+    setLoading(true);
+    setPage(next);
+  }
+
+  if (status === "loading" || loading) {
+    return (
+      <>
+        <main className="pt-20 min-h-screen">
+          <div className="px-8 md:px-12 py-16 max-w-4xl mx-auto">
+            <div className="h-8 w-48 bg-surface animate-pulse rounded mb-8" />
+            <div className="space-y-4">
+              {Array.from({ length: 3 }).map((_, i) => (
+                <div key={i} className="h-24 bg-surface animate-pulse rounded-2xl" />
+              ))}
+            </div>
+          </div>
+        </main>
+      </>
+    );
+  }
+
+  const totalPages = meta?.totalPages ?? 0;
+
+  return (
+    <>
+      <main className="pt-20 min-h-screen">
+        <div className="px-8 md:px-12 py-16 max-w-4xl mx-auto">
+          <h1 className="font-cormorant text-4xl font-light text-heading mb-6">
+            Pesanan Saya
+          </h1>
+
+          <div className="flex flex-wrap gap-2 mb-8">
+            {STATUS_FILTERS.map((s) => (
+              <button
+                key={s || "all"}
+                type="button"
+                onClick={() => handleFilterChange(s)}
+                className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
+                  statusFilter === s
+                    ? "bg-heading text-background border-heading"
+                    : "bg-background text-text-muted border-border hover:border-primary"
+                }`}
+              >
+                {s === "" ? "Semua" : (STATUS_LABEL[s] ?? s)}
+              </button>
+            ))}
+          </div>
+
+          {orders.length === 0 ? (
+            <div className="text-center py-16">
+              <Package size={48} className="mx-auto text-border mb-4" />
+              <p className="text-sm text-text-muted mb-6">
+                {statusFilter ? "Tidak ada pesanan dengan status ini." : "Belum ada pesanan."}
+              </p>
+              <Button variant="primary" asChild>
+                <Link href="/parfum">Mulai Belanja</Link>
+              </Button>
+            </div>
+          ) : (
+            <>
+              <div className="flex flex-col gap-4">
+                {orders.map((order) => (
+                  <div
+                    key={order.id}
+                    className="bg-background border border-border rounded-2xl p-5 flex items-center justify-between gap-4"
+                  >
+                    <Link
+                      href={`/orders/${order.id}`}
+                      className="flex-1 min-w-0 no-underline hover:opacity-80 transition-opacity group"
+                    >
+                      <div className="flex items-center gap-3 mb-1">
+                        <span className="text-xs text-text-muted font-mono">
+                          #{order.id.slice(0, 8)}
+                        </span>
+                        <span
+                          className={`text-[0.65rem] tracking-wider font-medium px-2 py-0.5 rounded-full ${
+                            STATUS_BADGE[order.status] ?? "bg-surface text-text-muted"
+                          }`}
+                        >
+                          {STATUS_LABEL[order.status] ?? order.status}
+                        </span>
+                      </div>
+                      <p className="text-sm text-heading">
+                        {order.itemCount} item — Rp {order.total.toLocaleString("id-ID")}
+                      </p>
+                      <p className="text-xs text-text-muted mt-0.5">
+                        {formatIndonesianDate(order.createdAt)}
+                      </p>
+                    </Link>
+                    <div className="flex items-center gap-2 shrink-0">
+                      {order.status === "PENDING_PAYMENT" && (
+                        <Button variant="primary" size="sm" asChild>
+                          <Link href={`/orders/${order.id}`}>Bayar</Link>
+                        </Button>
+                      )}
+                      <Link
+                        href={`/orders/${order.id}`}
+                        aria-label="Lihat detail pesanan"
+                        className="text-text-muted hover:text-primary transition-colors"
+                      >
+                        <ChevronRight size={18} />
+                      </Link>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {totalPages > 1 && (
+                <div className="flex items-center justify-between mt-8">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    disabled={page <= 1}
+                    onClick={() => goToPage(Math.max(1, page - 1))}
+                  >
+                    <ChevronLeft size={14} /> Sebelumnya
+                  </Button>
+                  <p className="text-xs text-text-muted">
+                    Halaman {meta?.page} dari {totalPages} ({meta?.total} pesanan)
+                  </p>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    disabled={page >= totalPages}
+                    onClick={() => goToPage(page + 1)}
+                  >
+                    Berikutnya <ChevronRight size={14} />
+                  </Button>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </main>
+    </>
+  );
+}
